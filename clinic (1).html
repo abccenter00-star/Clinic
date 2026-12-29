@@ -1,0 +1,4490 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEcklEQVR4nO3cS5ITVxRF0cThPh4p9GAM0DMjNSPADUJBNahCmXqfq3vWahOqjNTZelKVreMAAAAAAAAAAGjj3e4LuNf7Tx9+7L4Gzvn+9Vv5fZW9QIPvp2IQpS7I6HNUiaHERRh+rt0hbP3hhs/NrhC2/FDD5zWrQ/hr5Q87DuPnbav3saw2w+esFafBkhPA+LlixW6mB2D8PGL2fqYGYPyMMHNH0wIwfkaatacpARg/M8zY1fAAjJ+ZRu9raADGzwojdzYsAONnpVF7W/6XYKhkSABe/dlhxO4eDsD42enR/XkLRLSHAvDqTwWP7NAJQLTLAXj1p5Kre3QCEO1SAF79qejKLp0ARBMA0U4H4O0PlZ3dpxOAaAIgmgCIdioA7/95Bmd26gQgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCI9vfuC9jhvy//7r6Esv75/HH3JSwVE4DR3+flfUqIoX0Ahn/d7d51DqH1ZwDjH6PzfWwbQOcnbYeu97NlAF2frN063td2AXR8kirpdn9bBdDtyamq031uFQCc1SaATq9Kz6DL/W4TAFwhAKK1CKDLcfxsOtz3FgHAVQIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCitf9qxBl+91WBZ//nkCqPkc4JcNJr35N55vszqzwGAjjlT+O6Z3xVHoOfBHCne0f11r+r8hj8IgCiCYBoAiCaAIgmgDvd+/v1t/5dlcfgFwGc8KdR3TO6Ko/BTwI46bVxnRldlcfAfwpxyYiRVXmMdE4AogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCI1iIAXwK1R4f73iIAuEoARGsTQIfj+Jl0ud9tAoArWgXQ5VWpuk73uVUAx9Hryamo2/1tF8Bx9HuSquh4X1sGcBw9n6ydut7PtgEcR98nbbXO97H9VyPenjxfI3he5+HftA/g5uWTKYbXJYz+pZgAXhr9JM8KKm2MO0QGUJ3hr9P6Q/AqIwdr/GsJoBDjX08ARRj/HgIowPj3EcBmxr+X3wJtYvg1OAE2MP46BLCY8dcigIWMvx4BLGL8NQlgkLcGbvx1+S3QRIZfnxNgEuN/DgKYwPifhwAGM/7nIoCBjP/5CIBoAiCaAIgmAKIJgGgCIJoAiHYqgO9fv72bdSEwypmdOgGIJgCiCYBopwPwOYDKzu7TCUA0ARDtUgDeBlHRlV06AYh2OQCnAJVc3aMTgGgPBeAUoIJHdugEINrDATgF2OnR/Q05AUTADiN25y0Q0YYF4BRgpVF7G3oCiIAVRu5s+FsgETDT6H1N+QwgAmaYsatpH4JFwEiz9jT1t0AiYISZO5r+a1AR8IjZ+1nydwARcMWK3Swf5vtPH36s/pk8l5UvmMv/Euw04C2r97F1jE4Dbna9MJZ4NRZCrt3vCEoEcCOEHLuHf1PiIn5HDP1UGf1L5S7oNYJ4PhUHDwAAAAAAAEB3/wNEtE/FlXFIxQAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAEcklEQVR4nO3cS5ITVxRF0cThPh4p9GAM0DMjNSPADUJBNahCmXqfq3vWahOqjNTZelKVreMAAAAAAAAAAGjj3e4LuNf7Tx9+7L4Gzvn+9Vv5fZW9QIPvp2IQpS7I6HNUiaHERRh+rt0hbP3hhs/NrhC2/FDD5zWrQ/hr5Q87DuPnbav3saw2w+esFafBkhPA+LlixW6mB2D8PGL2fqYGYPyMMHNH0wIwfkaatacpARg/M8zY1fAAjJ+ZRu9raADGzwojdzYsAONnpVF7W/6XYKhkSABe/dlhxO4eDsD42enR/XkLRLSHAvDqTwWP7NAJQLTLAXj1p5Kre3QCEO1SAF79qejKLp0ARBMA0U4H4O0PlZ3dpxOAaAIgmgCIdioA7/95Bmd26gQgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCI9vfuC9jhvy//7r6Esv75/HH3JSwVE4DR3+flfUqIoX0Ahn/d7d51DqH1ZwDjH6PzfWwbQOcnbYeu97NlAF2frN063td2AXR8kirpdn9bBdDtyamq031uFQCc1SaATq9Kz6DL/W4TAFwhAKK1CKDLcfxsOtz3FgHAVQIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCIJgCitf9qxBl+91WBZ//nkCqPkc4JcNJr35N55vszqzwGAjjlT+O6Z3xVHoOfBHCne0f11r+r8hj8IgCiCYBoAiCaAIgmgDvd+/v1t/5dlcfgFwGc8KdR3TO6Ko/BTwI46bVxnRldlcfAfwpxyYiRVXmMdE4AogmAaAIgmgCIJgCiCYBoAiCaAIgmAKIJgGgCIJoAiCYAogmAaAIgmgCI1iIAXwK1R4f73iIAuEoARGsTQIfj+Jl0ud9tAoArWgXQ5VWpuk73uVUAx9Hryamo2/1tF8Bx9HuSquh4X1sGcBw9n6ydut7PtgEcR98nbbXO97H9VyPenjxfI3he5+HftA/g5uWTKYbXJYz+pZgAXhr9JM8KKm2MO0QGUJ3hr9P6Q/AqIwdr/GsJoBDjX08ARRj/HgIowPj3EcBmxr+X3wJtYvg1OAE2MP46BLCY8dcigIWMvx4BLGL8NQlgkLcGbvx1+S3QRIZfnxNgEuN/DgKYwPifhwAGM/7nIoCBjP/5CIBoAiCaAIgmAKIJgGgCIJoAiHYqgO9fv72bdSEwypmdOgGIJgCiCYBopwPwOYDKzu7TCUA0ARDtUgDeBlHRlV06AYh2OQCnAJVc3aMTgGgPBeAUoIJHdugEINrDATgF2OnR/Q05AUTADiN25y0Q0YYF4BRgpVF7G3oCiIAVRu5s+FsgETDT6H1N+QwgAmaYsatpH4JFwEiz9jT1t0AiYISZO5r+a1AR8IjZ+1nydwARcMWK3Swf5vtPH36s/pk8l5UvmMv/Euw04C2r97F1jE4Dbna9MJZ4NRZCrt3vCEoEcCOEHLuHf1PiIn5HDP1UGf1L5S7oNYJ4PhUHDwAAAAAAAEB3/wNEtE/FlXFIxQAAAABJRU5ErkJggg==">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="إدارة مركز إيه بي سي للتخاطب وتنمية المهارات">
+<title>مركز إيه بي سي — إدارة المركز</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="إيه بي سي">
+<style>
+/* مركز إيه بي سي — الأنماط */
+
+:root {
+  --bg: #f4f6f8;
+  --card: #ffffff;
+  --ink: #15242c;
+  --ink-soft: #3f525d;
+  --muted: #71838f;
+  --line: #e3e9ee;
+  --brand: #0f766e;
+  --brand-soft: #e6f4f2;
+  --brand-ink: #0b5d56;
+  --warn: #b45309;
+  --warn-soft: #fdf3e3;
+  --danger: #b3261e;
+  --danger-soft: #fbeae8;
+  --ok: #15803d;
+  --ok-soft: #e8f5ec;
+  --wa: #1f9d55;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(16, 36, 44, .06), 0 6px 18px rgba(16, 36, 44, .06);
+  --nav-h: 62px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", "Noto Sans Arabic", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+body { overscroll-behavior-y: none; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.35; }
+h1 { font-size: 1.25rem; }
+h2 { font-size: 1.05rem; }
+h3 { font-size: .95rem; }
+p { margin: 0; }
+a { color: var(--brand); text-decoration: none; }
+button { font-family: inherit; font-size: inherit; }
+input, select, textarea { font-family: inherit; }
+
+.app {
+  max-width: 620px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+}
+
+/* ---------- التحميل ---------- */
+.boot { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 80vh; gap: 14px; }
+.boot-logo {
+  width: 76px; height: 76px; border-radius: 22px;
+  background: var(--brand); color: #fff;
+  display: grid; place-items: center;
+  font-size: 1.4rem; font-weight: 700; letter-spacing: 1px;
+}
+.boot-text { color: var(--muted); font-size: .9rem; }
+
+/* ---------- الهيكل ---------- */
+.screen { padding-bottom: calc(var(--nav-h) + var(--safe-b) + 18px); }
+
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(244, 246, 248, .92);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 10px;
+  min-height: 58px;
+}
+.topbar .titles { flex: 1; min-width: 0; }
+.topbar .sub { color: var(--muted); font-size: .78rem; }
+.topbar h1 { font-size: 1.1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.icon-btn {
+  width: 40px; height: 40px; flex: 0 0 40px;
+  border: 1px solid var(--line); background: var(--card);
+  border-radius: 12px; display: grid; place-items: center;
+  color: var(--ink-soft); cursor: pointer;
+}
+.icon-btn:active { transform: scale(.96); }
+.icon-btn.plain { border: 0; background: transparent; }
+
+.main { padding: 14px 16px 0; }
+.section { margin-bottom: 18px; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; gap: 8px; }
+.section-head .hint { color: var(--muted); font-size: .78rem; }
+
+/* ---------- الشريط السفلي ---------- */
+.nav {
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+  max-width: 620px; margin: 0 auto;
+  height: calc(var(--nav-h) + var(--safe-b));
+  padding-bottom: var(--safe-b);
+  background: rgba(255, 255, 255, .97);
+  border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  backdrop-filter: blur(10px);
+}
+.nav a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; color: var(--muted); font-size: .68rem; font-weight: 600;
+  padding-top: 6px;
+}
+.nav a.active { color: var(--brand); }
+.nav a svg { width: 23px; height: 23px; }
+.nav a .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--brand); opacity: 0; }
+.nav a.active .dot { opacity: 1; }
+
+/* ---------- البطاقات ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+.card + .card { margin-top: 10px; }
+.card.flat { box-shadow: none; }
+.card.tight { padding: 10px 12px; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+.stat {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 14px; box-shadow: var(--shadow);
+}
+.stat .n { font-size: 1.6rem; font-weight: 800; line-height: 1.1; }
+.stat .l { color: var(--muted); font-size: .78rem; margin-top: 2px; }
+
+.hero {
+  background: linear-gradient(135deg, var(--brand) 0%, #0b8f83 100%);
+  color: #fff; border-radius: 20px; padding: 16px;
+  box-shadow: 0 8px 24px rgba(15, 118, 110, .22);
+}
+.hero .hi { font-size: .82rem; opacity: .85; }
+.hero .name { font-size: 1.15rem; font-weight: 700; margin-top: 2px; }
+.hero .meta { font-size: .8rem; opacity: .9; margin-top: 6px; }
+.hero-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.hero-actions .btn { background: rgba(255, 255, 255, .16); color: #fff; border-color: rgba(255, 255, 255, .3); }
+.hero-actions .btn:active { background: rgba(255, 255, 255, .26); }
+
+/* ---------- الأزرار ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 0 16px;
+  border-radius: 12px; border: 1px solid var(--line);
+  background: var(--card); color: var(--ink);
+  font-weight: 600; font-size: .92rem; cursor: pointer;
+  transition: transform .06s ease;
+}
+.btn:active { transform: scale(.98); }
+.btn[disabled] { opacity: .5; pointer-events: none; }
+.btn svg { width: 18px; height: 18px; }
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn.soft { background: var(--brand-soft); border-color: transparent; color: var(--brand-ink); }
+.btn.wa { background: var(--wa); border-color: var(--wa); color: #fff; }
+.btn.wa-soft { background: #e9f7ee; border-color: transparent; color: #157347; }
+.btn.danger { background: var(--danger-soft); border-color: transparent; color: var(--danger); }
+.btn.ghost { background: transparent; }
+.btn.sm { min-height: 36px; padding: 0 12px; font-size: .82rem; border-radius: 10px; }
+.btn.sm svg { width: 15px; height: 15px; }
+.btn.block { width: 100%; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.fab-row { display: flex; gap: 8px; margin: 12px 0 4px; }
+
+/* ---------- القوائم ---------- */
+.list { display: flex; flex-direction: column; gap: 8px; }
+.row {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 12px; cursor: pointer;
+}
+.row:active { background: #fbfcfd; }
+.row .avatar {
+  width: 42px; height: 42px; flex: 0 0 42px; border-radius: 12px;
+  background: var(--brand-soft); color: var(--brand-ink);
+  display: grid; place-items: center; font-weight: 700; font-size: .95rem;
+}
+.row .body { flex: 1; min-width: 0; }
+.row .title { font-weight: 600; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .sub { color: var(--muted); font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .end { display: flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+
+/* ---------- شرائح ---------- */
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 9px; border-radius: 999px;
+  font-size: .74rem; font-weight: 600;
+  background: #eef1f4; color: var(--ink-soft);
+  white-space: nowrap;
+}
+.chip.brand { background: var(--brand-soft); color: var(--brand-ink); }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.danger { background: var(--danger-soft); color: var(--danger); }
+.chip.wa { background: #e9f7ee; color: #157347; }
+
+/* ---------- التبويبات ---------- */
+.tabs {
+  display: flex; gap: 4px; overflow-x: auto; padding: 4px;
+  background: #eaedf1; border-radius: 12px; scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: 0 0 auto; border: 0; background: transparent;
+  padding: 8px 12px; border-radius: 9px;
+  font-size: .84rem; font-weight: 600; color: var(--ink-soft); cursor: pointer;
+}
+.tabs button.active { background: var(--card); color: var(--brand-ink); box-shadow: var(--shadow); }
+
+/* ---------- النماذج ---------- */
+.field { margin-bottom: 12px; }
+.field label { display: block; font-size: .82rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 5px; }
+.field .req { color: var(--danger); }
+.input, .select, .textarea {
+  width: 100%; min-height: 46px; padding: 11px 12px;
+  border: 1px solid var(--line); border-radius: 12px;
+  background: #fff; color: var(--ink); font-size: 16px;
+  outline: none;
+}
+.textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(15, 118, 110, .12); }
+.field .help { font-size: .74rem; color: var(--muted); margin-top: 4px; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.check { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+.check input { width: 20px; height: 20px; accent-color: var(--brand); }
+
+/* ---------- الشرائح المنبثقة ---------- */
+.sheet-host { position: fixed; inset: 0; z-index: 60; }
+.sheet-backdrop { position: absolute; inset: 0; background: rgba(10, 22, 28, .42); animation: fade .15s ease; }
+.sheet {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  max-width: 620px; margin: 0 auto;
+  background: var(--card); border-radius: 20px 20px 0 0;
+  padding: 8px 16px calc(20px + var(--safe-b));
+  max-height: 92vh; overflow-y: auto;
+  animation: rise .18s ease;
+}
+.sheet-head { display: flex; align-items: center; gap: 10px; padding: 6px 0 10px; position: sticky; top: 0; background: var(--card); z-index: 2; }
+.sheet-head h2 { flex: 1; }
+.sheet-grip { width: 42px; height: 4px; border-radius: 99px; background: #d5dde3; margin: 6px auto 2px; }
+@keyframes rise { from { transform: translateY(18px); opacity: .6; } to { transform: none; opacity: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- التنبيهات ---------- */
+.toast-host { position: fixed; top: 12px; left: 0; right: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; padding: 0 16px; }
+.toast {
+  background: #16232b; color: #fff; padding: 10px 14px;
+  border-radius: 12px; font-size: .85rem; max-width: 420px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+  animation: fade .15s ease;
+}
+.toast.ok { background: #14532d; }
+.toast.err { background: #7f1d1d; }
+
+/* ---------- حالات ---------- */
+.empty { text-align: center; color: var(--muted); padding: 26px 12px; font-size: .88rem; }
+.empty .big { font-size: 1.6rem; margin-bottom: 6px; }
+.offline-bar {
+  background: var(--warn-soft); color: var(--warn);
+  font-size: .78rem; font-weight: 600; padding: 6px 16px;
+  display: flex; align-items: center; gap: 6px; justify-content: center;
+}
+.mono { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: .8rem; }
+.divider { height: 1px; background: var(--line); margin: 12px 0; }
+.stack > * + * { margin-top: 10px; }
+.right { text-align: right; }
+.center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.grow { flex: 1; }
+
+/* ---------- الحضور ---------- */
+.att-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.att-row:last-child { border-bottom: 0; }
+.att-name { flex: 1; min-width: 0; font-weight: 600; font-size: .92rem; }
+.seg { display: flex; gap: 4px; background: #eef1f4; padding: 3px; border-radius: 10px; }
+.seg button {
+  border: 0; background: transparent; padding: 6px 8px; border-radius: 8px;
+  font-size: .74rem; font-weight: 600; color: var(--ink-soft); cursor: pointer;
+}
+.seg button.on { background: var(--card); box-shadow: var(--shadow); }
+.seg button.on[data-v="present"] { color: var(--ok); }
+.seg button.on[data-v="absent"] { color: var(--danger); }
+.seg button.on[data-v="late"] { color: var(--warn); }
+.seg button.on[data-v="excused"] { color: var(--ink-soft); }
+
+/* ---------- المواعيد ---------- */
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 8px; }
+.slot {
+  border: 1px solid var(--line); background: #fff; border-radius: 10px;
+  padding: 9px 4px; font-size: .82rem; font-weight: 600; text-align: center; cursor: pointer;
+}
+.slot.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.slot[disabled] { opacity: .38; text-decoration: line-through; pointer-events: none; }
+
+.appt { display: flex; gap: 10px; }
+.appt .time { width: 76px; flex: 0 0 76px; text-align: center; }
+.appt .time .h { font-weight: 800; font-size: .95rem; }
+.appt .time .m { font-size: .68rem; color: var(--muted); }
+.appt .body { flex: 1; min-width: 0; border-inline-start: 3px solid var(--brand-soft); padding-inline-start: 10px; }
+
+/* ---------- لوحة الأرقام ---------- */
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: .88rem; }
+.kv .k { color: var(--muted); }
+.kv .v { font-weight: 600; text-align: end; }
+
+/* ---------- تسجيل الدخول ---------- */
+.auth { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 24px; max-width: 460px; margin: 0 auto; }
+.auth .logo {
+  width: 72px; height: 72px; border-radius: 20px; background: var(--brand);
+  color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 1.25rem;
+  margin: 0 auto 14px;
+}
+.auth h1 { text-align: center; font-size: 1.2rem; }
+.auth .sub { text-align: center; color: var(--muted); font-size: .84rem; margin: 6px 0 22px; }
+.auth .card { padding: 18px; }
+.auth .foot { text-align: center; font-size: .78rem; color: var(--muted); margin-top: 18px; line-height: 1.7; }
+
+/* ---------- الاتجاه ---------- */
+[dir="rtl"] .arrow-prev { transform: scaleX(-1); }
+[dir="ltr"] .arrow-next { transform: scaleX(-1); }
+[dir="ltr"] .arrow-back { transform: scaleX(-1); }
+[dir="ltr"] .chev-fwd { transform: scaleX(-1); }
+
+/* ---------- أخرى ---------- */
+.badge-count {
+  min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px;
+  background: var(--brand); color: #fff; font-size: .68rem; font-weight: 700;
+  display: inline-grid; place-items: center;
+}
+.avatar-img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+details summary { cursor: pointer; font-weight: 600; font-size: .88rem; }
+details[open] summary { margin-bottom: 8px; }
+
+@media (min-width: 720px) {
+  .app { box-shadow: 0 0 0 1px var(--line); }
+}
+
+</style>
+</head>
+<body>
+<div id="app" class="app">
+  <div class="boot">
+    <div class="boot-logo">أ ب ج</div>
+    <div class="boot-text">جارٍ التحميل…</div>
+  </div>
+</div>
+<div id="toast-host" class="toast-host" aria-live="polite"></div>
+<div id="sheet-host" class="sheet-host" hidden></div>
+<script>
+/* ============================================================
+   إعدادات الاتصال بـ Supabase
+   عدّل السطرين الأولانيين بس، وسيب علامات التنصيص زي ما هي.
+   القيمتين تلاقيهم في Supabase: زر Connect فوق،
+   أو من Settings ← API Keys.
+   ============================================================ */
+window.CLINIC_CONFIG = {
+  // رابط المشروع — شكله: https://abcdefgh.supabase.co
+  SUPABASE_URL: "https://imunwehseizdtazxjvky.supabase.co",
+  // المفتاح العام (publishable اللي بيبدأ بـ sb_publishable_، أو anon اللي بيبدأ بـ eyJ)
+  SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImltdW53ZWhzZWl6ZHRhenhqdmt5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NTM1NTAsImV4cCI6MjExNDEyOTU1MH0.rczY4tY10Jmb6M1UMOgj3TFguzZ0hGucDYLtbi-TAI0",
+  CLINIC_NAME: "مركز إيه بي سي للتخاطب وتنمية المهارات",
+  // اسم المركز بالإنجليزي — بيظهر لما اللغة تبقى إنجليزي
+  CLINIC_NAME_EN: "ABC Centre for Speech & Skills",
+  CLINIC_ADDRESS: "المحلة الكبرى — الغربية",
+  // رقم المركز — لو حبيت يظهر في رسايل الواتساب اكتبه هنا
+  CLINIC_PHONE: ""
+};
+
+</script>
+<script>
+(function () {
+'use strict';
+var __defs = {}, __cache = {};
+function __req(id) {
+  if (__cache[id]) return __cache[id];
+  var ex = __cache[id] = {};
+  __defs[id](ex, __req);
+  return ex;
+}
+__defs["js/api.js"] = function (__exports, __req) {
+/* الاتصال بـ Supabase مباشرة عبر REST (بدون مكتبات خارجية) */
+
+const { cacheGet, cachePut, queueAdd, queueAll, queueRemove, queueCount } = __req("js/store.js");
+const { uuid } = __req("js/util.js");
+
+const LS_CONFIG = 'abc.config';
+/* جداول مفتاحها الأساسي مش عمود id */
+const NO_ID_TABLES = new Set(['child_services', 'session_notes']);
+const LS_SESSION = 'abc.session';
+
+/* ---------- الإعدادات ---------- */
+function config() {
+  const base = window.CLINIC_CONFIG || {};
+  let override = null;
+  try { override = JSON.parse(localStorage.getItem(LS_CONFIG) || 'null'); } catch { override = null; }
+  const url = String(override?.SUPABASE_URL || base.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+  const key = String(override?.SUPABASE_ANON_KEY || base.SUPABASE_ANON_KEY || '').trim();
+  return { ...base, SUPABASE_URL: url, SUPABASE_ANON_KEY: key };
+}
+
+function configReady() {
+  const c = config();
+  return /^https?:\/\/.+/i.test(c.SUPABASE_URL)
+    && c.SUPABASE_ANON_KEY.length > 30
+    && !/PUT_YOUR/i.test(c.SUPABASE_ANON_KEY);
+}
+
+function saveConfig(url, key) {
+  localStorage.setItem(LS_CONFIG, JSON.stringify({
+    SUPABASE_URL: String(url || '').trim().replace(/\/+$/, ''),
+    SUPABASE_ANON_KEY: String(key || '').trim()
+  }));
+}
+
+/* ---------- الجلسة ---------- */
+let _session = null;
+
+function session() {
+  if (_session) return _session;
+  try { _session = JSON.parse(localStorage.getItem(LS_SESSION) || 'null'); } catch { _session = null; }
+  return _session;
+}
+
+function setSession(s) {
+  _session = s;
+  if (s) localStorage.setItem(LS_SESSION, JSON.stringify(s));
+  else localStorage.removeItem(LS_SESSION);
+}
+
+function currentUser() { return session()?.user || null; }
+
+class ApiError extends Error {
+  constructor(message, status, code, offline = false) {
+    super(message);
+    this.status = status;
+    this.code = code;
+    this.offline = offline;
+  }
+}
+
+function offlineError() { return new ApiError('لا يوجد اتصال بالإنترنت', 0, 'offline', true); }
+
+function toApiError(err, res) {
+  const msg = err?.msg || err?.message || err?.error_description || err?.error || 'حدث خطأ';
+  return new ApiError(translate(msg, err), res?.status || 0, err?.code || err?.error || '', false);
+}
+
+function translate(msg, err) {
+  const code = String(err?.code || err?.error_code || '');
+  if (code === '23505' || /duplicate key/i.test(msg)) return 'مسجّل بالفعل — مينفعش يتكرر';
+  if (code === '23503') return 'مرتبط ببيانات تانية، مش هينفع';
+  if (code === '42501' || /row-level security/i.test(msg)) return 'مالكش صلاحية على الحركة دي';
+  if (/invalid login credentials/i.test(msg)) return 'الإيميل أو الباسورد غلط';
+  if (/email not confirmed/i.test(msg)) return 'لازم تأكيد الإيميل الأول';
+  if (/user already registered/i.test(msg)) return 'الإيميل ده مسجّل قبل كده';
+  if (/Password should be/i.test(msg)) return 'الباسورد قصير — ٦ حروف على الأقل';
+  if (/يوجد موعد آخر/.test(msg)) return 'فيه موعد تاني لنفس الأخصائي في الوقت ده';
+  if (/غير مصرح/.test(msg)) return msg;
+  return msg;
+}
+
+async function rawFetch(url, opts) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) throw offlineError();
+  let res;
+  try {
+    res = await fetch(url, opts);
+  } catch (e) {
+    throw offlineError();
+  }
+  return res;
+}
+
+async function readBody(res) {
+  const text = await res.text();
+  if (!text) return null;
+  try { return JSON.parse(text); } catch { return text; }
+}
+
+/* ---------- المصادقة ---------- */
+async function signIn(email, password) {
+  const c = config();
+  const res = await rawFetch(`${c.SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+    method: 'POST',
+    headers: { apikey: c.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: String(email).trim(), password })
+  });
+  const data = await readBody(res);
+  if (!res.ok) throw toApiError(data, res);
+  setSession({
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+    user: data.user
+  });
+  return data.user;
+}
+
+async function signUp(email, password, meta = {}) {
+  const c = config();
+  const res = await rawFetch(`${c.SUPABASE_URL}/auth/v1/signup`, {
+    method: 'POST',
+    headers: { apikey: c.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email: String(email).trim(), password, data: meta })
+  });
+  const data = await readBody(res);
+  if (!res.ok) throw toApiError(data, res);
+  // لو المشروع بيأكد الإيميل، مفيش توكن هنا
+  if (data.access_token) {
+    setSession({
+      access_token: data.access_token,
+      refresh_token: data.refresh_token,
+      expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+      user: data.user
+    });
+  }
+  return data;
+}
+
+async function signOut() {
+  const c = config();
+  const s = session();
+  if (s?.access_token) {
+    try {
+      await rawFetch(`${c.SUPABASE_URL}/auth/v1/logout`, {
+        method: 'POST',
+        headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: `Bearer ${s.access_token}` }
+      });
+    } catch { /* الخروج محليًا أهم */ }
+  }
+  setSession(null);
+}
+
+async function refreshSession() {
+  const c = config();
+  const s = session();
+  if (!s?.refresh_token) throw new ApiError('الجلسة انتهت', 401, 'expired');
+  const res = await rawFetch(`${c.SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+    method: 'POST',
+    headers: { apikey: c.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ refresh_token: s.refresh_token })
+  });
+  const data = await readBody(res);
+  if (!res.ok) { setSession(null); throw toApiError(data, res); }
+  setSession({
+    access_token: data.access_token,
+    refresh_token: data.refresh_token,
+    expires_at: Date.now() + (data.expires_in || 3600) * 1000,
+    user: data.user || s.user
+  });
+  return _session;
+}
+
+async function ensureToken() {
+  const s = session();
+  if (!s) throw new ApiError('لازم تسجيل الدخول', 401, 'no_session');
+  if (s.expires_at && s.expires_at - Date.now() < 60000 && s.refresh_token) {
+    try { await refreshSession(); } catch { /* هنحاول بالتوكن الحالي */ }
+  }
+  return session();
+}
+
+async function request(path, { method = 'GET', body, prefer, headers = {} } = {}) {
+  const c = config();
+  const s = await ensureToken();
+  const res = await rawFetch(`${c.SUPABASE_URL}${path}`, {
+    method,
+    headers: {
+      apikey: c.SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${s.access_token}`,
+      'Content-Type': 'application/json',
+      ...(prefer ? { Prefer: prefer } : {}),
+      ...headers
+    },
+    body: body === undefined ? undefined : JSON.stringify(body)
+  });
+  if (res.status === 401) {
+    try { await refreshSession(); } catch { setSession(null); }
+  }
+  const data = await readBody(res);
+  if (!res.ok) throw toApiError(data, res);
+  return data;
+}
+
+/* ---------- قراءة ---------- */
+async function get(table, query = '', { cache = true } = {}) {
+  const path = `/rest/v1/${table}${query ? `?${query}` : ''}`;
+  const key = `GET ${path}`;
+  try {
+    const data = await request(path);
+    if (cache) cachePut(key, data);
+    return data;
+  } catch (e) {
+    if (e.offline && cache) {
+      const cached = await cacheGet(key);
+      if (cached !== undefined) return cached;
+    }
+    throw e;
+  }
+}
+
+async function rpc(fn, args = {}) {
+  return request(`/rest/v1/rpc/${fn}`, { method: 'POST', body: args });
+}
+
+/* ---------- كتابة ---------- */
+async function write({ table, method, body, query = '', prefer = 'return=representation' }) {
+  const path = `/rest/v1/${table}${query ? `?${query}` : ''}`;
+  try {
+    return await request(path, { method, body, prefer });
+  } catch (e) {
+    if (e.offline) {
+      await queueAdd({ path, method, body, prefer });
+      return null;
+    }
+    throw e;
+  }
+}
+
+async function insert(table, row) {
+  const full = NO_ID_TABLES.has(table) ? { ...row } : { id: row.id || uuid(), ...row };
+  const out = await write({ table, method: 'POST', body: full });
+  return out ? (Array.isArray(out) ? out[0] : out) : full;
+}
+
+async function update(table, id, patch) {
+  const out = await write({ table, method: 'PATCH', body: patch, query: `id=eq.${encodeURIComponent(id)}` });
+  return out ? (Array.isArray(out) ? out[0] : out) : { id, ...patch };
+}
+
+async function updateWhere(table, query, patch) {
+  const out = await write({ table, method: 'PATCH', body: patch, query });
+  return out;
+}
+
+async function upsert(table, row, onConflict) {
+  const full = NO_ID_TABLES.has(table) ? { ...row } : { id: row.id || uuid(), ...row };
+  const q = onConflict ? `on_conflict=${encodeURIComponent(onConflict)}` : '';
+  const out = await write({
+    table, method: 'POST', body: full, query: q,
+    prefer: 'resolution=merge-duplicates,return=representation'
+  });
+  return out ? (Array.isArray(out) ? out[0] : out) : full;
+}
+
+async function remove(table, id) {
+  const out = await write({ table, method: 'DELETE', body: undefined, query: `id=eq.${encodeURIComponent(id)}`, prefer: '' });
+  return out;
+}
+
+/* ---------- المزامنة ---------- */
+async function flushQueue() {
+  const items = await queueAll();
+  let done = 0;
+  for (const it of items) {
+    try {
+      await request(it.path, { method: it.method, body: it.body, prefer: it.prefer });
+      await queueRemove(it.id);
+      done++;
+    } catch (e) {
+      if (e.offline) break;
+      if (e.status >= 400 && e.status < 500) { await queueRemove(it.id); continue; }
+      break;
+    }
+  }
+  return done;
+}
+
+__exports.queueCount = queueCount;
+
+/* ---------- الملفات ---------- */
+async function uploadFile(bucket, path, file) {
+  const c = config();
+  const s = await ensureToken();
+  const res = await rawFetch(`${c.SUPABASE_URL}/storage/v1/object/${bucket}/${path}`, {
+    method: 'POST',
+    headers: {
+      apikey: c.SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${s.access_token}`,
+      'Content-Type': file.type || 'application/octet-stream',
+      'x-upsert': 'true'
+    },
+    body: file
+  });
+  const data = await readBody(res);
+  if (!res.ok) throw toApiError(data, res);
+  return data;
+}
+
+async function signedLink(bucket, path, secs = 3600) {
+  const c = config();
+  const s = await ensureToken();
+  const res = await rawFetch(`${c.SUPABASE_URL}/storage/v1/object/sign/${bucket}/${path}`, {
+    method: 'POST',
+    headers: {
+      apikey: c.SUPABASE_ANON_KEY,
+      Authorization: `Bearer ${s.access_token}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ expiresIn: secs })
+  });
+  const data = await readBody(res);
+  if (!res.ok) throw toApiError(data, res);
+  return `${c.SUPABASE_URL}/storage/v1${data.signedURL}`;
+}
+
+async function removeFile(bucket, path) {
+  const c = config();
+  const s = await ensureToken();
+  const res = await rawFetch(`${c.SUPABASE_URL}/storage/v1/object/${bucket}/${path}`, {
+    method: 'DELETE',
+    headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: `Bearer ${s.access_token}` }
+  });
+  if (!res.ok) {
+    const data = await readBody(res);
+    throw toApiError(data, res);
+  }
+  return true;
+}
+
+__exports.config = config;
+__exports.configReady = configReady;
+__exports.saveConfig = saveConfig;
+__exports.session = session;
+__exports.currentUser = currentUser;
+__exports.ApiError = ApiError;
+__exports.signIn = signIn;
+__exports.signUp = signUp;
+__exports.signOut = signOut;
+__exports.get = get;
+__exports.rpc = rpc;
+__exports.insert = insert;
+__exports.update = update;
+__exports.updateWhere = updateWhere;
+__exports.upsert = upsert;
+__exports.remove = remove;
+__exports.flushQueue = flushQueue;
+__exports.uploadFile = uploadFile;
+__exports.signedLink = signedLink;
+__exports.removeFile = removeFile;
+
+};
+
+__defs["js/app.js"] = function (__exports, __req) {
+/* نقطة البداية: التوجيه والهيكل */
+
+const api = __req("js/api.js");
+const { icon, esc, toast } = __req("js/ui.js");
+const { initLang, applyDocument, isEN, translateTree, startObserver, stopObserver } = __req("js/i18n.js");
+const { myProfile, clearMemo, ROLE_LABEL } = __req("js/data.js");
+const { renderSetup, renderLogin, renderSignup, renderPending } = __req("js/screens/auth.js");
+const home = __req("js/screens/home.js").default;
+const { list: childrenList, detail: childDetail } = __req("js/screens/children.js");
+const attendance = __req("js/screens/attendance.js").default;
+const bookings = __req("js/screens/bookings.js").default;
+const { more, team, servicesScreen, templatesScreen, logScreen, settings, followupsScreen } = __req("js/screens/admin.js");
+
+initLang();
+applyDocument();
+
+const appEl = document.getElementById('app');
+const state = { me: null, mounted: false };
+
+const NAV = [
+  ['#/home', 'home', 'الرئيسية'],
+  ['#/children', 'kids', 'الأطفال'],
+  ['#/attendance', 'checkCircle', 'الحضور'],
+  ['#/bookings', 'calendar', 'المواعيد'],
+  ['#/more', 'more', 'المزيد']
+];
+
+const ROUTES = {
+  home: () => home,
+  children: () => childrenList,
+  child: () => childDetail,
+  attendance: () => attendance,
+  bookings: () => bookings,
+  more: () => more,
+  team: () => team,
+  services: () => servicesScreen,
+  templates: () => templatesScreen,
+  log: () => logScreen,
+  settings: () => settings,
+  followups: () => followupsScreen
+};
+
+function parseHash() {
+  const raw = (location.hash || '#/home').replace(/^#\/?/, '');
+  const [pathPart, queryPart] = raw.split('?');
+  const parts = pathPart.split('/').filter(Boolean);
+  return { parts, query: new URLSearchParams(queryPart || '') };
+}
+
+/* ---------- الهيكل ---------- */
+function mountShell() {
+  if (state.mounted) return;
+  appEl.innerHTML = `
+    <div class="offline-bar" id="offlineBar" hidden>${icon('cloudOff', 15)} بدون نت — التعديلات هتتزامن لما النت يرجع</div>
+    <div class="screen"><div id="view"></div></div>
+    <nav class="nav">
+      ${NAV.map(([href, ic, label]) => `
+        <a href="${href}" data-nav="${href}">
+          ${icon(ic, 22)}
+          <span>${label}</span>
+          <span class="dot"></span>
+        </a>`).join('')}
+    </nav>`;
+  state.mounted = true;
+  updateOnlineBar();
+}
+
+function updateOnlineBar() {
+  const bar = document.getElementById('offlineBar');
+  if (!bar) return;
+  bar.hidden = navigator.onLine !== false;
+}
+
+function setActiveNav(href) {
+  document.querySelectorAll('[data-nav]').forEach((a) => {
+    a.classList.toggle('active', a.dataset.nav === href);
+  });
+}
+
+function ctxFor(parts, query, view) {
+  return {
+    root: view,
+    params: parts.slice(1),
+    query,
+    me: state.me,
+    go: (hash) => { location.hash = hash; },
+    reload: (hard) => { if (hard) boot(); else render(); }
+  };
+}
+
+/* ---------- التوجيه ---------- */
+async function render() {
+  const { parts, query } = parseHash();
+  const head = parts[0] || 'home';
+  const view = document.getElementById('view');
+  if (!view) return;
+
+  if (!ROUTES[head]) {
+    view.innerHTML = `<div class="main"><div class="card">صفحة غير موجودة</div></div>`;
+    return;
+  }
+
+  setActiveNav(`#/${head}`);
+  const screen = ROUTES[head]();
+  const ctx = ctxFor(parts, query, view);
+  try {
+    view.innerHTML = '';
+    await screen.render(ctx);
+  } catch (e) {
+    console.error(e);
+    view.innerHTML = `<div class="main"><div class="card"><div class="empty">
+      <div class="big">${icon('warn', 26)}</div>
+      حصلت مشكلة في تحميل الصفحة.<br><span class="small">${esc(e.message || '')}</span>
+      <div style="margin-top:12px"><button class="btn sm" onclick="location.reload()">إعادة المحاولة</button></div>
+    </div></div></div>`;
+  }
+  if (isEN()) translateTree(view);
+  window.scrollTo(0, 0);
+}
+
+/* ---------- الإقلاع ---------- */
+async function bootInner() {
+  state.mounted = false;
+  appEl.innerHTML = `<div class="boot"><div class="boot-logo">أ ب ج</div><div class="boot-text">جارٍ التحميل…</div></div>`;
+
+  if (!api.configReady()) {
+    renderSetup({ root: appEl, go: (h) => { location.hash = h; }, reload: () => boot(), query: new URLSearchParams() });
+    return;
+  }
+
+  if (!api.session()) {
+    const { parts } = parseHash();
+    if (parts[0] === 'signup') {
+      renderSignup({ root: appEl, go: (h) => { location.hash = h; }, reload: () => boot(), query: new URLSearchParams() });
+    } else {
+      renderLogin({ root: appEl, go: (h) => { location.hash = h; }, reload: () => boot(), query: new URLSearchParams() });
+    }
+    return;
+  }
+
+  let profile = null;
+  try {
+    profile = await myProfile(true);
+  } catch (e) {
+    if (!api.session()) { boot(); return; }
+    appEl.innerHTML = `<div class="auth">
+      <div class="logo">أ ب ج</div>
+      <h1>تعذّر الاتصال</h1>
+      <p class="sub">${esc(e.message || 'اتأكد من النت أو من بيانات الاتصال')}</p>
+      <div class="card">
+        <button class="btn primary block" onclick="location.reload()">إعادة المحاولة</button>
+        <button class="btn ghost block" id="fix" style="margin-top:8px">تعديل بيانات الاتصال</button>
+      </div>
+    </div>`;
+    const fix = document.getElementById('fix');
+    if (fix) fix.onclick = () => {
+      renderSetup({ root: appEl, go: (h) => { location.hash = h; }, reload: () => boot(), query: new URLSearchParams() });
+    };
+    return;
+  }
+
+  if (!profile) {
+    appEl.innerHTML = `<div class="auth"><div class="logo">أ ب ج</div>
+      <h1>الحساب مش جاهز</h1>
+      <p class="sub">مفيش ملف شخصي مرتبط بحسابك. كلّم مدير المركز.</p></div>`;
+    return;
+  }
+
+  if (!profile.active) {
+    renderPending({ root: appEl, me: profile, reload: () => boot(), go: (h) => { location.hash = h; } });
+    return;
+  }
+
+  state.me = profile;
+  document.body.dataset.role = profile.role;
+  mountShell();
+  await render();
+}
+
+/* ---------- الأحداث ---------- */
+window.addEventListener('hashchange', () => {
+  if (!state.me) { boot(); return; }
+  render();
+});
+
+window.addEventListener('online', async () => {
+  updateOnlineBar();
+  if (!state.me) return;
+  try {
+    const n = await api.flushQueue();
+    if (n) toast(`اتزامن ${n} تعديل`, 'ok');
+    render();
+  } catch { /* تجاهل */ }
+});
+
+window.addEventListener('offline', updateOnlineBar);
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  window.__installPrompt = e;
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') updateOnlineBar();
+});
+
+/* ---------- Service Worker ---------- */
+function registerSW() {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+
+async function boot() {
+  stopObserver();
+  await bootInner();
+  if (isEN()) {
+    translateTree(appEl);
+    for (const id of ['sheet-host', 'toast-host']) {
+      const el = document.getElementById(id);
+      if (el) translateTree(el);
+    }
+    startObserver();
+  }
+}
+
+registerSW();
+boot();
+
+};
+
+__defs["js/data.js"] = function (__exports, __req) {
+/* طبقة البيانات المشتركة: الملف الشخصي، الفريق، الخدمات، القوالب، رسائل واتساب */
+
+const api = __req("js/api.js");
+const { escapeHtml, fmtDate, fmtTime, dateKey, waLink, fillTemplate, prettyPhone } = __req("js/util.js");
+const { getLang } = __req("js/i18n.js");
+
+const memo = { staff: null, services: null, templates: null };
+
+const DEFAULT_TEMPLATES = {
+  confirm: 'أهلًا {{ولي_الأمر}}،\nنؤكد موعد {{اسم_الطفل}} في {{المركز}} يوم {{التاريخ}} الساعة {{الوقت}} مع {{الأخصائي}}.\nلو الموعد مش مناسب، كلّمنا على الرقم ده ونغيّره.\n{{المركز}}',
+  reschedule: 'أهلًا {{ولي_الأمر}}،\nموعد {{اسم_الطفل}} اتغيّر لـ {{التاريخ}} الساعة {{الوقت}} مع {{الأخصائي}}.\nلو مش مناسب، كلّمنا ونظبطه.\n{{المركز}}',
+  reminder: 'تذكير بموعد {{اسم_الطفل}} {{التاريخ}} الساعة {{الوقت}} مع {{الأخصائي}}.\nمستنيينكم في {{المركز}}.',
+  followup: 'أهلًا {{ولي_الأمر}}،\nدي متابعة {{اسم_الطفل}}:\n\n{{المتابعة}}\n\n{{المركز}}'
+};
+
+function clearMemo() {
+  memo.staff = null;
+  memo.services = null;
+  memo.templates = null;
+}
+
+/* ---------- الملف الشخصي ---------- */
+async function myProfile(force = false) {
+  const u = api.currentUser();
+  if (!u) return null;
+  const rows = await api.get('profiles', `select=*&id=eq.${u.id}`, { cache: !force });
+  return rows?.[0] || null;
+}
+
+async function updateMyProfile(patch) {
+  const u = api.currentUser();
+  return api.update('profiles', u.id, patch);
+}
+
+/* ---------- الفريق ---------- */
+async function staff(force = false) {
+  if (memo.staff && !force) return memo.staff;
+  const rows = await api.get('profiles', 'select=*&order=full_name.asc');
+  memo.staff = rows || [];
+  return memo.staff;
+}
+
+async function activeStaff(force = false) {
+  const all = await staff(force);
+  return all.filter((p) => p.active);
+}
+
+function staffMap(list) {
+  const m = new Map();
+  for (const p of list || []) m.set(p.id, p);
+  return m;
+}
+
+function staffName(map, id) {
+  if (!id) return 'غير محدد';
+  const p = map?.get(id);
+  return displayName(p) || 'موظف';
+}
+
+/* ---------- الخدمات ---------- */
+async function services(force = false) {
+  if (memo.services && !force) return memo.services;
+  const rows = await api.get('services', 'select=*&order=created_at.asc');
+  memo.services = rows || [];
+  return memo.services;
+}
+
+function servicesMap(list) {
+  const m = new Map();
+  for (const s of list || []) m.set(s.id, s);
+  return m;
+}
+
+/* ---------- القوالب ---------- */
+async function templates(force = false) {
+  if (memo.templates && !force) return memo.templates;
+  let rows = [];
+  try {
+    rows = await api.get('message_templates', 'select=*') || [];
+  } catch {
+    rows = [];
+  }
+  const map = { ...DEFAULT_TEMPLATES };
+  for (const r of rows) map[r.key] = r.body;
+  memo.templates = map;
+  return map;
+}
+
+/* ---------- رسائل واتساب ---------- */
+function clinicNameAr() {
+  return api.config().CLINIC_NAME || 'المركز';
+}
+
+/* اسم المركز في واجهة التطبيق — بيتغيّر مع اللغة */
+function clinicName() {
+  const c = api.config();
+  if (getLang() === 'en') return c.CLINIC_NAME_EN || 'ABC Centre';
+  return c.CLINIC_NAME || 'المركز';
+}
+
+/* اسم الموظف المعروض حسب اللغة */
+function displayName(person) {
+  if (!person) return '';
+  if (getLang() === 'en') return person.full_name_en || person.full_name || '';
+  return person.full_name || '';
+}
+
+function messageVars({ child, session, specialist, service, followup, extra = {} } = {}) {
+  return {
+    'اسم_الطفل': child?.full_name || '',
+    'ولي_الأمر': child?.guardian_name || 'ولي الأمر',
+    'التاريخ': session?.starts_at ? fmtDate(dateKey(new Date(session.starts_at)), 'long') : '',
+    'الوقت': session?.starts_at ? fmtTime(session.starts_at) : '',
+    'الأخصائي': specialist || '',
+    'الخدمة': service || '',
+    'المركز': clinicNameAr(),
+    'رقم_المركز': api.config().CLINIC_PHONE || '',
+    'المتابعة': followup || '',
+    ...extra
+  };
+}
+
+function buildMessage(kind, tplMap, vars) {
+  const body = tplMap?.[kind] || DEFAULT_TEMPLATES[kind] || '';
+  return fillTemplate(body, vars);
+}
+
+function waBtn(phone, text, label = 'واتساب', cls = 'btn wa sm') {
+  const href = waLink(phone, text);
+  return `<a class="${cls}" href="${escapeHtml(href)}" target="_blank" rel="noopener">${label}</a>`;
+}
+
+function phoneText(phone) {
+  return phone ? prettyPhone(phone) : 'بدون رقم';
+}
+
+/* ---------- أدوات عرض ---------- */
+const SESSION_STATUS = {
+  scheduled: { label: 'محجوز', chip: 'brand' },
+  completed: { label: 'تمت', chip: 'ok' },
+  cancelled: { label: 'ملغي', chip: 'danger' },
+  no_show: { label: 'لم يحضر', chip: 'warn' }
+};
+
+const ATTENDANCE_STATUS = {
+  present: 'حاضر',
+  absent: 'غايب',
+  late: 'متأخر',
+  excused: 'بعذر'
+};
+
+const ROLE_LABEL = {
+  manager: 'مدير المركز',
+  secretary: 'سكرتارية',
+  specialist: 'أخصائي'
+};
+
+const FOLLOWUP_STATUS = {
+  draft: { label: 'مسودة', chip: '' },
+  approved: { label: 'معتمد', chip: 'warn' },
+  shared: { label: 'تم الإرسال', chip: 'ok' }
+};
+
+const ENTITY_LABEL = {
+  children: 'ملف طفل',
+  child_services: 'خدمات طفل',
+  attendance: 'حضور',
+  sessions: 'موعد',
+  session_notes: 'ملاحظة جلسة',
+  goals: 'هدف',
+  assessments: 'تقييم',
+  attachments: 'مرفق',
+  followups: 'متابعة',
+  profiles: 'حساب موظف',
+  services: 'خدمة',
+  specialist_hours: 'مواعيد عمل',
+  message_templates: 'قالب رسالة'
+};
+
+const ACTION_LABEL = { insert: 'إضافة', update: 'تعديل', delete: 'حذف' };
+
+/* ---------- صلاحيات الواجهة ---------- */
+function can(profile, action) {
+  const role = profile?.role;
+  const active = !!profile?.active;
+  if (!active) return false;
+  switch (action) {
+    case 'manageTeam': return role === 'manager';
+    case 'manageServices': return role === 'manager';
+    case 'manageTemplates': return role === 'manager';
+    case 'viewLog': return role === 'manager';
+    case 'manageChildren': return role === 'manager' || role === 'secretary';
+    case 'recordAttendance': return true;
+    case 'book': return true;
+    case 'clinical': return role === 'manager' || role === 'specialist';
+    case 'approveFollowup': return role === 'manager';
+    default: return true;
+  }
+}
+
+__exports.DEFAULT_TEMPLATES = DEFAULT_TEMPLATES;
+__exports.clearMemo = clearMemo;
+__exports.myProfile = myProfile;
+__exports.updateMyProfile = updateMyProfile;
+__exports.staff = staff;
+__exports.activeStaff = activeStaff;
+__exports.staffMap = staffMap;
+__exports.staffName = staffName;
+__exports.services = services;
+__exports.servicesMap = servicesMap;
+__exports.templates = templates;
+__exports.clinicNameAr = clinicNameAr;
+__exports.clinicName = clinicName;
+__exports.displayName = displayName;
+__exports.messageVars = messageVars;
+__exports.buildMessage = buildMessage;
+__exports.waBtn = waBtn;
+__exports.phoneText = phoneText;
+__exports.SESSION_STATUS = SESSION_STATUS;
+__exports.ATTENDANCE_STATUS = ATTENDANCE_STATUS;
+__exports.ROLE_LABEL = ROLE_LABEL;
+__exports.FOLLOWUP_STATUS = FOLLOWUP_STATUS;
+__exports.ENTITY_LABEL = ENTITY_LABEL;
+__exports.ACTION_LABEL = ACTION_LABEL;
+__exports.can = can;
+
+};
+
+__defs["js/i18n.js"] = function (__exports, __req) {
+/* الترجمة: عربي / إنجليزي
+   الشاشات بتترسم بالعربي دايمًا، والطبقة دي بتبدّل النصوص في الـ DOM
+   لما اللغة تبقى إنجليزي — عشان ما نلمسش كود الشاشات ولا نترجم
+   رسايل الواتساب اللي بيكتبها المدير. */
+
+const LS_LANG = 'abc.lang';
+let LANG = 'ar';
+
+function initLang() {
+  try {
+    const v = localStorage.getItem(LS_LANG);
+    if (v === 'en' || v === 'ar') LANG = v;
+  } catch { /* تجاهل */ }
+  return LANG;
+}
+
+function getLang() { return LANG; }
+function isEN() { return LANG === 'en'; }
+
+function setLang(lang) {
+  LANG = lang === 'en' ? 'en' : 'ar';
+  try { localStorage.setItem(LS_LANG, LANG); } catch { /* تجاهل */ }
+  applyDocument();
+  return LANG;
+}
+
+function applyDocument() {
+  if (typeof document === 'undefined') return;
+  const el = document.documentElement;
+  el.lang = LANG;
+  el.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  if (document.body) document.body.dataset.lang = LANG;
+}
+
+/* ---------- القاموس ---------- */
+const DICT = {
+  // عام
+  'الرئيسية': 'Home',
+  'الأطفال': 'Children',
+  'الحضور': 'Attendance',
+  'المواعيد': 'Appointments',
+  'المزيد': 'More',
+  'الكل': 'All',
+  'تعديل': 'Edit',
+  'حذف': 'Delete',
+  'حفظ': 'Save',
+  'إضافة': 'Add',
+  'إلغاء': 'Cancel',
+  'إغلاق': 'Close',
+  'رجوع': 'Back',
+  'خروج': 'Sign out',
+  'دخول': 'Sign in',
+  'اختياري': 'Optional',
+  'جارٍ التحميل…': 'Loading…',
+  'غير مسجل': 'Not set',
+  'متصل': 'Online',
+  'بدون نت': 'Offline',
+  'بدون نت — التعديلات هتتزامن لما النت يرجع': 'Offline — changes will sync when the connection returns',
+  'النهاردة': 'Today',
+  'بكرة': 'Tomorrow',
+  'امبارح': 'Yesterday',
+  'اليوم': 'Day',
+  'أ ب ج': 'ABC',
+  '—': '—',
+  '،': ',',
+
+  // الدخول والإعداد
+  'سجّل دخولك بحسابك الوظيفي': 'Sign in with your staff account',
+  'الإيميل': 'Email',
+  'الباسورد': 'Password',
+  'معنديش حساب — إنشاء حساب': "I don't have an account — Create one",
+  'كل موظف له حساب خاص. البيانات بتظهر حسب صلاحية كل حساب.': "Every staff member has their own account. Data is shown according to each account's role.",
+  'إنشاء حساب موظف': 'Create a staff account',
+  'الحساب هيفضل موقوف لحد ما مدير المركز يفعّله.': 'The account stays inactive until the centre manager activates it.',
+  'الاسم بالكامل': 'Full name',
+  'رقم الموبايل': 'Mobile number',
+  '٦ حروف على الأقل.': 'At least 6 characters.',
+  'إنشاء الحساب': 'Create account',
+  'عندي حساب — دخول': 'I have an account — Sign in',
+  'حسابك مستني تفعيل': 'Your account is waiting for activation',
+  'مدير المركز لسه ما فعّلش حسابك. لما يفعّله هتقدر تدخل وتشوف شغلك.': "The manager hasn't activated your account yet. You'll be able to sign in once they do.",
+  'تحقّق تاني': 'Check again',
+  'ربط التطبيق بقاعدة البيانات': 'Connect the app to the database',
+  'الصق القيمتين من حساب Supabase مرة واحدة على الجهاز ده.': 'Paste the two values from your Supabase account once on this device.',
+  'حفظ ومتابعة': 'Save and continue',
+  'لو مش عارف تجيبهم، راجع دليل التشغيل خطوة ٣.': "If you don't know where to find them, see step 3 of the setup guide.",
+  'تم إنشاء الحساب': 'Account created',
+  'افتح اللينك اللي اتبعت على إيميلك لتأكيد الحساب، بعدها ادخل عادي.': 'Open the link sent to your email to confirm the account, then sign in normally.',
+  'رجوع للدخول': 'Back to sign in',
+  'تعذّر الاتصال': 'Could not connect',
+  'إعادة المحاولة': 'Try again',
+  'تعديل بيانات الاتصال': 'Edit connection details',
+  'الاسم': 'Name',
+  'اسمك بالإنجليزي (اختياري)': 'Your name in English (optional)',
+
+  // الرئيسية
+  'صباح الخير،': 'Good morning,',
+  'مساء الخير،': 'Good evening,',
+  'صباح الخير': 'Good morning',
+  'مساء الخير': 'Good evening',
+  'مواعيد النهاردة': "Today's appointments",
+  'حضروا النهاردة': 'Attended today',
+  'أطفال نشطين': 'Active children',
+  'متابعات بانتظار الاعتماد': 'Follow-ups awaiting approval',
+  'مواعيد لسه جاية': 'Upcoming appointments',
+  'مفيش مواعيد النهاردة': 'No appointments today',
+  'متابعات محتاجة اعتماد': 'Follow-ups needing approval',
+  'عدد المتابعات المعتمدة اللي لسه ما اتبعتتش': 'Approved follow-ups not sent yet',
+  'افتح المتابعات': 'Open follow-ups',
+  'اختصارات': 'Shortcuts',
+  'طفل جديد': 'New child',
+  'حجز': 'Booking',
+  'حجز جديد': 'New booking',
+  'تسجيل حضور': 'Record attendance',
+  'أهلًا': 'Hello',
+
+  // الأطفال
+  'ملف': 'file',
+  'ملف طفل': 'Child file',
+  'ابحث بالاسم أو رقم ولي الأمر': 'Search by name or guardian phone',
+  'مفيش نتائج': 'No results',
+  'لسه مفيش ملفات أطفال': 'No child files yet',
+  'نشط': 'Active',
+  'موقوف': 'Disabled',
+  'مغلق': 'Closed',
+  'موقوف مؤقتًا': 'Paused',
+  'البيانات': 'Details',
+  'الجلسات': 'Sessions',
+  'الأهداف': 'Goals',
+  'التقييمات': 'Assessments',
+  'المتابعات': 'Follow-ups',
+  'المرفقات': 'Attachments',
+  'ولي الأمر': 'Guardian',
+  'الموبايل': 'Mobile',
+  'حجز موعد': 'Book appointment',
+  'البيانات الأساسية': 'Basic details',
+  'رقم الملف': 'File number',
+  'تاريخ الميلاد': 'Date of birth',
+  'السن': 'Age',
+  'النوع': 'Gender',
+  'ولد': 'Boy',
+  'بنت': 'Girl',
+  'صلة القرابة': 'Relationship',
+  'العنوان': 'Address',
+  'تاريخ التسجيل': 'Enrolled on',
+  'جهة التحويل': 'Referred by',
+  'الخدمات': 'Services',
+  'مفيش خدمات مسجلة': 'No services recorded',
+  'مفيش سجل حضور': 'No attendance records',
+  'حضر': 'Present',
+  'غاب': 'Absent',
+  'مفيش جلسات': 'No sessions',
+  'مفيش أهداف مسجلة': 'No goals recorded',
+  'هدف جديد': 'New goal',
+  'تحقق': 'Achieved',
+  'شغال': 'In progress',
+  'مستهدف': 'Target',
+  'مفيش تقييمات': 'No assessments',
+  'تقييم جديد': 'New assessment',
+  'مفيش متابعات': 'No follow-ups',
+  'متابعة جديدة': 'New follow-up',
+  'اعتماد': 'Approve',
+  'مستنية اعتماد المدير': 'Waiting for the manager to approve',
+  'اتبعتت لولي الأمر': 'Sent to the guardian',
+  'علّم إنها اتبعتت': 'Mark as sent',
+  'ابعت لولي الأمر': 'Send to guardian',
+  'مفيش مرفقات': 'No attachments',
+  'ارفع ملف': 'Upload file',
+  'مفيش خدمات معرّفة — ضيفها من «الخدمات»': 'No services defined — add them from Services',
+  'اسم الطفل': "Child's name",
+  'اسم ولي الأمر': "Guardian's name",
+  'موبايل ولي الأمر': "Guardian's mobile",
+  'الرقم ده هو اللي بيتبعت عليه واتساب.': 'This is the number WhatsApp messages go to.',
+  'الأب / الأم': 'Father / Mother',
+  'دكتور / مدرسة / بنفسه': 'Doctor / School / Self',
+  'جلسات': 'sessions',
+  'حالة الملف': 'File status',
+  'ملاحظات إدارية': 'Admin notes',
+  'إضافة الملف': 'Add file',
+  'حفظ التعديل': 'Save changes',
+  'رسالة لـ': 'Message to',
+  'رسالة واتساب': 'WhatsApp message',
+  'الهدف': 'Goal',
+  'التفاصيل': 'Details',
+  'نسبة التقدم %': 'Progress %',
+  'تاريخ مستهدف': 'Target date',
+  'الحالة': 'Status',
+  'إضافة الهدف': 'Add goal',
+  'الملخص والنتائج': 'Summary and results',
+  'نوع التقييم': 'Assessment type',
+  'التاريخ': 'Date',
+  'حفظ التقييم': 'Save assessment',
+  'حفظ كمسودة': 'Save as draft',
+  'هتتحفظ كمسودة، وبعد اعتماد المدير تبعتها لولي الأمر على واتساب.': 'Saved as a draft; once the manager approves it, send it to the guardian on WhatsApp.',
+  'المتابعة': 'Follow-up',
+  'اكتب اللي حصل في الجلسة، واللي محتاجين نتابعه في البيت…': 'Write what happened in the session and what to follow up at home…',
+  'هتفتح واتساب برسالة جاهزة، وانت اللي بتدوس إرسال.': 'This opens WhatsApp with a ready message; you tap send.',
+  'فتح واتساب': 'Open WhatsApp',
+  'لو الرسالة فيها تاريخ أو وقت فاضي، عدّلها من صفحة «قوالب الرسائل».': 'If a message has an empty date or time, fix it on the Message templates screen.',
+
+  // الحضور
+  'الكل حاضر': 'All present',
+  'لسه': 'Not yet',
+  'متأخر': 'Late',
+  'غايب': 'Absent',
+  'بعذر': 'Excused',
+  'حاضر': 'Present',
+  'اليوم السابق': 'Previous day',
+  'اليوم التالي': 'Next day',
+  'مفيش أطفال نشطين. ضيف ملفات الأطفال الأول.': 'No active children. Add child files first.',
+
+  // المواعيد
+  'تفاصيل الموعد': 'Appointment details',
+  'الساعة': 'Time',
+  'الأخصائي': 'Specialist',
+  'الطفل': 'Child',
+  'الخدمة': 'Service',
+  'غرفة / ملاحظة': 'Room / note',
+  'تأكيد الموعد': 'Confirm appointment',
+  'تذكير': 'Reminder',
+  'تمت': 'Completed',
+  'لم يحضر': 'No-show',
+  'إعادة جدولة': 'Reschedule',
+  'رجّعه محجوز': 'Reopen as booked',
+  'حجز موعد جديد': 'New booking',
+  'المدة (دقيقة)': 'Duration (min)',
+  'المواعيد المتاحة': 'Available slots',
+  'أو اكتب الوقت بنفسك': 'Or type the time yourself',
+  'الأخصائي مش له ساعات عمل مسجلة في اليوم ده. سجّلها من «مواعيد العمل» في صفحة الفريق.': 'This specialist has no working hours saved for this day. Add them from Working hours on the Team screen.',
+  'اختار الأخصائي واليوم…': 'Pick a specialist and a day…',
+  'حجز الموعد': 'Book it',
+  '— اختار —': '— Select —',
+  '— بدون —': '— None —',
+  'مفيش مواعيد في اليوم ده': 'No appointments on this day',
+  'الموعد اتحفظ': 'Appointment saved',
+  'تبعت رسالة واتساب لولي الأمر؟': 'Send a WhatsApp message to the guardian?',
+  'إرسال على واتساب': 'Send on WhatsApp',
+  'بعدين': 'Later',
+  'مفيش رقم موبايل متسجل لولي الأمر — ضيفه من ملف الطفل عشان تقدر تبعت واتساب.': "No mobile number saved for the guardian — add it on the child's file to send WhatsApp messages.",
+  'محجوز': 'Booked',
+  'ملغي': 'Cancelled',
+  'مسودة': 'Draft',
+  'معتمد': 'Approved',
+  'تم الإرسال': 'Sent',
+  'إرسال': 'Send',
+
+  // المزيد والفريق
+  'الفريق': 'Team',
+  'الفريق والصلاحيات': 'Team & permissions',
+  'الموظفين، الأدوار، وساعات العمل': 'Staff, roles and working hours',
+  'المتابعات مع الأسرة': 'Family follow-ups',
+  'اعتماد وإرسال على واتساب': 'Approve and send on WhatsApp',
+  'الخدمات والأسعار': 'Services & prices',
+  'مدة الجلسة والسعر': 'Session length and price',
+  'قوالب رسائل واتساب': 'WhatsApp message templates',
+  'نصوص الرسائل الجاهزة': 'Ready-made message texts',
+  'سجل التغييرات': 'Change log',
+  'مين عمل إيه وامتى': 'Who did what and when',
+  'الإعدادات': 'Settings',
+  'الاتصال، المزامنة، الحساب': 'Connection, sync, account',
+  'تسجيل الخروج': 'Sign out',
+  'حساب': 'account',
+  'مفعّل': 'Active',
+  'الموظف الجديد يعمل «إنشاء حساب» من شاشة الدخول بنفسه، وبعدها يظهر هنا كـ «موقوف» لحد ما تفعّله وتحدد دوره.': 'New staff create their own account from the sign-in screen; they appear here as "Disabled" until you activate them and set their role.',
+  'الدور': 'Role',
+  'مدير المركز — كل حاجة': 'Manager — everything',
+  'سكرتارية — ملفات الأطفال والحضور والمواعيد': 'Secretary — child files, attendance and appointments',
+  'أخصائي — الملفات السريرية والجلسات': 'Specialist — clinical files and sessions',
+  'الحساب مفعّل ويقدر يدخل': 'Account is active and can sign in',
+  'مش هتقدر تغيّر دورك أو توقف حسابك بنفسك.': "You can't change your own role or disable your own account.",
+  'ساعات العمل': 'Working hours',
+  'كل': 'every',
+  'اسم الخدمة': 'Service name',
+  'السعر (جنيه)': 'Price (EGP)',
+  'الخدمة متاحة': 'Service is available',
+  'مفيش خدمات': 'No services',
+  'قوالب الرسائل': 'Message templates',
+  'النصوص اللي بتتبعت على واتساب': 'The texts sent on WhatsApp',
+  'المتغيرات اللي بتتغير لوحدها:': 'Variables that fill in automatically:',
+  'نص الرسالة': 'Message text',
+  'سيب المتغيرات زي ما هي عشان تتملي لوحدها.': 'Leave the variables as they are so they fill in automatically.',
+  'حركة': 'entry',
+  'في الانتظار': 'pending',
+  'مفيش متابعات في الانتظار': 'No pending follow-ups',
+  'الاتصال': 'Connection',
+  'المشروع': 'Project',
+  'مزامنة معلّقة': 'Pending sync',
+  'مزامنة الآن': 'Sync now',
+  'المركز': 'Centre',
+  'لتغيير اسم المركز، عدّل ملف': 'To change the centre name, edit',
+  'على الاستضافة.': 'on your hosting.',
+  'الجهاز': 'Device',
+  'تثبيت التطبيق': 'Install the app',
+  'مسح البيانات المؤقتة': 'Clear cached data',
+  'المسح بيشيل النسخة المحفوظة على الجهاز بس — بيانات السيرفر ما بتتأثرش.': 'This only clears the copy saved on this device — server data is not affected.',
+
+  // الأدوار
+  'مدير المركز': 'Manager',
+  'سكرتارية': 'Secretary',
+  'أخصائي': 'Specialist',
+
+  // رسائل الحالة
+  'اتحفظ': 'Saved',
+  'اتحذف': 'Deleted',
+  'اتسجل الحضور': 'Attendance saved',
+  'اتعتمدت': 'Approved',
+  'اتسجلت كمُرسلة': 'Marked as sent',
+  'اتمسح': 'Cleared',
+  'اتحجز الموعد': 'Appointment booked',
+  'اتغيّر الموعد': 'Appointment changed',
+  'اتلغى الموعد': 'Appointment cancelled',
+  'اتضاف الملف': 'File added',
+  'اترفع': 'Uploaded',
+  'مفيش حاجة معلّقة': 'Nothing pending',
+  'تعذّر الحفظ': "Couldn't save",
+  'تعذّر التحميل': "Couldn't load",
+  'تعذّر الحذف': "Couldn't delete",
+  'تعذّر الرفع': "Couldn't upload",
+  'تعذّر الفتح': "Couldn't open",
+  'تعذّرت المزامنة': 'Sync failed',
+  'تعذّر الدخول': "Couldn't sign in",
+  'تعذّر إنشاء الحساب': "Couldn't create the account",
+  'لا يوجد اتصال بالإنترنت': 'No internet connection',
+  'مسجّل بالفعل — مينفعش يتكرر': "Already exists — can't duplicate",
+  'مرتبط ببيانات تانية، مش هينفع': "Linked to other data, can't do it",
+  'مالكش صلاحية على الحركة دي': "You don't have permission for this",
+  'الإيميل أو الباسورد غلط': 'Wrong email or password',
+  'لازم تأكيد الإيميل الأول': 'Confirm your email first',
+  'الإيميل ده مسجّل قبل كده': 'This email is already registered',
+  'الباسورد قصير — ٦ حروف على الأقل': 'Password too short — at least 6 characters',
+  'فيه موعد تاني لنفس الأخصائي في الوقت ده': 'The specialist already has another appointment at that time',
+  'اكتب الطفل': 'Pick the child',
+  'اختار الطفل': 'Pick the child',
+  'اختار الأخصائي': 'Pick the specialist',
+  'اختار ميعاد من المواعيد المتاحة': 'Pick one of the available slots',
+  'اكتب اسم الطفل': "Enter the child's name",
+  'اكتب اسم ولي الأمر': "Enter the guardian's name",
+  'اكتب رقم الموبايل': 'Enter the mobile number',
+  'اكتب الهدف': 'Enter the goal',
+  'اكتب الملخص': 'Enter the summary',
+  'اكتب المتابعة': 'Enter the follow-up',
+  'اكتب الاسم': 'Enter the name',
+  'اكتب الإيميل': 'Enter the email',
+  'النص فاضي': 'The text is empty',
+  'اكتب الإيميل والباسورد': 'Enter your email and password',
+  'الباسورد ٦ حروف على الأقل': 'Password must be at least 6 characters',
+  'الرابط لازم يبدأ بـ https://': 'The URL must start with https://',
+  'المفتاح مش مظبوط': 'The key looks wrong',
+  'تم الحفظ': 'Saved',
+  'الملف أكبر من ١٥ ميجا': 'The file is larger than 15 MB',
+  'جارٍ الرفع…': 'Uploading…',
+  'جارٍ الدخول…': 'Signing in…',
+  'جارٍ الإنشاء…': 'Creating…',
+  'جارٍ الحفظ…': 'Saving…',
+  'افتح قائمة المتصفح واختار «إضافة إلى الشاشة الرئيسية»': 'Open the browser menu and choose "Add to Home screen"',
+  'حصلت مشكلة في تحميل الصفحة.': 'Something went wrong loading the page.',
+  'صفحة غير موجودة': 'Page not found',
+  'الملف مش موجود أو مالكش صلاحية': "File not found, or you don't have permission",
+  'تأكيد': 'Confirm',
+  'حذف الملف': 'Delete file',
+  'تأكيد موعد': 'Appointment confirmation',
+  'تغيير موعد': 'Appointment change',
+  'تذكير قبل الموعد': 'Appointment reminder',
+  'متابعة مع الأسرة': 'Family follow-up',
+  'اللغة': 'Language',
+  'العربية': 'Arabic',
+  'English': 'English'
+};
+
+/* أنماط للجمل اللي فيها أرقام أو بيانات */
+const RULES = [
+  [/^(\d+) ملف$/, '$1 files'],
+  [/^(\d+) ملف$/, '$1 file'],
+  [/^(\d+) حساب$/, '$1 accounts'],
+  [/^(\d+) حركة$/, '$1 entries'],
+  [/^(\d+) في الانتظار$/, '$1 pending'],
+  [/^حاضر (\d+)$/, 'Present $1'],
+  [/^متأخر (\d+)$/, 'Late $1'],
+  [/^غايب (\d+)$/, 'Absent $1'],
+  [/^غاب (\d+)$/, 'Absent $1'],
+  [/^بعذر (\d+)$/, 'Excused $1'],
+  [/^لسه (\d+)$/, 'Not yet $1'],
+  [/^(\d+) جلسة$/, '$1 sessions'],
+  [/^(\d+) جلسات$/, '$1 sessions'],
+  [/^(\d+) د$/, '$1 min'],
+  [/^(\d+) دقيقة$/, '$1 min'],
+  [/^(\d+) ساعة$/, '$1 hr'],
+  [/^(\d+) ساعة و(\d+) دقيقة$/, '$1 hr $2 min'],
+  [/^\((\d+) د\)$/, '($1 min)'],
+  [/^(.+) \((\d+) د\)$/, '$1 ($2 min)'],
+  [/^رسالة لـ (.+)$/, 'Message to $1'],
+  [/^على الاستضافة\.$/, 'on your hosting.'],
+  [/^مفيش (.+)$/, 'No $1'],
+  [/^جارٍ (.+)…$/, 'Loading…']
+];
+
+function lookup(str) {
+  if (Object.prototype.hasOwnProperty.call(DICT, str)) return DICT[str];
+  return undefined;
+}
+
+function applyRules(str) {
+  for (const [re, rep] of RULES) {
+    if (re.test(str)) return str.replace(re, rep);
+  }
+  return undefined;
+}
+
+/** ترجمة نص واحد */
+function t(str) {
+  const s = String(str ?? '');
+  if (LANG !== 'en' || !s) return s;
+  const exact = lookup(s);
+  if (exact !== undefined) return exact;
+  const ruled = applyRules(s);
+  if (ruled !== undefined) return ruled;
+  // جمل مركّبة بفاصل: "مدير المركز · 01001234567"
+  for (const sep of [' · ', ' — ']) {
+    if (s.includes(sep)) {
+      const parts = s.split(sep).map((p) => t(p));
+      const joined = parts.join(sep);
+      if (joined !== s) return joined;
+    }
+  }
+  return s;
+}
+
+/* ---------- الترجمة في الصفحة ---------- */
+const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT']);
+const ATTRS = ['placeholder', 'aria-label', 'title'];
+
+function translateTextNode(node) {
+  const raw = node.nodeValue;
+  if (!raw) return;
+  const key = raw.trim();
+  if (!key || !/[\u0600-\u06FF]/.test(key)) return;
+  const out = t(key);
+  if (out !== key) node.nodeValue = raw.replace(key, out);
+}
+
+function translateElement(el) {
+  if (el.dataset && el.dataset.noI18n !== undefined) return;
+  for (const a of ATTRS) {
+    const v = el.getAttribute && el.getAttribute(a);
+    if (v && /[\u0600-\u06FF]/.test(v)) {
+      const out = t(v);
+      if (out !== v) el.setAttribute(a, out);
+    }
+  }
+  if (SKIP.has(el.tagName)) {
+    if (el.tagName === 'INPUT' && el.type === 'button') translateTextNode({ nodeValue: el.value });
+    return;
+  }
+  for (const child of Array.from(el.childNodes)) {
+    if (child.nodeType === 3) translateTextNode(child);
+    else if (child.nodeType === 1) translateElement(child);
+  }
+}
+
+function translateTree(root) {
+  if (LANG !== 'en' || !root) return;
+  if (root.nodeType === 3) { translateTextNode(root); return; }
+  if (root.nodeType !== 1) return;
+  if (root.dataset && root.dataset.noI18n !== undefined) return;
+  for (const child of Array.from(root.childNodes)) {
+    if (child.nodeType === 3) translateTextNode(child);
+    else if (child.nodeType === 1) translateElement(child);
+  }
+  for (const a of ATTRS) {
+    const v = root.getAttribute && root.getAttribute(a);
+    if (v && /[\u0600-\u06FF]/.test(v)) root.setAttribute(a, t(v));
+  }
+}
+
+let observer = null;
+
+function startObserver() {
+  if (LANG !== 'en' || typeof MutationObserver === 'undefined' || observer) return;
+  observer = new MutationObserver((muts) => {
+    for (const m of muts) {
+      if (m.type === 'characterData') {
+        const parent = m.target.parentElement;
+        if (parent && !(parent.dataset && parent.dataset.noI18n !== undefined)) translateTextNode(m.target);
+      } else {
+        for (const n of m.addedNodes) {
+          if (n.nodeType === 1) translateTree(n);
+          else if (n.nodeType === 3) translateTextNode(n);
+        }
+      }
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+}
+
+function stopObserver() {
+  if (observer) { observer.disconnect(); observer = null; }
+}
+
+/** عنوان الصفحة */
+function pageTitle(part) {
+  const suffix = LANG === 'en' ? 'ABC Centre' : 'مركز إيه بي سي';
+  return part ? `${t(part)} — ${suffix}` : (LANG === 'en' ? 'ABC Centre — Clinic management' : 'مركز إيه بي سي — إدارة المركز');
+}
+
+__exports.initLang = initLang;
+__exports.getLang = getLang;
+__exports.isEN = isEN;
+__exports.setLang = setLang;
+__exports.applyDocument = applyDocument;
+__exports.t = t;
+__exports.translateTree = translateTree;
+__exports.startObserver = startObserver;
+__exports.stopObserver = stopObserver;
+__exports.pageTitle = pageTitle;
+
+};
+
+__defs["js/screens/admin.js"] = function (__exports, __req) {
+/* المزيد: الفريق، الخدمات، القوالب، السجل، الإعدادات، المتابعات */
+
+const api = __req("js/api.js");
+const { isEN, setLang } = __req("js/i18n.js");
+const { icon, esc, toast, emptyState, sheet, confirmSheet, chip, bdiVars } = __req("js/ui.js");
+const { fmtDate, fmtTime, fmtClock, fmtDateTime, dateKey, weekdayOfKey, WEEKDAYS, waLink, TEMPLATE_KEYS, TEMPLATE_VARS, fillTemplate } = __req("js/util.js");
+const { staff, staffMap, staffName, services, servicesMap, templates, clearMemo, displayName, ROLE_LABEL, ENTITY_LABEL, ACTION_LABEL, FOLLOWUP_STATUS, buildMessage, messageVars, clinicName, can, DEFAULT_TEMPLATES } = __req("js/data.js");
+
+/* ==================== المزيد ==================== */
+const more = {
+  async render(ctx) {
+    const me = ctx.me;
+    const items = [
+      can(me, 'manageTeam') && ['#/team', 'user', 'الفريق والصلاحيات', 'الموظفين، الأدوار، وساعات العمل'],
+      ['#/followups', 'note', 'المتابعات مع الأسرة', 'اعتماد وإرسال على واتساب'],
+      can(me, 'manageServices') && ['#/services', 'doc', 'الخدمات والأسعار', 'مدة الجلسة والسعر'],
+      can(me, 'manageTemplates') && ['#/templates', 'edit', 'قوالب رسائل واتساب', 'نصوص الرسائل الجاهزة'],
+      can(me, 'viewLog') && ['#/log', 'log', 'سجل التغييرات', 'مين عمل إيه وامتى'],
+      ['#/settings', 'settings', 'الإعدادات', 'الاتصال، المزامنة، الحساب']
+    ].filter(Boolean);
+
+    ctx.root.innerHTML = `
+      <div class="topbar"><div class="titles"><h1>المزيد</h1></div></div>
+      <div class="main">
+        <div class="card">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div class="avatar" style="width:48px;height:48px;flex:0 0 48px;border-radius:14px;background:var(--brand-soft);color:var(--brand-ink);display:grid;place-items:center;font-weight:700">
+              ${esc((displayName(me) || '؟').slice(0, 1))}
+            </div>
+            <div style="flex:1;min-width:0">
+              <div style="font-weight:700">${esc(displayName(me) || '')}</div>
+              <div class="small muted">${esc(ROLE_LABEL[me.role] || '')} · ${esc(api.currentUser()?.email || '')}</div>
+            </div>
+          </div>
+        </div>
+        <div class="list" style="margin-top:12px">
+          ${items.map(([href, ic, title, sub]) => `
+            <div class="row" data-go="${href}">
+              <div class="avatar">${icon(ic, 20)}</div>
+              <div class="body"><div class="title">${esc(title)}</div><div class="sub">${esc(sub)}</div></div>
+              <div class="end">${icon('chevron', 16, 'chev-fwd')}</div>
+            </div>`).join('')}
+        </div>
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin-bottom:8px">اللغة</h3>
+          <div class="seg" data-no-i18n style="display:inline-flex">
+            <button data-lang="ar" class="${isEN() ? '' : 'on'}">العربية</button>
+            <button data-lang="en" class="${isEN() ? 'on' : ''}">English</button>
+          </div>
+        </div>
+        <div class="btn-row" style="margin-top:16px">
+          <button class="btn ghost block" id="logout">${icon('logout', 18)} تسجيل الخروج</button>
+        </div>
+        <p class="small muted center" style="margin-top:18px">${esc(clinicName())}</p>
+      </div>`;
+
+    ctx.root.querySelectorAll('[data-go]').forEach((r) => { r.onclick = () => ctx.go(r.dataset.go); });
+    ctx.root.querySelectorAll('[data-lang]').forEach((b) => {
+      b.onclick = () => { setLang(b.dataset.lang); ctx.reload(true); };
+    });
+    ctx.root.querySelector('#logout').onclick = async () => {
+      const ok = await confirmSheet('تسجيل الخروج من الجهاز ده؟', { okLabel: 'خروج' });
+      if (!ok) return;
+      await api.signOut();
+      ctx.reload(true);
+    };
+  }
+};
+
+/* ==================== الفريق ==================== */
+const team = {
+  async render(ctx) {
+    if (!can(ctx.me, 'manageTeam')) { ctx.go('#/more'); return; }
+    ctx.root.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn plain" data-back>${icon('back', 20)}</button>
+        <div class="titles"><h1>الفريق</h1><div class="sub" id="sub"></div></div>
+      </div>
+      <div class="main"><div id="body"></div></div>`;
+    ctx.root.querySelector('[data-back]').onclick = () => ctx.go('#/more');
+    const body = ctx.root.querySelector('#body');
+
+    async function load() {
+      body.innerHTML = `<div class="card">${emptyState('جارٍ التحميل…', 'clock')}</div>`;
+      try {
+        const rows = await staff(true);
+        ctx.root.querySelector('#sub').textContent = `${rows.length} حساب`;
+        body.innerHTML = `
+          <div class="list">
+            ${rows.map((p) => `
+              <div class="row" data-p="${p.id}">
+                <div class="avatar">${esc((displayName(p) || '؟').slice(0, 1))}</div>
+                <div class="body">
+                  <div class="title">${esc(displayName(p) || 'بدون اسم')}</div>
+                  <div class="sub">${esc(ROLE_LABEL[p.role] || '')}${p.phone ? ' · ' + esc(p.phone) : ''}</div>
+                </div>
+                <div class="end">
+                  ${p.active ? chip('مفعّل', 'ok') : chip('موقوف', 'warn')}
+                </div>
+              </div>`).join('')}
+          </div>
+          <div class="card" style="margin-top:12px">
+            <p class="small muted">الموظف الجديد يعمل «إنشاء حساب» من شاشة الدخول بنفسه، وبعدها يظهر هنا كـ «موقوف» لحد ما تفعّله وتحدد دوره.</p>
+          </div>`;
+        body.querySelectorAll('[data-p]').forEach((r) => {
+          const p = rows.find((x) => x.id === r.dataset.p);
+          r.onclick = () => openMemberSheet(ctx, p, load);
+        });
+      } catch (e) {
+        body.innerHTML = `<div class="card">${emptyState(e.message || 'تعذّر التحميل', 'cloudOff')}</div>`;
+      }
+    }
+    await load();
+  }
+};
+
+function openMemberSheet(ctx, p, onSaved) {
+  const isSelf = p.id === ctx.me.id;
+  const body = `
+    <div class="stack">
+      <div class="field">
+        <label>الاسم</label>
+        <input class="input" id="m-name" value="${esc(p.full_name || '')}">
+      </div>
+      <div class="field">
+        <label>الاسم بالإنجليزي</label>
+        <input class="input" id="m-name-en" dir="ltr" value="${esc(p.full_name_en || '')}">
+        <div class="help">بيظهر لما لغة التطبيق تبقى إنجليزي.</div>
+      </div>
+      <div class="field">
+        <label>الموبايل</label>
+        <input class="input" id="m-phone" dir="ltr" value="${esc(p.phone || '')}">
+      </div>
+      <div class="field">
+        <label>الدور</label>
+        <select class="select" id="m-role" ${isSelf ? 'disabled' : ''}>
+          <option value="manager" ${p.role === 'manager' ? 'selected' : ''}>مدير المركز — كل حاجة</option>
+          <option value="secretary" ${p.role === 'secretary' ? 'selected' : ''}>سكرتارية — ملفات الأطفال والحضور والمواعيد</option>
+          <option value="specialist" ${p.role === 'specialist' ? 'selected' : ''}>أخصائي — الملفات السريرية والجلسات</option>
+        </select>
+      </div>
+      <label class="check">
+        <input type="checkbox" id="m-active" ${p.active ? 'checked' : ''} ${isSelf ? 'disabled' : ''}>
+        الحساب مفعّل ويقدر يدخل
+      </label>
+      ${isSelf ? '<p class="small muted">مش هتقدر تغيّر دورك أو توقف حسابك بنفسك.</p>' : ''}
+      <button class="btn primary block" id="m-save">حفظ</button>
+      <div class="divider"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>ساعات العمل</h3>
+        <button class="btn sm" id="h-add">${icon('plus', 15)} إضافة</button>
+      </div>
+      <div id="hours"></div>
+    </div>`;
+
+  const s = sheet({ title: displayName(p) || 'حساب', body });
+  const g = (q) => s.body.querySelector(q);
+
+  g('#m-save').onclick = async () => {
+    try {
+      const patch = {
+        full_name: g('#m-name').value.trim() || p.full_name,
+        full_name_en: g('#m-name-en').value.trim() || null,
+        phone: g('#m-phone').value.trim() || null
+      };
+      if (!isSelf) {
+        patch.role = g('#m-role').value;
+        patch.active = g('#m-active').checked;
+      }
+      await api.update('profiles', p.id, patch);
+      clearMemo();
+      toast('اتحفظ', 'ok');
+      s.close(); onSaved?.();
+    } catch (e) { toast(e.message || 'تعذّر الحفظ', 'err'); }
+  };
+
+  async function loadHours() {
+    const box = g('#hours');
+    box.innerHTML = `<div class="small muted">جارٍ التحميل…</div>`;
+    const rows = await api.get('specialist_hours', `select=*&specialist_id=eq.${p.id}&order=weekday.asc`) || [];
+    if (!rows.length) {
+      box.innerHTML = `<div class="small muted">مفيش ساعات عمل. من غيرها شاشة الحجز مش هتقدر تقترح مواعيد.</div>`;
+      return;
+    }
+    box.innerHTML = rows.map((h) => `
+      <div class="att-row" data-h="${h.id}">
+        <div class="att-name">
+          ${WEEKDAYS[h.weekday]}
+          <div class="small muted mono">${fmtClock(h.start_time)} — ${fmtClock(h.end_time)} · كل ${h.slot_minutes} د</div>
+        </div>
+        <button class="btn sm danger" data-del="${h.id}">${icon('trash', 14)}</button>
+      </div>`).join('');
+    box.querySelectorAll('[data-del]').forEach((b) => {
+      b.onclick = async () => {
+        await api.remove('specialist_hours', b.dataset.del);
+        loadHours();
+      };
+    });
+  }
+
+  g('#h-add').onclick = () => {
+    const hb = `
+      <div class="stack">
+        <div class="field">
+          <label>اليوم</label>
+          <select class="select" id="h-wd">${WEEKDAYS.map((d, i) => `<option value="${i}">${d}</option>`).join('')}</select>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>من</label><input class="input" type="time" id="h-from" value="10:00"></div>
+          <div class="field"><label>إلى</label><input class="input" type="time" id="h-to" value="18:00"></div>
+        </div>
+        <div class="field">
+          <label>المدة بين المواعيد (دقيقة)</label>
+          <input class="input" type="number" id="h-slot" value="45" min="5" step="5">
+        </div>
+        <button class="btn primary block" id="h-save">حفظ</button>
+      </div>`;
+    const s2 = sheet({ title: 'ساعات عمل', body: hb });
+    const g2 = (q) => s2.body.querySelector(q);
+    g2('#h-save').onclick = async () => {
+      try {
+        await api.insert('specialist_hours', {
+          specialist_id: p.id,
+          weekday: Number(g2('#h-wd').value),
+          start_time: g2('#h-from').value,
+          end_time: g2('#h-to').value,
+          slot_minutes: Number(g2('#h-slot').value) || 45
+        });
+        s2.close();
+        loadHours();
+      } catch (e) { toast(e.message || 'تعذّر الحفظ', 'err'); }
+    };
+  };
+
+  loadHours();
+}
+
+/* ==================== الخدمات ==================== */
+const servicesScreen = {
+  async render(ctx) {
+    if (!can(ctx.me, 'manageServices')) { ctx.go('#/more'); return; }
+    ctx.root.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn plain" data-back>${icon('back', 20)}</button>
+        <div class="titles"><h1>الخدمات</h1></div>
+        <button class="icon-btn" id="add">${icon('plus', 20)}</button>
+      </div>
+      <div class="main"><div id="body"></div></div>`;
+    ctx.root.querySelector('[data-back]').onclick = () => ctx.go('#/more');
+    const body = ctx.root.querySelector('#body');
+
+    async function load() {
+      const rows = await services(true);
+      body.innerHTML = `<div class="list">
+        ${rows.length ? rows.map((s) => `
+          <div class="row" data-s="${s.id}">
+            <div class="avatar">${icon('doc', 18)}</div>
+            <div class="body">
+              <div class="title">${esc(s.name)}</div>
+              <div class="sub">${s.duration_minutes} دقيقة${s.price ? ' · ' + Number(s.price) + ' جنيه' : ''}${s.active ? '' : ' · موقوفة'}</div>
+            </div>
+            <div class="end">${icon('edit', 16)}</div>
+          </div>`).join('') : `<div class="card">${emptyState('مفيش خدمات', 'doc')}</div>`}
+      </div>`;
+      body.querySelectorAll('[data-s]').forEach((r) => {
+        r.onclick = () => openServiceForm(rows.find((x) => x.id === r.dataset.s), load);
+      });
+    }
+
+    ctx.root.querySelector('#add').onclick = () => openServiceForm(null, load);
+    await load();
+  }
+};
+
+function openServiceForm(svc, onSaved) {
+  const isEdit = !!svc;
+  const body = `
+    <div class="stack">
+      <div class="field">
+        <label>اسم الخدمة <span class="req">*</span></label>
+        <input class="input" id="s-name" value="${esc(svc?.name || '')}">
+      </div>
+      <div class="field-row">
+        <div class="field"><label>المدة (دقيقة)</label><input class="input" type="number" id="s-dur" value="${svc?.duration_minutes || 45}" min="5" step="5"></div>
+        <div class="field"><label>السعر (جنيه)</label><input class="input" type="number" id="s-price" value="${svc?.price ?? ''}" min="0"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="s-active" ${!svc || svc.active ? 'checked' : ''}> الخدمة متاحة</label>
+      <button class="btn primary block" id="s-save">${isEdit ? 'حفظ' : 'إضافة'}</button>
+    </div>`;
+  const s = sheet({ title: isEdit ? 'تعديل خدمة' : 'خدمة جديدة', body });
+  const g = (q) => s.body.querySelector(q);
+  g('#s-save').onclick = async () => {
+    const name = g('#s-name').value.trim();
+    if (!name) return toast('اكتب اسم الخدمة', 'err');
+    const payload = {
+      name,
+      duration_minutes: Number(g('#s-dur').value) || 45,
+      price: g('#s-price').value ? Number(g('#s-price').value) : null,
+      active: g('#s-active').checked
+    };
+    try {
+      if (isEdit) await api.update('services', svc.id, payload);
+      else await api.insert('services', payload);
+      clearMemo();
+      s.close(); toast('اتحفظ', 'ok'); onSaved?.();
+    } catch (e) { toast(e.message || 'تعذّر الحفظ', 'err'); }
+  };
+}
+
+/* ==================== القوالب ==================== */
+const templatesScreen = {
+  async render(ctx) {
+    if (!can(ctx.me, 'manageTemplates')) { ctx.go('#/more'); return; }
+    ctx.root.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn plain" data-back>${icon('back', 20)}</button>
+        <div class="titles"><h1>قوالب الرسائل</h1><div class="sub">النصوص اللي بتتبعت على واتساب</div></div>
+      </div>
+      <div class="main"><div id="body"></div></div>`;
+    ctx.root.querySelector('[data-back]').onclick = () => ctx.go('#/more');
+    const body = ctx.root.querySelector('#body');
+
+    async function load() {
+      const rows = await api.get('message_templates', 'select=*') || [];
+      const map = new Map(rows.map((r) => [r.key, r]));
+      body.innerHTML = `
+        <div class="card" style="margin-bottom:12px">
+          <p class="small muted">المتغيرات اللي بتتغير لوحدها:
+            <span class="mono">${TEMPLATE_VARS.map((v) => bdiVars(esc(v))).join(' ')}</span>
+          </p>
+        </div>
+        <div class="list">
+          ${TEMPLATE_KEYS.map(({ key, label }) => {
+            const r = map.get(key);
+            return `<div class="card" data-t="${key}">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+                <div style="font-weight:600">${esc(label)}</div>
+                ${icon('edit', 16)}
+              </div>
+              <div class="small muted" style="white-space:pre-wrap">${bdiVars(esc((r?.body || DEFAULT_TEMPLATES[key] || '').slice(0, 160)))}…</div>
+            </div>`;
+          }).join('')}
+        </div>`;
+      body.querySelectorAll('[data-t]').forEach((c) => {
+        c.onclick = () => openTemplateForm(c.dataset.t, map.get(c.dataset.t), load);
+      });
+    }
+    await load();
+  }
+};
+
+function openTemplateForm(key, row, onSaved) {
+  const label = (TEMPLATE_KEYS.find((t) => t.key === key) || {}).label || key;
+  const body = `
+    <div class="stack">
+      <div class="field">
+        <label>نص الرسالة</label>
+        <textarea class="textarea" id="t-body" rows="9">${esc(row?.body || DEFAULT_TEMPLATES[key] || '')}</textarea>
+        <div class="help">سيب المتغيرات زي ما هي عشان تتملي لوحدها.</div>
+      </div>
+      <button class="btn primary block" id="t-save">حفظ</button>
+    </div>`;
+  const s = sheet({ title: label, body });
+  const g = (q) => s.body.querySelector(q);
+  g('#t-save').onclick = async () => {
+    const text = g('#t-body').value.trim();
+    if (!text) return toast('النص فاضي', 'err');
+    try {
+      if (row) await api.update('message_templates', row.id, { body: text });
+      else await api.insert('message_templates', { key, title: label, body: text });
+      clearMemo();
+      s.close(); toast('اتحفظ', 'ok'); onSaved?.();
+    } catch (e) { toast(e.message || 'تعذّر الحفظ', 'err'); }
+  };
+}
+
+/* ==================== سجل التغييرات ==================== */
+const logScreen = {
+  async render(ctx) {
+    if (!can(ctx.me, 'viewLog')) { ctx.go('#/more'); return; }
+    ctx.root.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn plain" data-back>${icon('back', 20)}</button>
+        <div class="titles"><h1>سجل التغييرات</h1><div class="sub" id="sub"></div></div>
+      </div>
+      <div class="main"><div id="body"></div></div>`;
+    ctx.root.querySelector('[data-back]').onclick = () => ctx.go('#/more');
+    const body = ctx.root.querySelector('#body');
+    body.innerHTML = `<div class="card">${emptyState('جارٍ التحميل…', 'clock')}</div>`;
+    try {
+      const rows = await api.get('change_log', 'select=*&order=created_at.desc&limit=200') || [];
+      ctx.root.querySelector('#sub').textContent = `${rows.length} حركة`;
+      body.innerHTML = `<div class="card">${rows.length ? rows.map((r) => `
+        <div class="att-row">
+          <div class="att-name">
+            <span style="font-weight:600">${esc(ACTION_LABEL[r.action] || r.action)}</span>
+            ${esc(ENTITY_LABEL[r.entity] || r.entity)}
+            ${r.label ? '— ' + esc(r.label) : ''}
+            ${r.changed?.length ? `<div class="small muted">${esc(r.changed.map((c) => c).join('، '))}</div>` : ''}
+          </div>
+          <div class="small muted nowrap">
+            ${esc(r.actor_name || '')}<br>${esc(fmtDate(dateKey(new Date(r.created_at)), 'short'))} ${esc(fmtTime(r.created_at))}
+          </div>
+        </div>`).join('') : emptyState('السجل فاضي', 'log')}</div>`;
+    } catch (e) {
+      body.innerHTML = `<div class="card">${emptyState(e.message || 'تعذّر التحميل', 'cloudOff')}</div>`;
+    }
+  }
+};
+
+/* ==================== المتابعات ==================== */
+const followupsScreen = {
+  async render(ctx) {
+    const me = ctx.me;
+    ctx.root.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn plain" data-back>${icon('back', 20)}</button>
+        <div class="titles"><h1>المتابعات</h1><div class="sub" id="sub"></div></div>
+      </div>
+      <div class="main"><div id="body"></div></div>`;
+    ctx.root.querySelector('[data-back]').onclick = () => ctx.go('#/more');
+    const body = ctx.root.querySelector('#body');
+    body.innerHTML = `<div class="card">${emptyState('جارٍ التحميل…', 'clock')}</div>`;
+    try {
+      const [rows, kids, tpl] = await Promise.all([
+        api.get('followups', 'select=*&order=created_at.desc&limit=100'),
+        api.get('children', 'select=id,full_name,guardian_name,guardian_phone'),
+        templates()
+      ]);
+      const kidMap = new Map((kids || []).map((k) => [k.id, k]));
+      const list = (rows || []).filter((f) => f.status !== 'shared');
+      ctx.root.querySelector('#sub').textContent = `${list.length} في الانتظار`;
+      body.innerHTML = `<div class="list">
+        ${list.length ? list.map((f) => {
+          const kid = kidMap.get(f.child_id);
+          const st = FOLLOWUP_STATUS[f.status];
+          const msg = buildMessage('followup', tpl, messageVars({ child: kid, followup: f.body }));
+          return `<div class="card">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+              <div style="font-weight:600">${esc(kid?.full_name || 'طفل')}</div>
+              ${chip(st.label, st.chip)}
+            </div>
+            <div class="small muted" style="margin-top:4px">${esc(fmtDate(dateKey(new Date(f.created_at)), 'short'))}</div>
+            <div class="small" style="margin-top:8px;white-space:pre-wrap">${esc(f.body.slice(0, 220))}${f.body.length > 220 ? '…' : ''}</div>
+            <div class="btn-row" style="margin-top:10px">
+              ${f.status === 'draft' && me.role === 'manager' ? `<button class="btn sm soft" data-approve="${f.id}">اعتماد</button>` : ''}
+              ${f.status === 'approved' && kid?.guardian_phone ? `<a class="btn wa sm" href="${esc(waLink(kid.guardian_phone, msg))}" target="_blank" rel="noopener">${icon('whatsapp', 15)} إرسال</a><button class="btn sm" data-shared="${f.id}">تم الإرسال</button>` : ''}
+              ${f.status === 'draft' && me.role !== 'manager' ? `<span class="small muted">مستنية اعتماد المدير</span>` : ''}
+            </div>
+          </div>`;
+        }).join('') : `<div class="card">${emptyState('مفيش متابعات في الانتظار', 'note')}</div>`}
+      </div>`;
+
+      body.querySelectorAll('[data-approve]').forEach((b) => {
+        b.onclick = async () => {
+          await api.update('followups', b.dataset.approve, { status: 'approved', approved_by: me.id, approved_at: new Date().toISOString() });
+          toast('اتعتمدت', 'ok');
+          ctx.reload();
+        };
+      });
+      body.querySelectorAll('[data-shared]').forEach((b) => {
+        b.onclick = async () => {
+          await api.update('followups', b.dataset.shared, { status: 'shared', shared_at: new Date().toISOString() });
+          toast('اتسجلت كمُرسلة', 'ok');
+          ctx.reload();
+        };
+      });
+    } catch (e) {
+      body.innerHTML = `<div class="card">${emptyState(e.message || 'تعذّر التحميل', 'cloudOff')}</div>`;
+    }
+  }
+};
+
+/* ==================== الإعدادات ==================== */
+const settings = {
+  async render(ctx) {
+    const cfg = api.config();
+    const pending = await api.queueCount();
+    ctx.root.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn plain" data-back>${icon('back', 20)}</button>
+        <div class="titles"><h1>الإعدادات</h1></div>
+      </div>
+      <div class="main">
+        <div class="card">
+          <h3 style="margin-bottom:8px">الاتصال</h3>
+          <div class="kv"><span class="k">الحالة</span><span class="v">${navigator.onLine ? 'متصل' : 'بدون نت'}</span></div>
+          <div class="kv"><span class="k">المشروع</span><span class="v" dir="ltr" style="font-size:.8rem">${esc(cfg.SUPABASE_URL || '—')}</span></div>
+          <div class="kv"><span class="k">مزامنة معلّقة</span><span class="v">${pending}</span></div>
+          <div class="btn-row" style="margin-top:10px">
+            <button class="btn sm primary" id="sync">${icon('refresh', 15)} مزامنة الآن</button>
+            <button class="btn sm" id="reconfig">تعديل بيانات الاتصال</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:8px">المركز</h3>
+          <div class="kv"><span class="k">الاسم</span><span class="v">${esc(cfg.CLINIC_NAME || '—')}</span></div>
+          <div class="kv"><span class="k">العنوان</span><span class="v">${esc(cfg.CLINIC_ADDRESS || '—')}</span></div>
+          <div class="kv"><span class="k">الموبايل</span><span class="v" dir="ltr">${esc(cfg.CLINIC_PHONE || 'غير مسجل')}</span></div>
+          <p class="small muted" style="margin-top:8px">لتغيير اسم المركز، عدّل ملف <span class="mono">config.js</span> على الاستضافة.</p>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:8px">الجهاز</h3>
+          <div class="btn-row">
+            <button class="btn sm" id="install">${icon('install', 15)} تثبيت التطبيق</button>
+            <button class="btn sm danger" id="clear">مسح البيانات المؤقتة</button>
+          </div>
+          <p class="small muted" style="margin-top:8px">المسح بيشيل النسخة المحفوظة على الجهاز بس — بيانات السيرفر ما بتتأثرش.</p>
+        </div>
+      </div>`;
+
+    ctx.root.querySelector('[data-back]').onclick = () => ctx.go('#/more');
+    ctx.root.querySelector('#sync').onclick = async () => {
+      try {
+        const n = await api.flushQueue();
+        toast(n ? `اتزامن ${n} حركة` : 'مفيش حاجة معلّقة', 'ok');
+        ctx.reload();
+      } catch (e) { toast(e.message || 'تعذّرت المزامنة', 'err'); }
+    };
+    ctx.root.querySelector('#reconfig').onclick = () => ctx.go('#/setup');
+    ctx.root.querySelector('#clear').onclick = async () => {
+      const ok = await confirmSheet('مسح النسخة المحلية من البيانات على الجهاز؟', { okLabel: 'مسح', danger: true });
+      if (!ok) return;
+      const { cacheClear } = await import('../store.js');
+      await cacheClear();
+      toast('اتمسح', 'ok');
+    };
+    ctx.root.querySelector('#install').onclick = () => {
+      if (window.__installPrompt) {
+        window.__installPrompt.prompt();
+        window.__installPrompt = null;
+      } else {
+        toast('افتح قائمة المتصفح واختار «إضافة إلى الشاشة الرئيسية»');
+      }
+    };
+  }
+};
+
+__exports.more = more;
+__exports.team = team;
+__exports.servicesScreen = servicesScreen;
+__exports.templatesScreen = templatesScreen;
+__exports.logScreen = logScreen;
+__exports.followupsScreen = followupsScreen;
+__exports.settings = settings;
+
+};
+
+__defs["js/screens/attendance.js"] = function (__exports, __req) {
+/* الحضور اليومي */
+
+const api = __req("js/api.js");
+const { icon, esc, toast, emptyState } = __req("js/ui.js");
+const { todayKey, addDays, fmtDate, dateKey, initials } = __req("js/util.js");
+const { ATTENDANCE_STATUS } = __req("js/data.js");
+
+const STATUS = [
+  ['present', 'حاضر'],
+  ['late', 'متأخر'],
+  ['absent', 'غايب'],
+  ['excused', 'بعذر']
+];
+
+__exports.default = {
+  async render(ctx) {
+    const state = { day: ctx.query.get('d') || todayKey(), records: new Map(), kids: [] };
+
+    ctx.root.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn arrow-prev" data-nav="prev" aria-label="اليوم السابق">${icon('chevron', 18)}</button>
+        <div class="titles center">
+          <h1 id="dayLabel"></h1>
+          <div class="sub" id="daySub"></div>
+        </div>
+        <button class="icon-btn arrow-next" data-nav="next" aria-label="اليوم التالي">${icon('chevron', 18)}</button>
+      </div>
+      <div class="main">
+        <div class="btn-row" style="margin-bottom:10px">
+          <button class="btn sm" id="todayBtn">النهاردة</button>
+          <button class="btn sm soft" id="allPresent">${icon('check', 15)} الكل حاضر</button>
+        </div>
+        <div class="card tight" id="summary" style="margin-bottom:12px"></div>
+        <div id="list"></div>
+      </div>`;
+
+    const listEl = ctx.root.querySelector('#list');
+    const sumEl = ctx.root.querySelector('#summary');
+    const labelEl = ctx.root.querySelector('#dayLabel');
+    const subEl = ctx.root.querySelector('#daySub');
+
+    function paintHeader() {
+      labelEl.textContent = fmtDate(state.day, 'long');
+      subEl.textContent = state.day === todayKey() ? 'النهاردة' : '';
+    }
+
+    function paintSummary() {
+      const counts = { present: 0, late: 0, absent: 0, excused: 0, none: 0 };
+      for (const k of state.kids) {
+        const r = state.records.get(k.id);
+        if (!r) counts.none++;
+        else counts[r.status] = (counts[r.status] || 0) + 1;
+      }
+      sumEl.innerHTML = `
+        <div class="chips">
+          <span class="chip ok">حاضر ${counts.present}</span>
+          <span class="chip warn">متأخر ${counts.late}</span>
+          <span class="chip danger">غايب ${counts.absent}</span>
+          <span class="chip">بعذر ${counts.excused}</span>
+          <span class="chip brand">لسه ${counts.none}</span>
+        </div>`;
+    }
+
+    function paintList() {
+      if (!state.kids.length) {
+        listEl.innerHTML = `<div class="card">${emptyState('مفيش أطفال نشطين. ضيف ملفات الأطفال الأول.', 'kids')}</div>`;
+        return;
+      }
+      listEl.innerHTML = `<div class="card">${state.kids.map((k) => {
+        const rec = state.records.get(k.id);
+        const cur = rec?.status || '';
+        return `
+          <div class="att-row" data-child="${k.id}">
+            <div class="att-name">${esc(k.full_name)}</div>
+            <div class="seg">
+              ${STATUS.map(([v, label]) => `<button data-v="${v}" class="${cur === v ? 'on' : ''}">${label}</button>`).join('')}
+            </div>
+          </div>`;
+      }).join('')}</div>`;
+      listEl.querySelectorAll('.att-row').forEach((row) => {
+        const childId = row.dataset.child;
+        row.querySelectorAll('button[data-v]').forEach((b) => {
+          b.onclick = () => mark(childId, b.dataset.v, row);
+        });
+      });
+    }
+
+    async function mark(childId, status, row) {
+      const prev = state.records.get(childId);
+      const rec = {
+        child_id: childId,
+        on_date: state.day,
+        status,
+        check_in_at: status === 'present' || status === 'late' ? new Date().toISOString() : null,
+        recorded_by: ctx.me.id
+      };
+      row.querySelectorAll('button[data-v]').forEach((b) => b.classList.toggle('on', b.dataset.v === status));
+      state.records.set(childId, rec);
+      paintSummary();
+      try {
+        await api.upsert('attendance', rec, 'child_id,on_date');
+      } catch (e) {
+        state.records.set(childId, prev);
+        if (prev) state.records.set(childId, prev); else state.records.delete(childId);
+        row.querySelectorAll('button[data-v]').forEach((b) => b.classList.toggle('on', prev?.status === b.dataset.v));
+        paintSummary();
+        toast(e.message || 'تعذّر الحفظ', 'err');
+      }
+    }
+
+    async function load() {
+      paintHeader();
+      listEl.innerHTML = `<div class="card">${emptyState('جارٍ التحميل…', 'clock')}</div>`;
+      try {
+        const [kids, recs] = await Promise.all([
+          api.get('children', 'select=id,full_name,status&status=eq.active&order=full_name.asc'),
+          api.get('attendance', `select=*&on_date=eq.${state.day}`)
+        ]);
+        state.kids = kids || [];
+        state.records = new Map((recs || []).map((r) => [r.child_id, r]));
+        paintSummary();
+        paintList();
+      } catch (e) {
+        listEl.innerHTML = `<div class="card">${emptyState(e.message || 'تعذّر التحميل', 'cloudOff')}</div>`;
+      }
+    }
+
+    ctx.root.querySelectorAll('[data-nav]').forEach((b) => {
+      b.onclick = () => {
+        state.day = addDays(state.day, b.dataset.nav === 'next' ? 1 : -1);
+        load();
+      };
+    });
+    ctx.root.querySelector('#todayBtn').onclick = () => { state.day = todayKey(); load(); };
+    ctx.root.querySelector('#allPresent').onclick = async () => {
+      for (const k of state.kids) {
+        if (!state.records.get(k.id)) await mark(k.id, 'present', listEl.querySelector(`[data-child="${k.id}"]`));
+      }
+      toast('اتسجل الحضور', 'ok');
+    };
+
+    await load();
+  }
+};
+
+};
+
+__defs["js/screens/auth.js"] = function (__exports, __req) {
+/* شاشات الدخول والإعداد */
+
+const api = __req("js/api.js");
+const { isEN, setLang } = __req("js/i18n.js");
+const { displayName } = __req("js/data.js");
+const { icon, toast, esc } = __req("js/ui.js");
+
+function renderSetup(ctx) {
+  const cfg = api.config();
+  ctx.root.innerHTML = `
+    <div class="auth">
+      <div class="logo">أ ب ج</div>
+      <h1>ربط التطبيق بقاعدة البيانات</h1>
+      <p class="sub">الصق القيمتين من حساب Supabase مرة واحدة على الجهاز ده.</p>
+      <div class="card">
+        <div class="field">
+          <label>Project URL</label>
+          <input class="input" id="su" dir="ltr" placeholder="https://xxxx.supabase.co" value="${esc(cfg.SUPABASE_URL || '')}">
+        </div>
+        <div class="field">
+          <label>anon public key</label>
+          <textarea class="textarea" id="sk" dir="ltr" rows="3" placeholder="eyJhbGciOi...">${esc(cfg.SUPABASE_ANON_KEY || '')}</textarea>
+        </div>
+        <button class="btn primary block" id="save">حفظ ومتابعة</button>
+      </div>
+      <p class="foot">لو مش عارف تجيبهم، راجع دليل التشغيل خطوة ٣.</p>
+    </div>`;
+
+  ctx.root.querySelector('#save').onclick = () => {
+    const url = ctx.root.querySelector('#su').value.trim();
+    const key = ctx.root.querySelector('#sk').value.trim();
+    if (!/^https?:\/\//i.test(url)) return toast('الرابط لازم يبدأ بـ https://', 'err');
+    if (key.length < 30) return toast('المفتاح مش مظبوط', 'err');
+    api.saveConfig(url, key);
+    toast('تم الحفظ', 'ok');
+    ctx.reload(true);
+  };
+}
+
+function renderLogin(ctx) {
+  const cfg = api.config();
+  ctx.root.innerHTML = `
+    <div class="auth">
+      <div class="logo">أ ب ج</div>
+      <h1>${esc(cfg.CLINIC_NAME || 'مركز إيه بي سي')}</h1>
+      <p class="sub">سجّل دخولك بحسابك الوظيفي</p>
+      <div class="card">
+        <div class="field">
+          <label>الإيميل</label>
+          <input class="input" id="email" type="email" dir="ltr" autocomplete="username" inputmode="email">
+        </div>
+        <div class="field">
+          <label>الباسورد</label>
+          <input class="input" id="pass" type="password" dir="ltr" autocomplete="current-password">
+        </div>
+        <button class="btn primary block" id="go">دخول</button>
+        <div class="divider"></div>
+        <button class="btn ghost block" id="toSignup">معنديش حساب — إنشاء حساب</button>
+      </div>
+      <p class="foot">كل موظف له حساب خاص. البيانات بتظهر حسب صلاحية كل حساب.</p>
+      <div class="center" style="margin-top:10px">
+        <button class="btn sm ghost" data-lang="${isEN() ? 'ar' : 'en'}" data-no-i18n>
+          ${isEN() ? 'العربية' : 'English'}
+        </button>
+      </div>
+    </div>`;
+
+  ctx.root.querySelectorAll('[data-lang]').forEach((b) => {
+    b.onclick = () => { setLang(b.dataset.lang); ctx.reload(true); };
+  });
+
+  const email = ctx.root.querySelector('#email');
+  const pass = ctx.root.querySelector('#pass');
+  const go = ctx.root.querySelector('#go');
+
+  async function submit() {
+    if (!email.value.trim() || !pass.value) return toast('اكتب الإيميل والباسورد', 'err');
+    go.disabled = true;
+    go.textContent = 'جارٍ الدخول…';
+    try {
+      await api.signIn(email.value, pass.value);
+      ctx.reload(true);
+    } catch (e) {
+      toast(e.message || 'تعذّر الدخول', 'err');
+      go.disabled = false;
+      go.textContent = 'دخول';
+    }
+  }
+
+  go.onclick = submit;
+  pass.addEventListener('keydown', (e) => { if (e.key === 'Enter') submit(); });
+  ctx.root.querySelector('#toSignup').onclick = () => ctx.go('#/signup');
+}
+
+function renderSignup(ctx) {
+  ctx.root.innerHTML = `
+    <div class="auth">
+      <div class="logo">أ ب ج</div>
+      <h1>إنشاء حساب موظف</h1>
+      <p class="sub">الحساب هيفضل موقوف لحد ما مدير المركز يفعّله.</p>
+      <div class="card">
+        <div class="field">
+          <label>الاسم بالكامل <span class="req">*</span></label>
+          <input class="input" id="name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label>الاسم بالإنجليزي (اختياري)</label>
+          <input class="input" id="nameEn" dir="ltr" autocomplete="off">
+        </div>
+        <div class="field">
+          <label>رقم الموبايل</label>
+          <input class="input" id="phone" dir="ltr" inputmode="tel" placeholder="01xxxxxxxxx">
+        </div>
+        <div class="field">
+          <label>الإيميل <span class="req">*</span></label>
+          <input class="input" id="email" type="email" dir="ltr" inputmode="email">
+        </div>
+        <div class="field">
+          <label>الباسورد <span class="req">*</span></label>
+          <input class="input" id="pass" type="password" dir="ltr" autocomplete="new-password">
+          <div class="help">٦ حروف على الأقل.</div>
+        </div>
+        <button class="btn primary block" id="go">إنشاء الحساب</button>
+        <div class="divider"></div>
+        <button class="btn ghost block" id="toLogin">عندي حساب — دخول</button>
+      </div>`;
+
+  const g = (id) => ctx.root.querySelector(id);
+  g('#toLogin').onclick = () => ctx.go('#/login');
+
+  g('#go').onclick = async () => {
+    const name = g('#name').value.trim();
+    const email = g('#email').value.trim();
+    const pass = g('#pass').value;
+    if (!name) return toast('اكتب الاسم', 'err');
+    if (!email) return toast('اكتب الإيميل', 'err');
+    if (pass.length < 6) return toast('الباسورد ٦ حروف على الأقل', 'err');
+    const btn = g('#go');
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الإنشاء…';
+    try {
+      const res = await api.signUp(email, pass, {
+        full_name: name,
+        full_name_en: g('#nameEn').value.trim() || '',
+        phone: g('#phone').value.trim()
+      });
+      if (res.access_token) {
+        toast('تم إنشاء الحساب', 'ok');
+        ctx.reload(true);
+      } else {
+        ctx.root.querySelector('.card').innerHTML = `
+          <div class="center" style="padding:14px 4px">
+            <div style="color:var(--brand);margin-bottom:8px">${icon('checkCircle', 34)}</div>
+            <h2>تم إنشاء الحساب</h2>
+            <p class="small muted" style="margin-top:8px">افتح اللينك اللي اتبعت على إيميلك لتأكيد الحساب، بعدها ادخل عادي.</p>
+            <button class="btn primary block" id="back" style="margin-top:14px">رجوع للدخول</button>
+          </div>`;
+        ctx.root.querySelector('#back').onclick = () => ctx.go('#/login');
+      }
+    } catch (e) {
+      toast(e.message || 'تعذّر إنشاء الحساب', 'err');
+      btn.disabled = false;
+      btn.textContent = 'إنشاء الحساب';
+    }
+  };
+}
+
+function renderPending(ctx) {
+  ctx.root.innerHTML = `
+    <div class="auth">
+      <div class="logo">أ ب ج</div>
+      <h1>حسابك مستني تفعيل</h1>
+      <p class="sub">مدير المركز لسه ما فعّلش حسابك. لما يفعّله هتقدر تدخل وتشوف شغلك.</p>
+      <div class="card">
+        <div class="kv"><span class="k">الاسم</span><span class="v">${esc(displayName(ctx.me) || '')}</span></div>
+        <div class="kv"><span class="k">الإيميل</span><span class="v" dir="ltr">${esc(api.currentUser()?.email || '')}</span></div>
+        <div class="divider"></div>
+        <button class="btn block" id="again">تحقّق تاني</button>
+        <button class="btn ghost block" id="out" style="margin-top:8px">خروج</button>
+      </div>
+    </div>`;
+  ctx.root.querySelector('#again').onclick = () => ctx.reload(true);
+  ctx.root.querySelector('#out').onclick = async () => { await api.signOut(); ctx.reload(true); };
+}
+
+__exports.renderSetup = renderSetup;
+__exports.renderLogin = renderLogin;
+__exports.renderSignup = renderSignup;
+__exports.renderPending = renderPending;
+
+};
+
+__defs["js/screens/bookings.js"] = function (__exports, __req) {
+/* المواعيد والحجوزات */
+
+const api = __req("js/api.js");
+const { icon, esc, toast, emptyState, sheet, confirmSheet, chip, bdiVars } = __req("js/ui.js");
+const { todayKey, addDays, fmtDate, fmtTimeShort, fmtTime, keyToDate, dateKey, buildSlots, overlaps, minutesLabel, waLink } = __req("js/util.js");
+const { staffMap, staffName, servicesMap, services, activeStaff, templates, displayName, messageVars, buildMessage, waBtn, SESSION_STATUS, can, ROLE_LABEL } = __req("js/data.js");
+const { dayRange } = __req("js/screens/home.js");
+
+__exports.default = {
+  async render(ctx) {
+    const state = { day: ctx.query.get('d') || todayKey() };
+
+    ctx.root.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn arrow-prev" data-nav="prev" aria-label="اليوم السابق">${icon('chevron', 18)}</button>
+        <div class="titles center"><h1 id="dayLabel"></h1><div class="sub" id="daySub"></div></div>
+        <button class="icon-btn arrow-next" data-nav="next" aria-label="اليوم التالي">${icon('chevron', 18)}</button>
+      </div>
+      <div class="main">
+        <div class="btn-row" style="margin-bottom:10px">
+          <button class="btn sm primary" id="newBtn">${icon('plus', 15)} حجز جديد</button>
+          <button class="btn sm" id="todayBtn">النهاردة</button>
+        </div>
+        <div id="agenda"></div>
+      </div>`;
+
+    const agenda = ctx.root.querySelector('#agenda');
+    const labelEl = ctx.root.querySelector('#dayLabel');
+    const subEl = ctx.root.querySelector('#daySub');
+
+    let ctxData = { kids: [], staff: [], services: [], hours: [], templates: {} };
+
+    async function loadRefs(force = false) {
+      const [kids, st, svc, hrs, tpl] = await Promise.all([
+        api.get('children', 'select=id,full_name,guardian_name,guardian_phone,status&order=full_name.asc'),
+        activeStaff(force),
+        services(force),
+        api.get('specialist_hours', 'select=*').catch(() => []),
+        templates(force)
+      ]);
+      ctxData = { kids: kids || [], staff: st || [], services: svc || [], hours: hrs || [], templates: tpl || {} };
+    }
+
+    async function loadAgenda() {
+      labelEl.textContent = fmtDate(state.day, 'long');
+      subEl.textContent = state.day === todayKey() ? 'النهاردة' : '';
+      agenda.innerHTML = `<div class="card">${emptyState('جارٍ التحميل…', 'clock')}</div>`;
+      const { from, to } = dayRange(state.day);
+      try {
+        const [sessions] = await Promise.all([
+          api.get('sessions', `select=*&starts_at=gte.${encodeURIComponent(from.toISOString())}&starts_at=lt.${encodeURIComponent(to.toISOString())}&order=starts_at.asc`),
+          loadRefs()
+        ]);
+        const sMap = staffMap(ctxData.staff);
+        const svcMap = servicesMap(ctxData.services);
+        const kidMap = new Map(ctxData.kids.map((k) => [k.id, k]));
+        const rows = sessions || [];
+        if (!rows.length) {
+          agenda.innerHTML = `<div class="card">${emptyState('مفيش مواعيد في اليوم ده', 'calendar')}</div>`;
+          return;
+        }
+        agenda.innerHTML = `<div class="list">${rows.map((s) => card(s, kidMap, sMap, svcMap)).join('')}</div>`;
+        agenda.querySelectorAll('[data-session]').forEach((el) => {
+          el.onclick = (ev) => {
+            if (ev.target.closest('a')) return;
+            const s = rows.find((x) => x.id === el.dataset.session);
+            openSessionSheet(ctx, s, ctxData, { onChanged: loadAgenda });
+          };
+        });
+      } catch (e) {
+        agenda.innerHTML = `<div class="card">${emptyState(e.message || 'تعذّر التحميل', 'cloudOff')}</div>`;
+      }
+    }
+
+    function card(s, kidMap, sMap, svcMap) {
+      const kid = kidMap.get(s.child_id);
+      const st = SESSION_STATUS[s.status] || SESSION_STATUS.scheduled;
+      const svc = svcMap.get(s.service_id);
+      return `
+        <div class="row" data-session="${s.id}">
+          <div class="appt" style="flex:1;min-width:0">
+            <div class="time"><div class="h">${fmtTimeShort(s.starts_at)}</div><div class="m">${s.duration_minutes} د</div></div>
+            <div class="body">
+              <div class="title">${esc(kid?.full_name || 'طفل')}</div>
+              <div class="sub">${esc(svc?.name || 'جلسة')} · ${esc(staffName(sMap, s.specialist_id))}</div>
+              <div class="chips" style="margin-top:5px">${chip(st.label, st.chip)}</div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    ctx.root.querySelectorAll('[data-nav]').forEach((b) => {
+      b.onclick = () => { state.day = addDays(state.day, b.dataset.nav === 'next' ? 1 : -1); loadAgenda(); };
+    });
+    ctx.root.querySelector('#todayBtn').onclick = () => { state.day = todayKey(); loadAgenda(); };
+    ctx.root.querySelector('#newBtn').onclick = async () => {
+      if (!ctxData.kids.length) await loadRefs();
+      openBookingSheet(ctx, { day: state.day, data: ctxData, onSaved: loadAgenda });
+    };
+
+    await loadAgenda();
+    if (ctx.query.get('new')) {
+      openBookingSheet(ctx, { day: state.day, data: ctxData, onSaved: loadAgenda });
+    }
+  }
+};
+
+/* ---------- ورقة الموعد ---------- */
+async function openSessionSheet(ctx, s, data, { onChanged } = {}) {
+  const kidMap = new Map(data.kids.map((k) => [k.id, k]));
+  const kid = kidMap.get(s.child_id);
+  const sMap = staffMap(data.staff);
+  const svcMap = servicesMap(data.services);
+  const st = SESSION_STATUS[s.status] || SESSION_STATUS.scheduled;
+  const svc = svcMap.get(s.service_id);
+  const specialist = staffName(sMap, s.specialist_id);
+
+  const confirmText = buildMessage('confirm', data.templates, messageVars({ child: kid, session: s, specialist, service: svc?.name }));
+  const remindText = buildMessage('reminder', data.templates, messageVars({ child: kid, session: s, specialist, service: svc?.name }));
+
+  const body = `
+    <div class="stack">
+      <div class="chips">${chip(st.label, st.chip)} ${svc ? chip(svc.name, 'brand') : ''}</div>
+      <div class="kv"><span class="k">الطفل</span><span class="v">${esc(kid?.full_name || '')}</span></div>
+      <div class="kv"><span class="k">اليوم</span><span class="v">${esc(fmtDate(dateKey(new Date(s.starts_at)), 'long'))}</span></div>
+      <div class="kv"><span class="k">الساعة</span><span class="v">${esc(fmtTime(s.starts_at))} · ${esc(minutesLabel(s.duration_minutes))}</span></div>
+      <div class="kv"><span class="k">الأخصائي</span><span class="v">${esc(specialist)}</span></div>
+      ${s.room ? `<div class="kv"><span class="k">غرفة</span><span class="v">${esc(s.room)}</span></div>` : ''}
+      ${s.cancel_reason ? `<div class="kv"><span class="k">سبب الإلغاء</span><span class="v">${esc(s.cancel_reason)}</span></div>` : ''}
+      <div class="divider"></div>
+      <div class="btn-row">
+        ${kid?.guardian_phone ? waBtn(kid.guardian_phone, confirmText, `${icon('whatsapp', 16)} تأكيد الموعد`, 'btn wa sm') : ''}
+        ${kid?.guardian_phone ? waBtn(kid.guardian_phone, remindText, `${icon('whatsapp', 16)} تذكير`, 'btn wa-soft sm') : ''}
+      </div>
+      ${!kid?.guardian_phone ? `<p class="small muted">مفيش رقم موبايل متسجل لولي الأمر — ضيفه من ملف الطفل عشان تقدر تبعت واتساب.</p>` : ''}
+      <div class="divider"></div>
+      <div class="btn-row" id="ops"></div>
+    </div>`;
+
+  const s2 = sheet({ title: 'تفاصيل الموعد', body });
+
+  const ops = s2.body.querySelector('#ops');
+  const add = (label, cls, fn) => {
+    const b = document.createElement('button');
+    b.className = `btn sm ${cls}`;
+    b.innerHTML = label;
+    b.onclick = fn;
+    ops.appendChild(b);
+  };
+
+  if (s.status === 'scheduled') {
+    add(`${icon('check', 15)} تمت`, 'soft', async () => {
+      await api.update('sessions', s.id, { status: 'completed' });
+      toast('تم تسجيل الحضور', 'ok');
+      s2.close(); onChanged?.();
+    });
+    add(`${icon('clock', 15)} لم يحضر`, '', async () => {
+      await api.update('sessions', s.id, { status: 'no_show' });
+      toast('اتسجل لم يحضر');
+      s2.close(); onChanged?.();
+    });
+    add(`${icon('calendar', 15)} إعادة جدولة`, '', () => {
+      s2.close();
+      openBookingSheet(ctx, { day: dateKey(new Date(s.starts_at)), data, session: s, onSaved: onChanged });
+    });
+    add(`${icon('close', 15)} إلغاء`, 'danger', async () => {
+      const ok = await confirmSheet('تلغي الموعد ده؟', { okLabel: 'إلغاء الموعد', danger: true });
+      if (!ok) return;
+      await api.update('sessions', s.id, { status: 'cancelled' });
+      toast('اتلغى الموعد');
+      s2.close(); onChanged?.();
+    });
+  } else {
+    add(`${icon('refresh', 15)} رجّعه محجوز`, '', async () => {
+      await api.update('sessions', s.id, { status: 'scheduled' });
+      toast('رجع محجوز', 'ok');
+      s2.close(); onChanged?.();
+    });
+  }
+  if (can(ctx.me, 'manageTeam')) {
+    add(`${icon('trash', 15)} حذف`, 'danger', async () => {
+      const ok = await confirmSheet('حذف الموعد نهائيًا؟', { okLabel: 'حذف', danger: true });
+      if (!ok) return;
+      await api.remove('sessions', s.id);
+      toast('اتحذف');
+      s2.close(); onChanged?.();
+    });
+  }
+}
+
+/* ---------- حجز / إعادة جدولة ---------- */
+function openBookingSheet(ctx, { day, data, session = null, onSaved } = {}) {
+  const isEdit = !!session;
+  const me = ctx.me;
+  const staffList = me.role === 'specialist'
+    ? data.staff.filter((p) => p.id === me.id)
+    : data.staff.filter((p) => p.role !== 'secretary');
+  const defaultSpec = (staffList.find((p) => p.role === 'specialist') || staffList[0] || {}).id || '';
+  const kidOptions = data.kids.filter((k) => k.status !== 'closed');
+
+  const sel = {
+    child: session?.child_id || '',
+    service: session?.service_id || '',
+    specialist: session?.specialist_id || (me.role === 'specialist' ? me.id : defaultSpec),
+    day: day || todayKey(),
+    slot: session ? new Date(session.starts_at).toISOString() : '',
+    room: session?.room || ''
+  };
+
+  const body = `
+    <div class="stack">
+      <div class="field">
+        <label>الطفل <span class="req">*</span></label>
+        <select class="select" id="bk-child">
+          <option value="">— اختار —</option>
+          ${kidOptions.map((k) => `<option value="${k.id}" ${sel.child === k.id ? 'selected' : ''}>${esc(k.full_name)}${k.guardian_phone ? ' — ' + esc(k.guardian_phone) : ''}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field">
+        <label>الخدمة</label>
+        <select class="select" id="bk-service">
+          <option value="">— بدون —</option>
+          ${data.services.map((s) => `<option value="${s.id}" ${sel.service === s.id ? 'selected' : ''}>${esc(s.name)} (${s.duration_minutes} د)</option>`).join('')}
+        </select>
+      </div>
+      <div class="field">
+        <label>الأخصائي <span class="req">*</span></label>
+        <select class="select" id="bk-staff">
+          ${staffList.map((p) => `<option value="${p.id}" ${sel.specialist === p.id ? 'selected' : ''}>${esc(displayName(p))} — ${esc(ROLE_LABEL[p.role] || '')}</option>`).join('')}
+        </select>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>اليوم</label>
+          <input class="input" type="date" id="bk-day" value="${sel.day}">
+        </div>
+        <div class="field">
+          <label>المدة (دقيقة)</label>
+          <input class="input" type="number" id="bk-dur" min="5" step="5" value="${session?.duration_minutes || 45}">
+        </div>
+      </div>
+      <div class="field">
+        <label>المواعيد المتاحة</label>
+        <div id="bk-slots" class="slot-grid"><div class="small muted">اختار الأخصائي واليوم…</div></div>
+        <div class="field" id="bk-manual-wrap" hidden style="margin-top:10px">
+          <label>أو اكتب الوقت بنفسك</label>
+          <input class="input" type="time" id="bk-manual">
+          <div class="help">الأخصائي مش له ساعات عمل مسجلة في اليوم ده. سجّلها من «مواعيد العمل» في صفحة الفريق.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>غرفة / ملاحظة</label>
+        <input class="input" id="bk-room" value="${esc(sel.room)}" placeholder="اختياري">
+      </div>
+      <button class="btn primary block" id="bk-save">${isEdit ? 'حفظ التعديل' : 'حجز الموعد'}</button>
+    </div>`;
+
+  const s = sheet({ title: isEdit ? 'إعادة جدولة' : 'حجز موعد جديد', body });
+  const g = (id) => s.body.querySelector(id);
+
+  let busy = [];
+
+  async function loadBusy() {
+    const { from, to } = dayRange(sel.day);
+    const rows = await api.get('sessions',
+      `select=id,specialist_id,starts_at,duration_minutes,status&starts_at=gte.${encodeURIComponent(from.toISOString())}&starts_at=lt.${encodeURIComponent(to.toISOString())}`);
+    busy = (rows || []).filter((r) => r.status === 'scheduled' && r.id !== session?.id);
+  }
+
+  function paintSlots() {
+    const dur = Number(g('#bk-dur').value) || 45;
+    const hours = data.hours.filter((h) => h.specialist_id === sel.specialist);
+    const slots = buildSlots(hours, sel.day, dur);
+    const wrap = g('#bk-slots');
+    const manual = g('#bk-manual-wrap');
+
+    if (!slots.length) {
+      wrap.innerHTML = '';
+      manual.hidden = false;
+      return;
+    }
+    manual.hidden = true;
+    wrap.innerHTML = slots.map((slot) => {
+      const iso = slot.date.toISOString();
+      const taken = busy.some((b) => overlaps(b.starts_at, b.duration_minutes, iso, dur));
+      const on = sel.slot && new Date(sel.slot).getTime() === slot.date.getTime();
+      return `<button class="slot ${on ? 'on' : ''}" data-slot="${iso}" ${taken ? 'disabled' : ''}>${slot.label}</button>`;
+    }).join('');
+    wrap.querySelectorAll('[data-slot]').forEach((b) => {
+      b.onclick = () => {
+        sel.slot = b.dataset.slot;
+        wrap.querySelectorAll('.slot').forEach((x) => x.classList.toggle('on', x === b));
+      };
+    });
+  }
+
+  async function refreshSlots() {
+    g('#bk-slots').innerHTML = `<div class="small muted">جارٍ التحميل…</div>`;
+    try { await loadBusy(); } catch { busy = []; }
+    paintSlots();
+  }
+
+  g('#bk-staff').onchange = (e) => { sel.specialist = e.target.value; sel.slot = ''; refreshSlots(); };
+  g('#bk-day').onchange = (e) => { sel.day = e.target.value || todayKey(); sel.slot = ''; refreshSlots(); };
+  g('#bk-dur').onchange = () => { sel.slot = ''; paintSlots(); };
+  g('#bk-service').onchange = (e) => {
+    sel.service = e.target.value;
+    const svc = data.services.find((x) => x.id === sel.service);
+    if (svc) { g('#bk-dur').value = svc.duration_minutes; sel.slot = ''; paintSlots(); }
+  };
+  g('#bk-child').onchange = (e) => { sel.child = e.target.value; };
+
+  g('#bk-save').onclick = async () => {
+    const btn = g('#bk-save');
+    const manual = g('#bk-manual').value;
+    let startsAt = sel.slot;
+    if (!startsAt && manual) {
+      const [h, mi] = manual.split(':').map(Number);
+      startsAt = keyToDate(sel.day, h, mi).toISOString();
+    }
+    if (!sel.child) return toast('اختار الطفل', 'err');
+    if (!sel.specialist) return toast('اختار الأخصائي', 'err');
+    if (!startsAt) return toast('اختار ميعاد من المواعيد المتاحة', 'err');
+
+    const dur = Number(g('#bk-dur').value) || 45;
+    const payload = {
+      child_id: sel.child,
+      specialist_id: sel.specialist,
+      service_id: sel.service || null,
+      starts_at: startsAt,
+      duration_minutes: dur,
+      room: g('#bk-room').value.trim() || null,
+      status: 'scheduled'
+    };
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الحفظ…';
+    try {
+      let saved;
+      if (isEdit) saved = await api.update('sessions', session.id, payload);
+      else saved = await api.insert('sessions', { ...payload, created_by: me.id });
+      s.close();
+      toast(isEdit ? 'اتغيّر الموعد' : 'اتحجز الموعد', 'ok');
+      onSaved?.();
+
+      const kid = data.kids.find((k) => k.id === sel.child);
+      const specialist = staffName(staffMap(data.staff), sel.specialist);
+      const svc = data.services.find((x) => x.id === sel.service);
+      const msg = buildMessage(isEdit ? 'reschedule' : 'confirm', data.templates,
+        messageVars({ child: kid, session: { starts_at: startsAt }, specialist, service: svc?.name }));
+      if (kid?.guardian_phone) {
+        const done = sheet({
+          title: 'الموعد اتحفظ',
+          body: `
+            <p class="small muted">تبعت رسالة واتساب لولي الأمر؟</p>
+            <div class="card flat" style="margin-top:10px;white-space:pre-wrap;font-size:.85rem">${bdiVars(esc(msg))}</div>`,
+          actions: [
+            { label: 'إرسال على واتساب', kind: 'wa', block: true, onClick: ({ close }) => {
+                window.open(waLink(kid.guardian_phone, msg), '_blank', 'noopener');
+                close();
+              } },
+            { label: 'بعدين', kind: 'ghost', block: true, onClick: ({ close }) => close() }
+          ]
+        });
+        void done;
+      }
+    } catch (e) {
+      toast(e.message || 'تعذّر الحفظ', 'err');
+      btn.disabled = false;
+      btn.textContent = isEdit ? 'حفظ التعديل' : 'حجز الموعد';
+    }
+  };
+
+  refreshSlots();
+}
+
+__exports.openSessionSheet = openSessionSheet;
+__exports.openBookingSheet = openBookingSheet;
+
+};
+
+__defs["js/screens/children.js"] = function (__exports, __req) {
+/* ملفات الأطفال */
+
+const api = __req("js/api.js");
+const { icon, esc, toast, emptyState, sheet, confirmSheet, chip, bdiVars } = __req("js/ui.js");
+const { todayKey, fmtDate, fmtTime, fmtDateTime, ageText, initials, dateKey, minutesLabel, waLink } = __req("js/util.js");
+const { staffMap, staffName, servicesMap, services, activeStaff, templates, messageVars, buildMessage, waBtn, SESSION_STATUS, ATTENDANCE_STATUS, FOLLOWUP_STATUS, ROLE_LABEL, can } = __req("js/data.js");
+const { openSessionSheet, openBookingSheet } = __req("js/screens/bookings.js");
+
+/* ==================== القائمة ==================== */
+const list = {
+  async render(ctx) {
+    const state = { q: '', kids: [] };
+    ctx.root.innerHTML = `
+      <div class="topbar">
+        <div class="titles"><h1>الأطفال</h1><div class="sub" id="count"></div></div>
+        ${can(ctx.me, 'manageChildren') ? `<button class="icon-btn" id="add" aria-label="طفل جديد">${icon('plus', 20)}</button>` : ''}
+      </div>
+      <div class="main">
+        <div class="field">
+          <input class="input" id="q" placeholder="ابحث بالاسم أو رقم ولي الأمر" autocomplete="off">
+        </div>
+        <div id="list"></div>
+      </div>`;
+
+    const listEl = ctx.root.querySelector('#list');
+    const countEl = ctx.root.querySelector('#count');
+
+    async function load() {
+      listEl.innerHTML = `<div class="card">${emptyState('جارٍ التحميل…', 'clock')}</div>`;
+      try {
+        state.kids = await api.get('children', 'select=*&order=full_name.asc') || [];
+        paint();
+      } catch (e) {
+        listEl.innerHTML = `<div class="card">${emptyState(e.message || 'تعذّر التحميل', 'cloudOff')}</div>`;
+      }
+    }
+
+    function paint() {
+      const q = state.q.trim();
+      const rows = state.kids.filter((k) => !q
+        || k.full_name.includes(q)
+        || (k.guardian_phone || '').includes(q)
+        || (k.guardian_name || '').includes(q)
+        || (k.code || '').includes(q));
+      countEl.textContent = `${state.kids.length} ملف`;
+      if (!rows.length) {
+        listEl.innerHTML = `<div class="card">${emptyState(q ? 'مفيش نتائج' : 'لسه مفيش ملفات أطفال', 'kids')}</div>`;
+        return;
+      }
+      listEl.innerHTML = `<div class="list">${rows.map((k) => `
+        <div class="row" data-id="${k.id}">
+          <div class="avatar">${esc(initials(k.full_name))}</div>
+          <div class="body">
+            <div class="title">${esc(k.full_name)}</div>
+            <div class="sub">${esc(ageText(k.birth_date) || 'السن غير مسجل')}${k.guardian_phone ? ' · ' + esc(k.guardian_phone) : ''}</div>
+          </div>
+          <div class="end">
+            ${k.status === 'active' ? '' : chip(k.status === 'paused' ? 'موقوف' : 'مغلق', 'warn')}
+            ${icon('chevron', 16, 'chev-fwd')}
+          </div>
+        </div>`).join('')}</div>`;
+      listEl.querySelectorAll('[data-id]').forEach((r) => {
+        r.onclick = () => ctx.go(`#/child/${r.dataset.id}`);
+      });
+    }
+
+    ctx.root.querySelector('#q').oninput = (e) => { state.q = e.target.value; paint(); };
+    const addBtn = ctx.root.querySelector('#add');
+    if (addBtn) addBtn.onclick = async () => {
+      const data = { services: await services(), staff: await activeStaff() };
+      openChildForm(ctx, { data, onSaved: load });
+    };
+
+    await load();
+    if (ctx.query.get('new') && can(ctx.me, 'manageChildren')) {
+      const data = { services: await services(), staff: await activeStaff() };
+      openChildForm(ctx, { data, onSaved: load });
+    }
+  }
+};
+
+/* ==================== الملف ==================== */
+const detail = {
+  async render(ctx) {
+    const id = ctx.params[0];
+    const me = ctx.me;
+    const tab = ctx.query.get('tab') || 'info';
+    const clinical = can(me, 'clinical');
+
+    ctx.root.innerHTML = `
+      <div class="topbar">
+        <button class="icon-btn plain arrow-back" id="back" aria-label="رجوع">${icon('back', 20)}</button>
+        <div class="titles"><h1 id="title">ملف الطفل</h1><div class="sub" id="sub"></div></div>
+        <button class="icon-btn" id="msg" aria-label="رسالة واتساب">${icon('whatsapp', 20)}</button>
+      </div>
+      <div class="main" id="main">${emptyState('جارٍ التحميل…', 'clock')}</div>`;
+
+    ctx.root.querySelector('#back').onclick = () => ctx.go('#/children');
+
+    let child = null;
+    let data = null;
+
+    async function load() {
+      try {
+        const [kids, st, svc, tpl] = await Promise.all([
+          api.get('children', `select=*&id=eq.${id}`),
+          activeStaff(), services(), templates()
+        ]);
+        child = kids?.[0];
+        if (!child) {
+          ctx.root.querySelector('#main').innerHTML = `<div class="card">${emptyState('الملف مش موجود أو مالكش صلاحية', 'warn')}</div>`;
+          return;
+        }
+        data = { staff: st, services: svc, templates: tpl };
+        ctx.root.querySelector('#title').textContent = child.full_name;
+        ctx.root.querySelector('#sub').textContent = [child.code, ageText(child.birth_date)].filter(Boolean).join(' · ');
+        ctx.root.querySelector('#msg').onclick = () => openMessageSheet(ctx, child, data);
+        paint();
+      } catch (e) {
+        ctx.root.querySelector('#main').innerHTML = `<div class="card">${emptyState(e.message || 'تعذّر التحميل', 'cloudOff')}</div>`;
+      }
+    }
+
+    function paint() {
+      const tabs = [
+        ['info', 'البيانات'],
+        ['attendance', 'الحضور'],
+        ['sessions', 'الجلسات'],
+        ...(clinical ? [['goals', 'الأهداف'], ['assessments', 'التقييمات'], ['followups', 'المتابعات']] : []),
+        ['files', 'المرفقات']
+      ];
+      ctx.root.querySelector('#main').innerHTML = `
+        <div class="card">
+          <div class="kv"><span class="k">ولي الأمر</span><span class="v">${esc(child.guardian_name || '—')}</span></div>
+          <div class="kv"><span class="k">الموبايل</span><span class="v" dir="ltr">${esc(child.guardian_phone || '—')}</span></div>
+          <div class="chips" style="margin-top:8px">
+            ${chip(child.status === 'active' ? 'نشط' : child.status === 'paused' ? 'موقوف' : 'مغلق', child.status === 'active' ? 'ok' : 'warn')}
+            ${child.birth_date ? chip(ageText(child.birth_date), 'brand') : ''}
+          </div>
+          <div class="btn-row" style="margin-top:10px">
+            ${can(me, 'manageChildren') ? `<button class="btn sm" id="edit">${icon('edit', 15)} تعديل</button>` : ''}
+            <button class="btn sm soft" id="book">${icon('plus', 15)} حجز موعد</button>
+          </div>
+        </div>
+        <div class="tabs" style="margin:12px 0">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'active' : ''}">${l}</button>`).join('')}</div>
+        <div id="tabBody"></div>`;
+
+      ctx.root.querySelectorAll('[data-tab]').forEach((b) => {
+        b.onclick = () => ctx.go(`#/child/${id}?tab=${b.dataset.tab}`);
+      });
+      const edit = ctx.root.querySelector('#edit');
+      if (edit) edit.onclick = () => openChildForm(ctx, { child, data, onSaved: load });
+      ctx.root.querySelector('#book').onclick = () => {
+        openBookingSheet(ctx, { day: todayKey(), data: { ...data, kids: [child] }, onSaved: () => ctx.go(`#/child/${id}?tab=sessions`) });
+      };
+      renderTab(tab);
+    }
+
+    async function renderTab(tab) {
+      const el = ctx.root.querySelector('#tabBody');
+      el.innerHTML = `<div class="card">${emptyState('جارٍ التحميل…', 'clock')}</div>`;
+      try {
+        if (tab === 'info') return renderInfo(el);
+        if (tab === 'attendance') return renderAttendance(el);
+        if (tab === 'sessions') return renderSessions(el);
+        if (tab === 'goals') return renderGoals(el);
+        if (tab === 'assessments') return renderAssessments(el);
+        if (tab === 'followups') return renderFollowups(el);
+        if (tab === 'files') return renderFiles(el);
+      } catch (e) {
+        el.innerHTML = `<div class="card">${emptyState(e.message || 'تعذّر التحميل', 'cloudOff')}</div>`;
+      }
+    }
+
+    /* ---------- البيانات ---------- */
+    async function renderInfo(el) {
+      const [cs, allSvc] = await Promise.all([
+        api.get('child_services', `select=*&child_id=eq.${id}`),
+        data.services
+      ]);
+      const svcMap = servicesMap(allSvc);
+      const assigned = (cs || []).map((r) => {
+        const s = svcMap.get(r.service_id);
+        return `<span class="chip brand">${esc(s?.name || 'خدمة')}${r.sessions_planned ? ` · ${r.sessions_planned} جلسة` : ''}</span>`;
+      }).join('');
+
+      el.innerHTML = `
+        <div class="card">
+          <h3 style="margin-bottom:8px">البيانات الأساسية</h3>
+          <div class="kv"><span class="k">رقم الملف</span><span class="v">${esc(child.code || '—')}</span></div>
+          <div class="kv"><span class="k">تاريخ الميلاد</span><span class="v">${child.birth_date ? esc(fmtDate(child.birth_date, 'numeric')) : '—'}</span></div>
+          <div class="kv"><span class="k">السن</span><span class="v">${esc(ageText(child.birth_date) || '—')}</span></div>
+          <div class="kv"><span class="k">النوع</span><span class="v">${child.gender === 'male' ? 'ولد' : child.gender === 'female' ? 'بنت' : '—'}</span></div>
+          <div class="kv"><span class="k">صلة القرابة</span><span class="v">${esc(child.guardian_relation || '—')}</span></div>
+          <div class="kv"><span class="k">العنوان</span><span class="v">${esc(child.address || '—')}</span></div>
+          <div class="kv"><span class="k">تاريخ التسجيل</span><span class="v">${child.enrolled_on ? esc(fmtDate(child.enrolled_on, 'numeric')) : '—'}</span></div>
+          <div class="kv"><span class="k">جهة التحويل</span><span class="v">${esc(child.referral || '—')}</span></div>
+          ${child.notes ? `<div class="divider"></div><div class="small" style="white-space:pre-wrap">${esc(child.notes)}</div>` : ''}
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:8px">الخدمات</h3>
+          <div class="chips">${assigned || '<span class="small muted">مفيش خدمات مسجلة</span>'}</div>
+        </div>`;
+    }
+
+    /* ---------- الحضور ---------- */
+    async function renderAttendance(el) {
+      const rows = await api.get('attendance', `select=*&child_id=eq.${id}&order=on_date.desc&limit=60`) || [];
+      const counts = { present: 0, absent: 0, late: 0, excused: 0 };
+      rows.forEach((r) => { counts[r.status] = (counts[r.status] || 0) + 1; });
+      el.innerHTML = `
+        <div class="card tight">
+          <div class="chips">
+            <span class="chip ok">حضر ${counts.present}</span>
+            <span class="chip warn">متأخر ${counts.late}</span>
+            <span class="chip danger">غاب ${counts.absent}</span>
+            <span class="chip">بعذر ${counts.excused}</span>
+          </div>
+        </div>
+        <div class="card" style="margin-top:10px">
+          ${rows.length ? rows.map((r) => `
+            <div class="att-row">
+              <div class="att-name">${esc(fmtDate(r.on_date, 'long'))}</div>
+              <div class="chips">
+                ${chip(ATTENDANCE_STATUS[r.status] || r.status, r.status === 'present' ? 'ok' : r.status === 'absent' ? 'danger' : r.status === 'late' ? 'warn' : '')}
+                ${r.check_in_at ? `<span class="chip">${esc(fmtTime(r.check_in_at))}</span>` : ''}
+              </div>
+            </div>`).join('') : emptyState('مفيش سجل حضور', 'calendar')}
+        </div>`;
+    }
+
+    /* ---------- الجلسات ---------- */
+    async function renderSessions(el) {
+      const rows = await api.get('sessions', `select=*&child_id=eq.${id}&order=starts_at.desc&limit=80`) || [];
+      const sMap = staffMap(data.staff);
+      const svcMap = servicesMap(data.services);
+      el.innerHTML = `
+        <div class="card">
+          ${rows.length ? rows.map((s) => {
+            const st = SESSION_STATUS[s.status] || SESSION_STATUS.scheduled;
+            return `<div class="att-row" data-s="${s.id}" style="cursor:pointer">
+              <div class="att-name">
+                ${esc(fmtDateTime(s.starts_at))}
+                <div class="small muted">${esc(svcMap.get(s.service_id)?.name || 'جلسة')} · ${esc(staffName(sMap, s.specialist_id))}</div>
+              </div>
+              <div class="chips">${chip(st.label, st.chip)}</div>
+            </div>`;
+          }).join('') : emptyState('مفيش جلسات', 'calendar')}
+        </div>`;
+      el.querySelectorAll('[data-s]').forEach((r) => {
+        r.onclick = () => {
+          const s = rows.find((x) => x.id === r.dataset.s);
+          openSessionSheet(ctx, s, data, { onChanged: () => renderTab('sessions') });
+        };
+      });
+    }
+
+    /* ---------- الأهداف ---------- */
+    async function renderGoals(el) {
+      const rows = await api.get('goals', `select=*&child_id=eq.${id}&order=created_at.desc`) || [];
+      el.innerHTML = `
+        <div class="btn-row" style="margin-bottom:10px">
+          <button class="btn sm primary" id="newGoal">${icon('plus', 15)} هدف جديد</button>
+        </div>
+        <div class="list">
+          ${rows.length ? rows.map((g) => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start">
+                <div style="flex:1;min-width:0">
+                  <div style="font-weight:600">${esc(g.title)}</div>
+                  ${g.description ? `<div class="small muted" style="margin-top:2px">${esc(g.description)}</div>` : ''}
+                </div>
+                ${chip(g.status === 'achieved' ? 'تحقق' : g.status === 'paused' ? 'موقوف' : 'شغال', g.status === 'achieved' ? 'ok' : g.status === 'paused' ? 'warn' : 'brand')}
+              </div>
+              <div style="margin-top:10px;height:6px;background:#eef1f4;border-radius:99px;overflow:hidden">
+                <div style="width:${Number(g.progress) || 0}%;height:100%;background:var(--brand)"></div>
+              </div>
+              <div class="small muted" style="margin-top:4px">${Number(g.progress) || 0}%${g.target_date ? ' · مستهدف ' + esc(fmtDate(g.target_date, 'short')) : ''}</div>
+            </div>`).join('') : `<div class="card">${emptyState('مفيش أهداف مسجلة', 'target')}</div>`}
+        </div>`;
+      el.querySelector('#newGoal').onclick = () => openGoalForm(ctx, { childId: id, onSaved: () => renderTab('goals') });
+      el.querySelectorAll('[data-goal]').forEach(() => {});
+      el.querySelectorAll('.card').forEach((c, i) => {
+        if (rows[i]) c.onclick = () => openGoalForm(ctx, { childId: id, goal: rows[i], onSaved: () => renderTab('goals') });
+      });
+    }
+
+    /* ---------- التقييمات ---------- */
+    async function renderAssessments(el) {
+      const rows = await api.get('assessments', `select=*&child_id=eq.${id}&order=on_date.desc`) || [];
+      const sMap = staffMap(data.staff);
+      el.innerHTML = `
+        <div class="btn-row" style="margin-bottom:10px">
+          <button class="btn sm primary" id="newAss">${icon('plus', 15)} تقييم جديد</button>
+        </div>
+        <div class="list">
+          ${rows.length ? rows.map((a) => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;gap:8px">
+                <div style="font-weight:600">${esc(a.kind || 'تقييم')}</div>
+                <div class="small muted">${esc(fmtDate(a.on_date, 'short'))}</div>
+              </div>
+              ${a.summary ? `<div class="small" style="margin-top:6px;white-space:pre-wrap">${esc(a.summary)}</div>` : ''}
+              <div class="small muted" style="margin-top:6px">${esc(staffName(sMap, a.specialist_id))}</div>
+            </div>`).join('') : `<div class="card">${emptyState('مفيش تقييمات', 'doc')}</div>`}
+        </div>`;
+      el.querySelector('#newAss').onclick = () => openAssessmentForm(ctx, { childId: id, onSaved: () => renderTab('assessments') });
+    }
+
+    /* ---------- المتابعات ---------- */
+    async function renderFollowups(el) {
+      const rows = await api.get('followups', `select=*&child_id=eq.${id}&order=created_at.desc`) || [];
+      el.innerHTML = `
+        <div class="btn-row" style="margin-bottom:10px">
+          <button class="btn sm primary" id="newFu">${icon('plus', 15)} متابعة جديدة</button>
+        </div>
+        <div class="list">
+          ${rows.length ? rows.map((f) => {
+            const st = FOLLOWUP_STATUS[f.status] || FOLLOWUP_STATUS.draft;
+            return `<div class="card">
+              <div style="display:flex;justify-content:space-between;gap:8px;align-items:center">
+                <div class="small muted">${esc(fmtDate(dateKey(new Date(f.created_at)), 'short'))}</div>
+                ${chip(st.label, st.chip)}
+              </div>
+              <div class="small" style="margin-top:8px;white-space:pre-wrap">${esc(f.body)}</div>
+              <div class="btn-row" style="margin-top:10px">
+                ${f.status === 'approved' && child.guardian_phone
+                  ? `<a class="btn wa sm" href="${esc(waLink(child.guardian_phone, buildMessage('followup', data.templates, messageVars({ child, followup: f.body }))))}" target="_blank" rel="noopener">${icon('whatsapp', 15)} ابعت لولي الأمر</a>
+                     <button class="btn sm soft" data-shared="${f.id}">علّم إنها اتبعتت</button>`
+                  : ''}
+                ${f.status === 'draft' && me.role === 'manager' ? `<button class="btn sm soft" data-approve="${f.id}">اعتماد</button>` : ''}
+                ${f.status === 'draft' && me.role !== 'manager' ? `<span class="small muted">مستنية اعتماد المدير</span>` : ''}
+                ${f.status === 'shared' ? `<span class="small muted">اتبعتت لولي الأمر</span>` : ''}
+              </div>
+            </div>`;
+          }).join('') : `<div class="card">${emptyState('مفيش متابعات', 'note')}</div>`}
+        </div>`;
+      el.querySelector('#newFu').onclick = () => openFollowupForm(ctx, { childId: id, onSaved: () => renderTab('followups') });
+      el.querySelectorAll('[data-approve]').forEach((b) => {
+        b.onclick = async () => {
+          await api.update('followups', b.dataset.approve, { status: 'approved', approved_by: me.id, approved_at: new Date().toISOString() });
+          toast('اتعتمدت', 'ok');
+          renderTab('followups');
+        };
+      });
+      el.querySelectorAll('[data-shared]').forEach((b) => {
+        b.onclick = async () => {
+          await api.update('followups', b.dataset.shared, { status: 'shared', shared_at: new Date().toISOString() });
+          toast('اتسجلت كمُرسلة', 'ok');
+          renderTab('followups');
+        };
+      });
+    }
+
+    /* ---------- المرفقات ---------- */
+    async function renderFiles(el) {
+      const rows = await api.get('attachments', `select=*&child_id=eq.${id}&order=created_at.desc`) || [];
+      el.innerHTML = `
+        <div class="btn-row" style="margin-bottom:10px">
+          <label class="btn sm primary" style="cursor:pointer">${icon('upload', 15)} ارفع ملف
+            <input type="file" id="fileInput" hidden>
+          </label>
+        </div>
+        <div class="card">
+          ${rows.length ? rows.map((a) => `
+            <div class="att-row">
+              <div class="att-name">
+                ${esc(a.file_name)}
+                <div class="small muted">${esc(fmtDate(dateKey(new Date(a.created_at)), 'short'))}${a.size_bytes ? ' · ' + Math.round(a.size_bytes / 1024) + ' ك.ب' : ''}</div>
+              </div>
+              <button class="btn sm" data-open="${a.id}">${icon('link', 15)}</button>
+            </div>`).join('') : emptyState('مفيش مرفقات', 'doc')}
+        </div>`;
+      el.querySelector('#fileInput').onchange = async (ev) => {
+        const file = ev.target.files?.[0];
+        if (!file) return;
+        if (file.size > 15 * 1024 * 1024) return toast('الملف أكبر من ١٥ ميجا', 'err');
+        const path = `${id}/${Date.now()}-${file.name.replace(/[^\w.\-]+/g, '_')}`;
+        try {
+          toast('جارٍ الرفع…');
+          await api.uploadFile('clinic-files', path, file);
+          await api.insert('attachments', {
+            child_id: id, file_path: path, file_name: file.name,
+            mime_type: file.type, size_bytes: file.size, uploaded_by: me.id
+          });
+          toast('اترفع', 'ok');
+          renderTab('files');
+        } catch (e) {
+          toast(e.message || 'تعذّر الرفع', 'err');
+        }
+      };
+      el.querySelectorAll('[data-open]').forEach((b) => {
+        b.onclick = async () => {
+          const a = rows.find((x) => x.id === b.dataset.open);
+          try {
+            const url = await api.signedLink('clinic-files', a.file_path, 600);
+            window.open(url, '_blank', 'noopener');
+          } catch (e) { toast(e.message || 'تعذّر الفتح', 'err'); }
+        };
+      });
+    }
+
+    await load();
+  }
+};
+
+/* ==================== نماذج ==================== */
+
+async function openChildForm(ctx, { child = null, data, onSaved } = {}) {
+  const isEdit = !!child;
+  const allSvc = data?.services?.length ? data.services : await services();
+  const myServices = isEdit
+    ? (await api.get('child_services', `select=*&child_id=eq.${child.id}`) || [])
+    : [];
+  const assigned = new Map(myServices.map((r) => [r.service_id, r]));
+
+  const body = `
+    <div class="stack">
+      <div class="field">
+        <label>اسم الطفل <span class="req">*</span></label>
+        <input class="input" id="f-name" value="${esc(child?.full_name || '')}">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>رقم الملف</label>
+          <input class="input" id="f-code" value="${esc(child?.code || '')}" placeholder="اختياري">
+        </div>
+        <div class="field">
+          <label>تاريخ الميلاد</label>
+          <input class="input" type="date" id="f-birth" value="${esc(child?.birth_date || '')}">
+        </div>
+      </div>
+      <div class="field">
+        <label>النوع</label>
+        <select class="select" id="f-gender">
+          <option value="">—</option>
+          <option value="male" ${child?.gender === 'male' ? 'selected' : ''}>ولد</option>
+          <option value="female" ${child?.gender === 'female' ? 'selected' : ''}>بنت</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>اسم ولي الأمر <span class="req">*</span></label>
+        <input class="input" id="f-guardian" value="${esc(child?.guardian_name || '')}">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>موبايل ولي الأمر <span class="req">*</span></label>
+          <input class="input" id="f-phone" dir="ltr" inputmode="tel" value="${esc(child?.guardian_phone || '')}" placeholder="01xxxxxxxxx">
+          <div class="help">الرقم ده هو اللي بيتبعت عليه واتساب.</div>
+        </div>
+        <div class="field">
+          <label>صلة القرابة</label>
+          <input class="input" id="f-relation" value="${esc(child?.guardian_relation || '')}" placeholder="الأب / الأم">
+        </div>
+      </div>
+      <div class="field">
+        <label>العنوان</label>
+        <input class="input" id="f-address" value="${esc(child?.address || '')}">
+      </div>
+      <div class="field">
+        <label>جهة التحويل</label>
+        <input class="input" id="f-referral" value="${esc(child?.referral || '')}" placeholder="دكتور / مدرسة / بنفسه">
+      </div>
+      <div class="field">
+        <label>الخدمات</label>
+        <div class="stack">
+          ${allSvc.map((s) => {
+            const r = assigned.get(s.id);
+            return `<label class="check" style="justify-content:space-between">
+              <span style="display:flex;align-items:center;gap:8px">
+                <input type="checkbox" data-svc="${s.id}" ${r ? 'checked' : ''}>
+                ${esc(s.name)}
+              </span>
+              <input class="input" type="number" min="1" style="width:88px;min-height:36px" data-svc-n="${s.id}" placeholder="جلسات" value="${r?.sessions_planned || ''}">
+            </label>`;
+          }).join('') || '<span class="small muted">مفيش خدمات معرّفة — ضيفها من «الخدمات»</span>'}
+        </div>
+      </div>
+      <div class="field">
+        <label>حالة الملف</label>
+        <select class="select" id="f-status">
+          <option value="active" ${(!child || child.status === 'active') ? 'selected' : ''}>نشط</option>
+          <option value="paused" ${child?.status === 'paused' ? 'selected' : ''}>موقوف مؤقتًا</option>
+          <option value="closed" ${child?.status === 'closed' ? 'selected' : ''}>مغلق</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>ملاحظات إدارية</label>
+        <textarea class="textarea" id="f-notes" rows="3">${esc(child?.notes || '')}</textarea>
+      </div>
+      <button class="btn primary block" id="f-save">${isEdit ? 'حفظ التعديل' : 'إضافة الملف'}</button>
+      ${isEdit && ctx.me.role === 'manager' ? `<button class="btn danger block" id="f-del">حذف الملف</button>` : ''}
+    </div>`;
+
+  const s = sheet({ title: isEdit ? 'تعديل ملف' : 'طفل جديد', body });
+  const g = (q) => s.body.querySelector(q);
+
+  g('#f-save').onclick = async () => {
+    const name = g('#f-name').value.trim();
+    const guardian = g('#f-guardian').value.trim();
+    const phone = g('#f-phone').value.trim();
+    if (!name) return toast('اكتب اسم الطفل', 'err');
+    if (!guardian) return toast('اكتب اسم ولي الأمر', 'err');
+    if (!phone) return toast('اكتب رقم الموبايل', 'err');
+
+    const payload = {
+      full_name: name,
+      code: g('#f-code').value.trim() || null,
+      birth_date: g('#f-birth').value || null,
+      gender: g('#f-gender').value || null,
+      guardian_name: guardian,
+      guardian_phone: phone,
+      guardian_relation: g('#f-relation').value.trim() || null,
+      address: g('#f-address').value.trim() || null,
+      referral: g('#f-referral').value.trim() || null,
+      notes: g('#f-notes').value.trim() || null,
+      status: g('#f-status').value
+    };
+
+    const btn = g('#f-save');
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الحفظ…';
+    try {
+      let saved;
+      if (isEdit) saved = await api.update('children', child.id, payload);
+      else saved = await api.insert('children', { ...payload, created_by: ctx.me.id, enrolled_on: todayKey() });
+      const childId = saved?.id || child?.id;
+
+      // الخدمات
+      const checks = Array.from(s.body.querySelectorAll('[data-svc]'));
+      for (const c of checks) {
+        const sid = c.dataset.svc;
+        const planned = Number(s.body.querySelector(`[data-svc-n="${sid}"]`).value) || null;
+        if (c.checked) {
+          await api.upsert('child_services', { child_id: childId, service_id: sid, sessions_planned: planned, active: true }, 'child_id,service_id');
+        } else if (assigned.has(sid)) {
+          await api.updateWhere('child_services', `child_id=eq.${childId}&service_id=eq.${sid}`, { active: false });
+        }
+      }
+
+      s.close();
+      toast(isEdit ? 'اتحفظ' : 'اتضاف الملف', 'ok');
+      onSaved?.(childId);
+    } catch (e) {
+      toast(e.message || 'تعذّر الحفظ', 'err');
+      btn.disabled = false;
+      btn.textContent = isEdit ? 'حفظ التعديل' : 'إضافة الملف';
+    }
+  };
+
+  const del = g('#f-del');
+  if (del) del.onclick = async () => {
+    const ok = await confirmSheet('حذف الملف وكل ما يتعلق به نهائيًا؟', { okLabel: 'حذف', danger: true });
+    if (!ok) return;
+    try {
+      await api.remove('children', child.id);
+      s.close();
+      toast('اتحذف');
+      ctx.go('#/children');
+    } catch (e) { toast(e.message || 'تعذّر الحذف', 'err'); }
+  };
+}
+
+async function openMessageSheet(ctx, child, data) {
+  const tpl = data.templates;
+  const options = [
+    ['confirm', 'تأكيد موعد'],
+    ['reschedule', 'تغيير موعد'],
+    ['reminder', 'تذكير'],
+    ['followup', 'متابعة']
+  ];
+  const body = `
+    <div class="stack">
+      <p class="small muted">هتفتح واتساب برسالة جاهزة، وانت اللي بتدوس إرسال.</p>
+      ${options.map(([k, label]) => `
+        <div class="card flat">
+          <div style="font-weight:600;margin-bottom:6px">${esc(label)}</div>
+          <div class="small muted" style="white-space:pre-wrap;margin-bottom:8px">${bdiVars(esc(buildMessage(k, tpl, messageVars({ child }))))}</div>
+          <a class="btn wa sm" href="${esc(waLink(child.guardian_phone, buildMessage(k, tpl, messageVars({ child }))))}" target="_blank" rel="noopener">${icon('whatsapp', 15)} فتح واتساب</a>
+        </div>`).join('')}
+      <p class="small muted">لو الرسالة فيها تاريخ أو وقت فاضي، عدّلها من صفحة «قوالب الرسائل».</p>
+    </div>`;
+  sheet({ title: `رسالة لـ ${child.guardian_name || 'ولي الأمر'}`, body });
+}
+
+function openGoalForm(ctx, { childId, goal = null, onSaved } = {}) {
+  const isEdit = !!goal;
+  const body = `
+    <div class="stack">
+      <div class="field">
+        <label>الهدف <span class="req">*</span></label>
+        <input class="input" id="g-title" value="${esc(goal?.title || '')}">
+      </div>
+      <div class="field">
+        <label>التفاصيل</label>
+        <textarea class="textarea" id="g-desc" rows="3">${esc(goal?.description || '')}</textarea>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>نسبة التقدم %</label>
+          <input class="input" type="number" id="g-progress" min="0" max="100" value="${goal?.progress ?? 0}">
+        </div>
+        <div class="field">
+          <label>تاريخ مستهدف</label>
+          <input class="input" type="date" id="g-target" value="${esc(goal?.target_date || '')}">
+        </div>
+      </div>
+      <div class="field">
+        <label>الحالة</label>
+        <select class="select" id="g-status">
+          <option value="active" ${(!goal || goal.status === 'active') ? 'selected' : ''}>شغال</option>
+          <option value="achieved" ${goal?.status === 'achieved' ? 'selected' : ''}>تحقق</option>
+          <option value="paused" ${goal?.status === 'paused' ? 'selected' : ''}>موقوف</option>
+        </select>
+      </div>
+      <button class="btn primary block" id="g-save">${isEdit ? 'حفظ' : 'إضافة الهدف'}</button>
+    </div>`;
+  const s = sheet({ title: isEdit ? 'تعديل هدف' : 'هدف جديد', body });
+  const g = (q) => s.body.querySelector(q);
+  g('#g-save').onclick = async () => {
+    const title = g('#g-title').value.trim();
+    if (!title) return toast('اكتب الهدف', 'err');
+    const payload = {
+      child_id: childId, title,
+      description: g('#g-desc').value.trim() || null,
+      progress: Number(g('#g-progress').value) || 0,
+      target_date: g('#g-target').value || null,
+      status: g('#g-status').value
+    };
+    try {
+      if (isEdit) await api.update('goals', goal.id, payload);
+      else await api.insert('goals', { ...payload, created_by: ctx.me.id });
+      s.close(); toast('اتحفظ', 'ok'); onSaved?.();
+    } catch (e) { toast(e.message || 'تعذّر الحفظ', 'err'); }
+  };
+}
+
+function openAssessmentForm(ctx, { childId, onSaved } = {}) {
+  const body = `
+    <div class="stack">
+      <div class="field">
+        <label>نوع التقييم</label>
+        <input class="input" id="a-kind" placeholder="مثال: تقييم لغوي مبدئي">
+      </div>
+      <div class="field">
+        <label>التاريخ</label>
+        <input class="input" type="date" id="a-date" value="${todayKey()}">
+      </div>
+      <div class="field">
+        <label>الملخص والنتائج</label>
+        <textarea class="textarea" id="a-summary" rows="6"></textarea>
+      </div>
+      <button class="btn primary block" id="a-save">حفظ التقييم</button>
+    </div>`;
+  const s = sheet({ title: 'تقييم جديد', body });
+  const g = (q) => s.body.querySelector(q);
+  g('#a-save').onclick = async () => {
+    const summary = g('#a-summary').value.trim();
+    if (!summary) return toast('اكتب الملخص', 'err');
+    try {
+      await api.insert('assessments', {
+        child_id: childId, kind: g('#a-kind').value.trim() || null,
+        on_date: g('#a-date').value || todayKey(), summary,
+        specialist_id: ctx.me.id
+      });
+      s.close(); toast('اتحفظ', 'ok'); onSaved?.();
+    } catch (e) { toast(e.message || 'تعذّر الحفظ', 'err'); }
+  };
+}
+
+function openFollowupForm(ctx, { childId, onSaved } = {}) {
+  const body = `
+    <div class="stack">
+      <div class="field">
+        <label>المتابعة</label>
+        <textarea class="textarea" id="u-body" rows="7" placeholder="اكتب اللي حصل في الجلسة، واللي محتاجين نتابعه في البيت…"></textarea>
+        <div class="help">هتتحفظ كمسودة، وبعد اعتماد المدير تبعتها لولي الأمر على واتساب.</div>
+      </div>
+      <button class="btn primary block" id="u-save">حفظ كمسودة</button>
+    </div>`;
+  const s = sheet({ title: 'متابعة جديدة', body });
+  const g = (q) => s.body.querySelector(q);
+  g('#u-save').onclick = async () => {
+    const bodyText = g('#u-body').value.trim();
+    if (!bodyText) return toast('اكتب المتابعة', 'err');
+    try {
+      await api.insert('followups', { child_id: childId, body: bodyText, author_id: ctx.me.id, status: 'draft' });
+      s.close(); toast('اتحفظت كمسودة', 'ok'); onSaved?.();
+    } catch (e) { toast(e.message || 'تعذّر الحفظ', 'err'); }
+  };
+}
+
+__exports.list = list;
+__exports.detail = detail;
+__exports.openChildForm = openChildForm;
+__exports.openMessageSheet = openMessageSheet;
+__exports.openGoalForm = openGoalForm;
+__exports.openAssessmentForm = openAssessmentForm;
+__exports.openFollowupForm = openFollowupForm;
+
+};
+
+__defs["js/screens/home.js"] = function (__exports, __req) {
+/* الشاشة الرئيسية */
+
+const api = __req("js/api.js");
+const { icon, esc, toast, emptyState, chip } = __req("js/ui.js");
+const { dateKey, todayKey, keyToDate, addDays, fmtDate, fmtTime, fmtTimeShort, wallParts } = __req("js/util.js");
+const { staffMap, staffName, servicesMap, services, activeStaff, templates, displayName, messageVars, buildMessage, waBtn, SESSION_STATUS, ATTENDANCE_STATUS, can, ROLE_LABEL } = __req("js/data.js");
+
+function greeting() {
+  const h = wallParts(new Date()).h;
+  if (h < 12) return 'صباح الخير';
+  if (h < 17) return 'مساء الخير';
+  return 'مساء الخير';
+}
+
+function dayRange(key) {
+  return { from: keyToDate(key, 0, 0), to: keyToDate(addDays(key, 1), 0, 0) };
+}
+
+__exports.default = {
+  async render(ctx) {
+    const today = todayKey();
+    const { from, to } = dayRange(today);
+    const me = ctx.me;
+
+    const [sessions, attendance, kids, pendFollow] = await Promise.all([
+      api.get('sessions', `select=*&starts_at=gte.${encodeURIComponent(from.toISOString())}&starts_at=lt.${encodeURIComponent(to.toISOString())}&order=starts_at.asc`),
+      api.get('attendance', `select=*&on_date=eq.${today}`),
+      api.get('children', 'select=id,full_name,guardian_name,guardian_phone,status&order=full_name.asc'),
+      me.role === 'manager'
+        ? api.get('followups', 'select=id&status=eq.approved').catch(() => [])
+        : Promise.resolve([])
+    ]);
+
+    const [staff, svc, tpl] = await Promise.all([activeStaff(), services(), templates()]);
+    const sMap = staffMap(staff);
+    const svcMap = servicesMap(svc);
+    const kidMap = new Map((kids || []).map((k) => [k.id, k]));
+
+    const todays = (sessions || []).filter((s) => s.status !== 'cancelled');
+    const present = (attendance || []).filter((a) => a.status === 'present' || a.status === 'late').length;
+    const activeKids = (kids || []).filter((k) => k.status === 'active').length;
+    const upcoming = todays.filter((s) => new Date(s.starts_at).getTime() > Date.now() - 15 * 60000).slice(0, 4);
+    const list = (upcoming.length ? upcoming : todays.slice(0, 4));
+
+    ctx.root.innerHTML = `
+      <div class="main">
+        <div class="hero">
+          <div class="hi">${greeting()}،</div>
+          <div class="name">${esc(displayName(me) || 'أهلًا')}</div>
+          <div class="meta">${esc(ROLE_LABEL[me.role] || '')} · ${esc(fmtDate(today, 'long'))}</div>
+          <div class="hero-actions">
+            <button class="btn sm" data-go="#/bookings?new=1">${icon('plus', 15)} حجز جديد</button>
+            <button class="btn sm" data-go="#/attendance">${icon('check', 15)} تسجيل حضور</button>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:12px">
+          <div class="stat"><div class="n">${todays.length}</div><div class="l">مواعيد النهاردة</div></div>
+          <div class="stat"><div class="n">${present}</div><div class="l">حضروا النهاردة</div></div>
+          <div class="stat"><div class="n">${activeKids}</div><div class="l">أطفال نشطين</div></div>
+          <div class="stat"><div class="n">${me.role === 'manager' ? (pendFollow || []).length : todays.filter((s) => s.status === 'scheduled').length}</div>
+            <div class="l">${me.role === 'manager' ? 'متابعات بانتظار الاعتماد' : 'مواعيد لسه جاية'}</div></div>
+        </div>
+
+        <div class="section" style="margin-top:18px">
+          <div class="section-head">
+            <h2>مواعيد النهاردة</h2>
+            <button class="btn sm ghost" data-go="#/bookings">الكل ${icon('chevron', 14, 'chev-fwd')}</button>
+          </div>
+          <div class="list">
+            ${list.length ? list.map((s) => apptRow(s, kidMap, sMap, svcMap, tpl)).join('') : emptyState('مفيش مواعيد النهاردة', 'calendar')}
+          </div>
+        </div>
+
+        ${me.role === 'manager' && (pendFollow || []).length ? `
+        <div class="section">
+          <div class="section-head"><h2>متابعات محتاجة اعتماد</h2></div>
+          <div class="card tight">
+            <div class="kv"><span class="k">عدد المتابعات المعتمدة اللي لسه ما اتبعتتش</span><span class="v">${(pendFollow || []).length}</span></div>
+            <button class="btn soft block sm" style="margin-top:8px" data-go="#/followups">افتح المتابعات</button>
+          </div>
+        </div>` : ''}
+
+        <div class="section">
+          <div class="section-head"><h2>اختصارات</h2></div>
+          <div class="btn-row">
+            ${can(me, 'manageChildren') ? `<button class="btn sm" data-go="#/children?new=1">${icon('plus', 15)} طفل جديد</button>` : ''}
+            <button class="btn sm" data-go="#/bookings?new=1">${icon('calendar', 15)} حجز</button>
+            <button class="btn sm" data-go="#/children">${icon('kids', 15)} الأطفال</button>
+            ${can(me, 'clinical') ? `<button class="btn sm" data-go="#/followups">${icon('note', 15)} المتابعات</button>` : ''}
+          </div>
+        </div>
+      </div>`;
+
+    ctx.root.querySelectorAll('[data-go]').forEach((b) => {
+      b.onclick = () => ctx.go(b.dataset.go);
+    });
+  }
+};
+
+function apptRow(s, kidMap, sMap, svcMap, tpl) {
+  const kid = kidMap.get(s.child_id);
+  const st = SESSION_STATUS[s.status] || SESSION_STATUS.scheduled;
+  const svc = svcMap.get(s.service_id);
+  const text = buildMessage('confirm', tpl, messageVars({
+    child: kid, session: s, specialist: staffName(sMap, s.specialist_id), service: svc?.name
+  }));
+  return `
+    <div class="row" data-session="${s.id}">
+      <div class="appt" style="flex:1;min-width:0">
+        <div class="time">
+          <div class="h">${fmtTimeShort(s.starts_at)}</div>
+          <div class="m">${esc(s.duration_minutes)} د</div>
+        </div>
+        <div class="body">
+          <div class="title">${esc(kid?.full_name || 'طفل')}</div>
+          <div class="sub">${esc(svc?.name || 'جلسة')} · ${esc(staffName(sMap, s.specialist_id))}</div>
+          <div class="chips" style="margin-top:5px">${chip(st.label, st.chip)}</div>
+        </div>
+      </div>
+      <div class="end">
+        ${kid?.guardian_phone && s.status === 'scheduled' ? waBtn(kid.guardian_phone, text, icon('whatsapp', 17), 'btn wa sm') : ''}
+      </div>
+    </div>`;
+}
+
+__exports.greeting = greeting;
+__exports.dayRange = dayRange;
+__exports.apptRow = apptRow;
+
+};
+
+__defs["js/store.js"] = function (__exports, __req) {
+/* تخزين محلي: كاش للقراءة + طابور للكتابة وقت انقطاع النت */
+
+const DB_NAME = 'abc-clinic';
+const DB_VER = 1;
+const STORE_CACHE = 'cache';
+const STORE_QUEUE = 'queue';
+
+let dbPromise = null;
+const mem = { cache: new Map(), queue: new Map() };
+let idbBroken = false;
+
+function openDb() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve) => {
+    if (typeof indexedDB === 'undefined') { idbBroken = true; return resolve(null); }
+    let req;
+    try { req = indexedDB.open(DB_NAME, DB_VER); } catch { idbBroken = true; return resolve(null); }
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains(STORE_CACHE)) db.createObjectStore(STORE_CACHE);
+      if (!db.objectStoreNames.contains(STORE_QUEUE)) db.createObjectStore(STORE_QUEUE, { keyPath: 'id' });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => { idbBroken = true; resolve(null); };
+  });
+  return dbPromise;
+}
+
+async function tx(storeName, mode, fn) {
+  const db = await openDb();
+  if (!db) return null;
+  return new Promise((resolve, reject) => {
+    const t = db.transaction(storeName, mode);
+    const store = t.objectStore(storeName);
+    let out;
+    try { out = fn(store); } catch (e) { reject(e); return; }
+    t.oncomplete = () => resolve(out && out.result !== undefined ? out.result : out);
+    t.onerror = () => reject(t.error);
+    t.onabort = () => reject(t.error);
+  });
+}
+
+/* ---------- الكاش ---------- */
+async function cachePut(key, data) {
+  mem.cache.set(key, { data, ts: Date.now() });
+  await tx(STORE_CACHE, 'readwrite', (s) => s.put({ data, ts: Date.now() }, key));
+}
+
+async function cacheGet(key) {
+  const local = mem.cache.get(key);
+  if (local) return local.data;
+  const row = await tx(STORE_CACHE, 'readonly', (s) => s.get(key));
+  return row ? row.data : undefined;
+}
+
+async function cacheClear() {
+  mem.cache.clear();
+  await tx(STORE_CACHE, 'readwrite', (s) => s.clear());
+}
+
+/* ---------- طابور المزامنة ---------- */
+async function queueAdd(op) {
+  const item = { id: op.id || `${Date.now()}-${Math.random().toString(16).slice(2)}`, ts: Date.now(), ...op };
+  mem.queue.set(item.id, item);
+  await tx(STORE_QUEUE, 'readwrite', (s) => s.put(item));
+  return item.id;
+}
+
+async function queueAll() {
+  const rows = await tx(STORE_QUEUE, 'readonly', (s) => s.getAll());
+  const list = Array.isArray(rows) ? rows : Array.from(mem.queue.values());
+  return list.sort((a, b) => a.ts - b.ts);
+}
+
+async function queueRemove(id) {
+  mem.queue.delete(id);
+  await tx(STORE_QUEUE, 'readwrite', (s) => s.delete(id));
+}
+
+async function queueCount() {
+  const rows = await queueAll();
+  return rows.length;
+}
+
+async function queueClear() {
+  mem.queue.clear();
+  await tx(STORE_QUEUE, 'readwrite', (s) => s.clear());
+}
+
+function isIdbAvailable() { return !idbBroken; }
+
+__exports.cachePut = cachePut;
+__exports.cacheGet = cacheGet;
+__exports.cacheClear = cacheClear;
+__exports.queueAdd = queueAdd;
+__exports.queueAll = queueAll;
+__exports.queueRemove = queueRemove;
+__exports.queueCount = queueCount;
+__exports.queueClear = queueClear;
+__exports.isIdbAvailable = isIdbAvailable;
+
+};
+
+__defs["js/ui.js"] = function (__exports, __req) {
+/* عناصر الواجهة: أيقونات، تنبيهات، شرائح منبثقة */
+
+const { escapeHtml } = __req("js/util.js");
+const { pageTitle, translateTree } = __req("js/i18n.js");
+
+const ICONS = {
+  home: '<path d="M3.5 11.2 12 4l8.5 7.2V20a1 1 0 0 1-1 1h-5v-6H9.5v6h-5a1 1 0 0 1-1-1z"/>',
+  kids: '<circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c0-3.5 2.8-5.8 6.2-5.8s6.2 2.3 6.2 5.8"/><circle cx="17.6" cy="9.2" r="2.5"/><path d="M17 14.4c2.5.3 4.3 2.2 4.3 4.8"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8.5 3v4M15.5 3v4"/>',
+  check: '<path d="M4.5 12.5 9 17l10.5-10.5"/>',
+  checkCircle: '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3 11 14.8l4.8-5"/>',
+  more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  back: '<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+  phone: '<path d="M7.2 3.8 9.6 8l-1.7 2a12.6 12.6 0 0 0 6.1 6.1l2-1.7 4.2 2.4a1.6 1.6 0 0 1 .7 1.9c-.6 1.6-2.2 2.6-3.9 2.3C10.7 20.1 3.9 13.3 3 6.9c-.2-1.6.8-3.2 2.4-3.8a1.6 1.6 0 0 1 1.8.7z"/>',
+  whatsapp: '<path d="M12.04 2.2c-5.4 0-9.8 4.4-9.8 9.8 0 1.73.45 3.4 1.3 4.88L2.1 21.9l5.15-1.36a9.8 9.8 0 0 0 4.79 1.24c5.4 0 9.8-4.4 9.8-9.8s-4.4-9.78-9.8-9.78zm0 17.9c-1.47 0-2.9-.4-4.16-1.14l-.3-.18-3.1.82.83-3.02-.2-.31a8.06 8.06 0 0 1-1.24-4.29c0-4.45 3.62-8.07 8.07-8.07s8.07 3.62 8.07 8.07-3.62 8.12-7.97 8.12zm4.43-6.05c-.24-.12-1.44-.71-1.66-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.47-.4-.4-.55-.41h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.7 2.6 4.12 3.65.58.25 1.03.4 1.38.51.58.18 1.11.16 1.53.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/>',
+  edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14.5 5.5 18.5 9.5"/>',
+  trash: '<path d="M4 7h16M9.5 7V4.2h5V7M6.5 7l1 13h9l1-13"/>',
+  close: '<path d="M6 6l12 12M18 6 6 18"/>',
+  cloudOff: '<path d="M4 4l16 16"/><path d="M8 18.5h9.5a3.5 3.5 0 0 0 .7-6.9A5 5 0 0 0 9 9.6"/><path d="M6.2 12.2A4.2 4.2 0 0 0 7 20"/>',
+  user: '<circle cx="12" cy="8" r="3.6"/><path d="M5 20.5c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/>',
+  target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6"/>',
+  doc: '<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4"/>',
+  note: '<rect x="4.5" y="4" width="15" height="16.5" rx="2.5"/><path d="M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  log: '<path d="M5 4.5h14v15H5z"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',
+  settings: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.2M12 18.3v2.2M4.9 7.8l1.9 1.1M17.2 15.1l1.9 1.1M4.9 16.2l1.9-1.1M17.2 8.9l1.9-1.1"/>',
+  chevron: '<path d="M15 5.5 8.5 12l6.5 6.5"/>',
+  logout: '<path d="M14 4.5H6.5v15H14"/><path d="M11 12h9M17 8.5l3.5 3.5-3.5 3.5"/>',
+  refresh: '<path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L20 9"/><path d="M20 4.5V9h-4.5"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4 15"/><path d="M4 19.5V15h4.5"/>',
+  install: '<path d="M12 4v10M8 10.5l4 4 4-4"/><path d="M5 18.5h14"/>',
+  upload: '<path d="M12 16V5M8 9l4-4 4 4"/><path d="M5 18.5h14"/>',
+  link: '<path d="M10 13.5a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7L11.5 6.3"/><path d="M14 10.5a4 4 0 0 0-5.7 0L5.5 13.3a4 4 0 0 0 5.7 5.7l1.3-1.3"/>',
+  warn: '<path d="M12 4.5 21 20H3z"/><path d="M12 10v4.5M12 17.2v.1"/>'
+};
+
+function icon(name, size = 20, cls = '') {
+  const path = ICONS[name] || ICONS.note;
+  const fill = name === 'whatsapp' ? 'currentColor' : 'none';
+  return `<svg class="${cls}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
+}
+
+function esc(v) { return escapeHtml(v); }
+
+/* يعزل {{المتغيرات}} عشان الأقواس تطلع في مكانها الصح وسط العربي */
+function bdiVars(html) {
+  return String(html ?? '').replace(/\{\{[^{}]*\}\}/g, (m) => `<bdi>${m}</bdi>`);
+}
+
+function qs(sel, root = document) { return root.querySelector(sel); }
+function qsa(sel, root = document) { return Array.from(root.querySelectorAll(sel)); }
+
+/* ---------- تنبيه ---------- */
+let toastTimer = null;
+function toast(msg, kind = '') {
+  const host = document.getElementById('toast-host');
+  if (!host) return;
+  const node = document.createElement('div');
+  node.className = `toast ${kind}`;
+  node.textContent = msg;
+  host.appendChild(node);
+  translateTree(node);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => node.remove(), 3200);
+}
+
+/* ---------- شريحة منبثقة ---------- */
+let sheetStack = [];
+
+function sheet({ title = '', body = '', actions = null, onClose = null } = {}) {
+  const host = document.getElementById('sheet-host');
+  host.hidden = false;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'sheet-wrap';
+  wrap.innerHTML = `
+    <div class="sheet-backdrop" data-close="1"></div>
+    <div class="sheet" role="dialog" aria-modal="true">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head">
+        <h2>${esc(title)}</h2>
+        <button class="icon-btn plain" data-close="1" aria-label="إغلاق">${icon('close', 20)}</button>
+      </div>
+      <div class="sheet-body"></div>
+    </div>`;
+
+  const bodyEl = wrap.querySelector('.sheet-body');
+  if (typeof body === 'string') bodyEl.innerHTML = body;
+  else if (body) bodyEl.appendChild(body);
+
+  if (actions) {
+    const bar = document.createElement('div');
+    bar.className = 'btn-row';
+    bar.style.marginTop = '16px';
+    for (const a of actions) {
+      const b = document.createElement('button');
+      b.className = `btn ${a.kind || ''} ${a.block ? 'block' : ''}`.trim();
+      b.textContent = a.label;
+      b.onclick = () => a.onClick?.({ close });
+      bar.appendChild(b);
+    }
+    bodyEl.appendChild(bar);
+  }
+
+  function close() {
+    wrap.remove();
+    sheetStack = sheetStack.filter((s) => s !== close);
+    if (!sheetStack.length) host.hidden = true;
+    onClose?.();
+  }
+
+  wrap.addEventListener('click', (e) => {
+    if (e.target.dataset.close) close();
+  });
+
+  host.appendChild(wrap);
+  translateTree(wrap);
+  sheetStack.push(close);
+  return { close, body: bodyEl };
+}
+
+function confirmSheet(message, { okLabel = 'تأكيد', cancelLabel = 'إلغاء', danger = false, title = 'تأكيد' } = {}) {
+  return new Promise((resolve) => {
+    let settled = false;
+    const s = sheet({
+      title,
+      body: `<p class="small" style="color:var(--ink-soft)">${esc(message)}</p>`,
+      onClose: () => { if (!settled) resolve(false); }
+    });
+    const bar = document.createElement('div');
+    bar.className = 'btn-row';
+    bar.style.marginTop = '16px';
+    bar.innerHTML = `
+      <button class="btn ${danger ? 'danger' : 'primary'}" data-ok style="flex:1">${esc(okLabel)}</button>
+      <button class="btn ghost" data-no style="flex:1">${esc(cancelLabel)}</button>`;
+    bar.querySelector('[data-ok]').onclick = () => { settled = true; resolve(true); s.close(); };
+    bar.querySelector('[data-no]').onclick = () => { settled = true; resolve(false); s.close(); };
+    s.body.appendChild(bar);
+  });
+}
+
+function emptyState(text, ic = 'note') {
+  return `<div class="empty"><div class="big">${icon(ic, 26)}</div>${esc(text)}</div>`;
+}
+
+function chip(text, kind = '') {
+  return `<span class="chip ${kind}">${esc(text)}</span>`;
+}
+
+function openWa(phone, text) {
+  return import('./util.js').then(({ waLink }) => {
+    const url = waLink(phone, text);
+    window.open(url, '_blank', 'noopener');
+    return url;
+  });
+}
+
+function setTitle(text) {
+  document.title = pageTitle(text);
+}
+
+__exports.ICONS = ICONS;
+__exports.icon = icon;
+__exports.esc = esc;
+__exports.bdiVars = bdiVars;
+__exports.qs = qs;
+__exports.qsa = qsa;
+__exports.toast = toast;
+__exports.sheet = sheet;
+__exports.confirmSheet = confirmSheet;
+__exports.emptyState = emptyState;
+__exports.chip = chip;
+__exports.openWa = openWa;
+__exports.setTitle = setTitle;
+
+};
+
+__defs["js/util.js"] = function (__exports, __req) {
+/* أدوات مساعدة: التواريخ، التوقيت، الهاتف، القوالب */
+
+const { getLang } = __req("js/i18n.js");
+
+const TZ = 'Africa/Cairo';
+const en = () => getLang() === 'en';
+const WEEKDAYS = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+const MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+  'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+const WEEKDAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const WEEKDAYS_SHORT_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS_SHORT_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+function weekdayName(i) { return en() ? WEEKDAYS_EN[i] : WEEKDAYS[i]; }
+function monthName(i) { return en() ? MONTHS_EN[i] : MONTHS[i]; }
+
+const pad2 = (n) => String(n).padStart(2, '0');
+
+/* ---------- توقيت القاهرة ---------- */
+const wallFmt = new Intl.DateTimeFormat('en-US', {
+  timeZone: TZ, hour12: false,
+  year: 'numeric', month: '2-digit', day: '2-digit',
+  hour: '2-digit', minute: '2-digit', second: '2-digit'
+});
+
+function wallParts(date) {
+  const o = {};
+  for (const p of wallFmt.formatToParts(date)) if (p.type !== 'literal') o[p.type] = p.value;
+  let h = Number(o.hour);
+  if (h === 24) h = 0;
+  return { y: Number(o.year), m: Number(o.month), d: Number(o.day), h, mi: Number(o.minute), s: Number(o.second) };
+}
+
+/** فرق التوقيت (بالملي ثانية) بين القاهرة و UTC في لحظة معينة */
+function cairoOffsetMs(date) {
+  const w = wallParts(date);
+  const asUTC = Date.UTC(w.y, w.m - 1, w.d, w.h, w.mi, w.s);
+  return asUTC - (date.getTime() - date.getMilliseconds());
+}
+
+/** يبني لحظة زمنية من وقت حائط في القاهرة */
+function fromCairoWall(y, m, d, h = 0, mi = 0) {
+  const target = Date.UTC(y, m - 1, d, h, mi, 0);
+  let ts = target;
+  for (let i = 0; i < 3; i++) {
+    const off = cairoOffsetMs(new Date(ts));
+    const next = target - off;
+    if (next === ts) break;
+    ts = next;
+  }
+  return new Date(ts);
+}
+
+/** مفتاح اليوم بصيغة YYYY-MM-DD بتوقيت القاهرة */
+function dateKey(date = new Date()) {
+  const w = wallParts(date instanceof Date ? date : new Date(date));
+  return `${w.y}-${pad2(w.m)}-${pad2(w.d)}`;
+}
+
+function todayKey() { return dateKey(new Date()); }
+
+function parseKey(key) {
+  const [y, m, d] = String(key).split('-').map(Number);
+  return { y, m, d };
+}
+
+function keyToDate(key, h = 0, mi = 0) {
+  const { y, m, d } = parseKey(key);
+  return fromCairoWall(y, m, d, h, mi);
+}
+
+function addDays(key, n) {
+  const { y, m, d } = parseKey(key);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  t.setUTCDate(t.getUTCDate() + n);
+  return `${t.getUTCFullYear()}-${pad2(t.getUTCMonth() + 1)}-${pad2(t.getUTCDate())}`;
+}
+
+/** 0 = الأحد … 6 = السبت */
+function weekdayOfKey(key) {
+  const { y, m, d } = parseKey(key);
+  return new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+}
+
+function daysBetweenKeys(a, b) {
+  const pa = parseKey(a), pb = parseKey(b);
+  return Math.round((Date.UTC(pb.y, pb.m - 1, pb.d) - Date.UTC(pa.y, pa.m - 1, pa.d)) / 86400000);
+}
+
+/* ---------- تنسيق ---------- */
+function fmtDate(value, style = 'long') {
+  const key = typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : dateKey(value);
+  const { y, m, d } = parseKey(key);
+  const wdIndex = weekdayOfKey(key);
+  if (en()) {
+    const wd = WEEKDAYS_EN[wdIndex];
+    const wdShort = WEEKDAYS_SHORT_EN[wdIndex];
+    if (style === 'day') return wd;
+    if (style === 'short') return `${d} ${MONTHS_SHORT_EN[m - 1]}`;
+    if (style === 'numeric') return `${pad2(d)}/${pad2(m)}/${y}`;
+    if (style === 'month') return `${MONTHS_EN[m - 1]} ${y}`;
+    return `${wdShort} ${d} ${MONTHS_EN[m - 1]} ${y}`;
+  }
+  const wd = WEEKDAYS[wdIndex];
+  if (style === 'day') return wd;
+  if (style === 'short') return `${d} ${MONTHS[m - 1]}`;
+  if (style === 'numeric') return `${pad2(d)}/${pad2(m)}/${y}`;
+  if (style === 'month') return `${MONTHS[m - 1]} ${y}`;
+  return `${wd} ${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+function fmtTime(value) {
+  const w = wallParts(value instanceof Date ? value : new Date(value));
+  const h12 = w.h % 12 === 0 ? 12 : w.h % 12;
+  if (en()) return `${h12}:${pad2(w.mi)} ${w.h < 12 ? 'AM' : 'PM'}`;
+  return `${h12}:${pad2(w.mi)} ${w.h < 12 ? 'ص' : 'م'}`;
+}
+
+function fmtTimeShort(value) {
+  return fmtTime(value);
+}
+
+/** وقت مكتوب نص زي "14:30" أو "14:30:00" — بيطلع 12 ساعة */
+function fmtClock(value) {
+  const m = String(value || '').match(/^(\d{1,2}):(\d{2})/);
+  if (!m) return String(value || '');
+  const h = Number(m[1]);
+  const mi = m[2];
+  const h12 = h % 12 === 0 ? 12 : h % 12;
+  if (en()) return `${h12}:${mi} ${h < 12 ? 'AM' : 'PM'}`;
+  return `${h12}:${mi} ${h < 12 ? 'ص' : 'م'}`;
+}
+
+function fmtDateTime(value) {
+  return `${fmtDate(dateKey(new Date(value)))} — ${fmtTime(value)}`;
+}
+
+function fmtWhen(value) {
+  const dt = value instanceof Date ? value : new Date(value);
+  const key = dateKey(dt);
+  const today = todayKey();
+  const diff = daysBetweenKeys(today, key);
+  let day;
+  if (diff === 0) day = en() ? 'Today' : 'النهاردة';
+  else if (diff === 1) day = en() ? 'Tomorrow' : 'بكرة';
+  else if (diff === -1) day = en() ? 'Yesterday' : 'امبارح';
+  else day = fmtDate(key, 'long');
+  return `${day} — ${fmtTime(dt)}`;
+}
+
+function arCount(n, one, two, few, many) {
+  if (n === 1) return one;
+  if (n === 2) return two;
+  if (n >= 3 && n <= 10) return `${n} ${few}`;
+  return `${n} ${many}`;
+}
+
+function monthsText(n) {
+  if (en()) return n === 1 ? '1 month' : `${n} months`;
+  return arCount(n, 'شهر', 'شهرين', 'شهور', 'شهر');
+}
+
+function yearsText(n) {
+  if (en()) return n === 1 ? '1 year' : `${n} years`;
+  return arCount(n, 'سنة', 'سنتين', 'سنين', 'سنة');
+}
+
+function ageText(birthKey) {
+  if (!birthKey) return '';
+  const b = parseKey(String(birthKey).slice(0, 10));
+  const now = wallParts(new Date());
+  let months = (now.y - b.y) * 12 + (now.m - b.m);
+  if (now.d < b.d) months -= 1;
+  if (months < 0) return '';
+  const years = Math.floor(months / 12);
+  const rest = months % 12;
+  if (years === 0) return monthsText(rest);
+  if (rest === 0) return yearsText(years);
+  return en() ? `${yearsText(years)} ${monthsText(rest)}` : `${yearsText(years)} و${monthsText(rest)}`;
+}
+
+function minutesLabel(mins) {
+  if (!mins) return '';
+  if (en()) {
+    if (mins < 60) return `${mins} min`;
+    const h = Math.floor(mins / 60), r = mins % 60;
+    return r ? `${h} hr ${r} min` : `${h} hr`;
+  }
+  if (mins < 60) return `${mins} دقيقة`;
+  const h = Math.floor(mins / 60), r = mins % 60;
+  return r ? `${h} ساعة و${r} دقيقة` : `${h} ساعة`;
+}
+
+/* ---------- الهاتف وواتساب ---------- */
+function normalizePhone(raw) {
+  if (!raw) return '';
+  let d = String(raw).replace(/[^\d+]/g, '');
+  if (d.startsWith('+')) d = d.slice(1);
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('20')) return d;
+  if (d.startsWith('0')) return '20' + d.slice(1);
+  if (d.length === 10 && d.startsWith('1')) return '20' + d;
+  return d;
+}
+
+function waLink(phone, text = '') {
+  const p = normalizePhone(phone);
+  const q = text ? `?text=${encodeURIComponent(text)}` : '';
+  return `https://wa.me/${p}${q}`;
+}
+
+function prettyPhone(raw) {
+  const d = normalizePhone(raw);
+  if (d.startsWith('20') && d.length >= 12) return `0${d.slice(2, 5)} ${d.slice(5, 8)} ${d.slice(8)}`;
+  return raw || '';
+}
+
+/* ---------- القوالب ---------- */
+function fillTemplate(body, vars = {}) {
+  return String(body || '').replace(/\{\{\s*([^{}]+?)\s*\}\}/g, (m, k) => {
+    const v = vars[k];
+    return v === undefined || v === null || v === '' ? m : String(v);
+  });
+}
+
+const TEMPLATE_KEYS = [
+  { key: 'confirm', label: 'تأكيد موعد' },
+  { key: 'reschedule', label: 'تغيير موعد' },
+  { key: 'reminder', label: 'تذكير قبل الموعد' },
+  { key: 'followup', label: 'متابعة مع الأسرة' }
+];
+
+const TEMPLATE_VARS = [
+  '{{اسم_الطفل}}', '{{ولي_الأمر}}', '{{التاريخ}}', '{{الوقت}}',
+  '{{الأخصائي}}', '{{الخدمة}}', '{{المركز}}', '{{رقم_المركز}}', '{{المتابعة}}'
+];
+
+/* ---------- متفرقات ---------- */
+function escapeHtml(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+}
+
+function uuid() {
+  if (crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = (Math.random() * 16) | 0;
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
+
+function initials(name) {
+  const first = String(name || '').trim().split(/\s+/).filter(Boolean)[0] || '';
+  return first ? first[0] : '؟';
+}
+
+function debounce(fn, ms = 250) {
+  let t;
+  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+}
+
+/** يبني مواعيد ممكنة في يوم معيّن من ساعات عمل الأخصائي */
+function buildSlots(hoursRows, dayKey, durationMinutes = 45) {
+  const wd = weekdayOfKey(dayKey);
+  const out = [];
+  for (const row of hoursRows || []) {
+    if (Number(row.weekday) !== wd) continue;
+    const [sh, sm] = String(row.start_time).split(':').map(Number);
+    const [eh, em] = String(row.end_time).split(':').map(Number);
+    let cur = sh * 60 + sm;
+    const end = eh * 60 + em;
+    const step = Number(row.slot_minutes) || durationMinutes || 45;
+    while (cur + durationMinutes <= end) {
+      const hh = Math.floor(cur / 60), mm = cur % 60;
+      out.push({
+        minutes: cur,
+        label: fmtClock(`${pad2(hh)}:${pad2(mm)}`),
+        date: keyToDate(dayKey, hh, mm)
+      });
+      cur += step;
+    }
+  }
+  out.sort((a, b) => a.minutes - b.minutes);
+  const seen = new Set();
+  return out.filter((s) => (seen.has(s.label) ? false : seen.add(s.label)));
+}
+
+function overlaps(aStart, aMins, bStart, bMins) {
+  const a1 = new Date(aStart).getTime(), a2 = a1 + aMins * 60000;
+  const b1 = new Date(bStart).getTime(), b2 = b1 + bMins * 60000;
+  return a1 < b2 && b1 < a2;
+}
+
+__exports.TZ = TZ;
+__exports.WEEKDAYS = WEEKDAYS;
+__exports.MONTHS = MONTHS;
+__exports.WEEKDAYS_EN = WEEKDAYS_EN;
+__exports.WEEKDAYS_SHORT_EN = WEEKDAYS_SHORT_EN;
+__exports.MONTHS_EN = MONTHS_EN;
+__exports.MONTHS_SHORT_EN = MONTHS_SHORT_EN;
+__exports.weekdayName = weekdayName;
+__exports.monthName = monthName;
+__exports.pad2 = pad2;
+__exports.wallParts = wallParts;
+__exports.cairoOffsetMs = cairoOffsetMs;
+__exports.fromCairoWall = fromCairoWall;
+__exports.dateKey = dateKey;
+__exports.todayKey = todayKey;
+__exports.parseKey = parseKey;
+__exports.keyToDate = keyToDate;
+__exports.addDays = addDays;
+__exports.weekdayOfKey = weekdayOfKey;
+__exports.daysBetweenKeys = daysBetweenKeys;
+__exports.fmtDate = fmtDate;
+__exports.fmtTime = fmtTime;
+__exports.fmtTimeShort = fmtTimeShort;
+__exports.fmtClock = fmtClock;
+__exports.fmtDateTime = fmtDateTime;
+__exports.fmtWhen = fmtWhen;
+__exports.monthsText = monthsText;
+__exports.yearsText = yearsText;
+__exports.ageText = ageText;
+__exports.minutesLabel = minutesLabel;
+__exports.normalizePhone = normalizePhone;
+__exports.waLink = waLink;
+__exports.prettyPhone = prettyPhone;
+__exports.fillTemplate = fillTemplate;
+__exports.TEMPLATE_KEYS = TEMPLATE_KEYS;
+__exports.TEMPLATE_VARS = TEMPLATE_VARS;
+__exports.escapeHtml = escapeHtml;
+__exports.uuid = uuid;
+__exports.initials = initials;
+__exports.debounce = debounce;
+__exports.buildSlots = buildSlots;
+__exports.overlaps = overlaps;
+
+};
+
+__req('js/app.js');
+})();
+</script>
+</body>
+</html>
