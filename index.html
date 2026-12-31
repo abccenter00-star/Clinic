@@ -366,6 +366,36 @@ details[open] summary { margin-bottom: 8px; }
   .app { box-shadow: 0 0 0 1px var(--line); }
 }
 
+/* ---------- تقرير ولي الأمر ---------- */
+.report { max-width: 860px; margin: 0 auto; padding: 16px; background: #fff; color: #15242c; }
+.rp-head { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; border-bottom: 2px solid var(--brand); padding-bottom: 10px; }
+.rp-logo { width: 46px; height: 46px; flex: 0 0 46px; border-radius: 12px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.rp-clinic h1 { font-size: 16px; margin: 0; line-height: 1.5; }
+.rp-sub { font-size: 11px; color: #71838f; }
+.rp-meta { text-align: left; font-size: 11px; color: #71838f; white-space: nowrap; }
+.report section { margin-top: 16px; }
+.report h2 { font-size: 13px; margin: 0 0 6px; color: var(--brand-ink); border-inline-start: 3px solid var(--brand); padding-inline-start: 6px; }
+.rp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; font-size: 12px; }
+.rp-row { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px dotted #dbe2e8; padding: 3px 0; }
+.rp-row span:first-child { color: #71838f; flex: 0 0 auto; }
+.rp-row span:last-child { text-align: end; word-break: break-word; }
+.rp-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+.rp-table th, .rp-table td { border: 1px solid #e3e9ee; padding: 4px 6px; text-align: start; vertical-align: top; }
+.rp-table th { background: #f4f6f8; font-weight: 600; }
+.rp-tag { display: inline-block; border: 1px solid #cfe3e0; background: #e6f4f2; color: #0b5d56; border-radius: 99px; padding: 2px 8px; font-size: 11px; margin: 0 4px 4px 0; }
+.rp-foot { margin-top: 20px; font-size: 10px; color: #71838f; text-align: center; border-top: 1px solid #e3e9ee; padding-top: 8px; }
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  html, body { background: #fff !important; }
+  .offline-bar, .topbar, .nav, .toast-host, .sheet-host, .no-print, #toast-host, #sheet-host { display: none !important; }
+  .screen, .main { padding: 0 !important; margin: 0 !important; }
+  #app, .app, .screen, .main, .report { background: #fff !important; box-shadow: none !important; border-radius: 0 !important; }
+  .report { max-width: none; padding: 0; box-shadow: none; }
+  .report section { break-inside: avoid; }
+  .rp-table tr, .rp-grid { break-inside: avoid; }
+}
+
 </style>
 </head>
 <body>
@@ -944,6 +974,7 @@ const home = __req("js/screens/home.js").default;
 const { list: childrenList, detail: childDetail } = __req("js/screens/children.js");
 const attendance = __req("js/screens/attendance.js").default;
 const bookings = __req("js/screens/bookings.js").default;
+const report = __req("js/screens/report.js").default;
 const { more, team, servicesScreen, templatesScreen, logScreen, settings, followupsScreen } = __req("js/screens/admin.js");
 
 initLang();
@@ -966,6 +997,7 @@ const ROUTES = {
   child: () => childDetail,
   attendance: () => attendance,
   bookings: () => bookings,
+  report: () => report,
   more: () => more,
   team: () => team,
   services: () => servicesScreen,
@@ -3031,6 +3063,12 @@ async function openSessionSheet(ctx, s, data, { onChanged } = {}) {
   const confirmText = buildMessage('confirm', data.templates, messageVars({ child: kid, session: s, specialist, service: svc?.name }));
   const remindText = buildMessage('reminder', data.templates, messageVars({ child: kid, session: s, specialist, service: svc?.name }));
 
+  let note = null;
+  try {
+    const rows = await api.get('session_notes', `select=*&session_id=eq.${s.id}`, { cache: false, fallback: true });
+    note = rows && rows[0] ? rows[0] : null;
+  } catch { note = null; }
+
   const body = `
     <div class="stack">
       <div class="chips">${chip(st.label, st.chip)} ${svc ? chip(svc.name, 'brand') : ''}</div>
@@ -3047,10 +3085,34 @@ async function openSessionSheet(ctx, s, data, { onChanged } = {}) {
       </div>
       ${!kid?.guardian_phone ? `<p class="small muted">مفيش رقم موبايل متسجل لولي الأمر — ضيفه من ملف الطفل عشان تقدر تبعت واتساب.</p>` : ''}
       <div class="divider"></div>
+      <div class="field">
+        <label>ملاحظات الجلسة</label>
+        <textarea class="textarea" id="s-note" rows="4" placeholder="اكتب اللي حصل في الجلسة، واللي اشتغلتم عليه…">${esc(note?.body || '')}</textarea>
+        <div class="help">بتتحفظ على الجلسة دي. بيشوفها الفريق بس، مش ولي الأمر.</div>
+      </div>
+      <button class="btn primary block" id="s-note-save">حفظ الملاحظة</button>
+      <div class="divider"></div>
       <div class="btn-row" id="ops"></div>
     </div>`;
 
   const s2 = sheet({ title: 'تفاصيل الموعد', body });
+
+  const noteBtn = s2.body.querySelector('#s-note-save');
+  if (noteBtn) noteBtn.onclick = async () => {
+    const text = s2.body.querySelector('#s-note').value.trim();
+    noteBtn.disabled = true;
+    try {
+      if (!text) {
+        if (note) await api.remove('session_notes', s.id);
+        toast('اتمسحت الملاحظة', 'ok');
+      } else {
+        await api.upsert('session_notes', { session_id: s.id, body: text, created_by: ctx.me.id }, 'session_id');
+        toast('اتحفظت الملاحظة', 'ok');
+      }
+      onChanged?.();
+    } catch (e) { toast(e.message || 'تعذّر الحفظ', 'err'); }
+    noteBtn.disabled = false;
+  };
 
   const ops = s2.body.querySelector('#ops');
   const add = (label, cls, fn) => {
@@ -3401,16 +3463,17 @@ const detail = {
 
     async function load() {
       try {
-        const [kids, st, svc, tpl] = await Promise.all([
+        const [kids, st, svc, tpl, hrs] = await Promise.all([
           api.get('children', `select=*&id=eq.${id}`),
-          isParent ? staffPublic() : activeStaff(), services(), templates()
+          isParent ? staffPublic() : activeStaff(), services(), templates(),
+          api.get('specialist_hours', 'select=*').catch(() => [])
         ]);
         child = kids?.[0];
         if (!child) {
           ctx.root.querySelector('#main').innerHTML = `<div class="card">${emptyState('الملف مش موجود أو مالكش صلاحية', 'warn')}</div>`;
           return;
         }
-        data = { staff: st, services: svc, templates: tpl };
+        data = { staff: st, services: svc, templates: tpl, hours: hrs || [] };
         ctx.root.querySelector('#title').textContent = child.full_name;
         ctx.root.querySelector('#sub').textContent = [child.code, ageText(child.birth_date)].filter(Boolean).join(' · ');
         ctx.root.querySelector('#msg').onclick = () => openMessageSheet(ctx, child, data);
@@ -3440,6 +3503,7 @@ const detail = {
           <div class="btn-row" style="margin-top:10px">
             ${can(me, 'manageChildren') ? `<button class="btn sm" id="edit">${icon('edit', 15)} تعديل</button>` : ''}
             ${isParent ? '' : `<button class="btn sm soft" id="book">${icon('plus', 15)} حجز موعد</button>`}
+            ${isParent ? '' : `<button class="btn sm soft" id="printReport">${icon('doc', 15)} تقرير لولي الأمر</button>`}
           </div>
         </div>
         <div class="tabs" style="margin:12px 0">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'active' : ''}">${l}</button>`).join('')}</div>
@@ -3450,11 +3514,17 @@ const detail = {
       });
       const edit = ctx.root.querySelector('#edit');
       if (edit) edit.onclick = () => openChildForm(ctx, { child, data, onSaved: load });
+      const printBtn = ctx.root.querySelector('#printReport');
+      if (printBtn) printBtn.onclick = () => ctx.go(`#/report/${id}`);
       const bookBtn = ctx.root.querySelector('#book');
       if (bookBtn) bookBtn.onclick = () => {
         openBookingSheet(ctx, { day: todayKey(), data: { ...data, kids: [child] }, onSaved: () => ctx.go(`#/child/${id}?tab=sessions`) });
       };
       renderTab(tab);
+    }
+
+    function emptyAction(text, ic, label, id, cls = 'primary') {
+      return `<div class="card">${emptyState(text, ic)}${isParent ? '' : `<div class="center" style="padding:0 14px 16px"><button class="btn ${cls}" id="${id}">${label}</button></div>`}</div>`;
     }
 
     async function renderTab(tab) {
@@ -3564,8 +3634,10 @@ const detail = {
                 ${chip(ATTENDANCE_STATUS[r.status] || r.status, r.status === 'present' ? 'ok' : r.status === 'absent' ? 'danger' : r.status === 'late' ? 'warn' : '')}
                 ${r.check_in_at ? `<span class="chip">${esc(fmtTime(r.check_in_at))}</span>` : ''}
               </div>
-            </div>`).join('') : emptyState('مفيش سجل حضور', 'calendar')}
+            </div>`).join('') : `${emptyState('مفيش سجل حضور لليوم ده', 'calendar')}<div class="center" style="padding:0 14px 16px"><button class="btn primary" id="emptyAtt">افتح شاشة الحضور</button></div>`}
         </div>`;
+      const emptyAtt = el.querySelector('#emptyAtt');
+      if (emptyAtt) emptyAtt.onclick = () => ctx.go('#/attendance');
     }
 
     /* ---------- الجلسات ---------- */
@@ -3574,6 +3646,7 @@ const detail = {
       const sMap = staffMap(data.staff);
       const svcMap = servicesMap(data.services);
       el.innerHTML = `
+        ${isParent ? '' : `<div class="btn-row" style="margin-bottom:10px"><button class="btn sm primary" id="newSession">${icon('plus', 15)} حجز جلسة</button></div>`}
         <div class="card">
           ${rows.length ? rows.map((s) => {
             const st = SESSION_STATUS[s.status] || SESSION_STATUS.scheduled;
@@ -3584,8 +3657,12 @@ const detail = {
               </div>
               <div class="chips">${chip(st.label, st.chip)}</div>
             </div>`;
-          }).join('') : emptyState('مفيش جلسات', 'calendar')}
+          }).join('') : `${emptyState('مفيش جلسات لسه', 'calendar')}${isParent ? '' : `<div class="center" style="padding:0 14px 16px"><button class="btn primary" id="emptySession">حجز أول جلسة</button></div>`}`}
         </div>`;
+      const emptySession = el.querySelector('#emptySession');
+      if (emptySession) emptySession.onclick = () => openBookingSheet(ctx, { day: todayKey(), data: { ...data, kids: [child] }, onSaved: () => renderTab('sessions') });
+      const newSession = el.querySelector('#newSession');
+      if (newSession) newSession.onclick = () => openBookingSheet(ctx, { day: todayKey(), data: { ...data, kids: [child] }, onSaved: () => renderTab('sessions') });
       el.querySelectorAll('[data-s]').forEach((r) => {
         if (isParent) return;
         r.onclick = () => {
@@ -3626,8 +3703,10 @@ const detail = {
           if (!list.length) return '';
           return `<div style="margin:16px 2px 6px;font-weight:700;font-size:13px;color:var(--ink-soft)">${esc(label)} <span class="muted">(${list.length})</span></div>
                   <div class="list">${list.map(card).join('')}</div>`;
-        }).join('') : `<div class="card">${emptyState('مفيش أهداف مسجلة', 'target')}</div>`}`;
+        }).join('') : emptyAction('مفيش أهداف لسه', 'target', 'إضافة أول هدف', 'emptyGoal')}`;
       el.querySelector('#newGoal').onclick = () => openGoalForm(ctx, { childId: id, onSaved: () => renderTab('goals') });
+      const emptyGoal = el.querySelector('#emptyGoal');
+      if (emptyGoal) emptyGoal.onclick = () => openGoalForm(ctx, { childId: id, onSaved: () => renderTab('goals') });
       el.querySelectorAll('[data-goal]').forEach((c) => {
         const g = rows.find((r) => r.id === c.dataset.goal);
         if (g) c.onclick = () => openGoalForm(ctx, { childId: id, goal: g, onSaved: () => renderTab('goals') });
@@ -3650,11 +3729,25 @@ const detail = {
                 <div class="small muted">${esc(fmtDate(a.on_date, 'short'))}</div>
               </div>
               ${a.summary ? `<div class="small" style="margin-top:6px;white-space:pre-wrap">${esc(a.summary)}</div>` : ''}
+              ${(a.file_path && !isParent) ? `<div class="btn-row" style="margin-top:8px"><button class="btn sm" data-file="${a.id}">${icon('link', 15)} ${esc(a.file_name || 'فتح الملف')}</button></div>` : ''}
+              ${(a.file_path && isParent) ? `<div class="small muted" style="margin-top:6px">معاه ملف — اطلبه من المركز</div>` : ''}
               <div class="small muted" style="margin-top:6px">${esc(staffName(sMap, a.specialist_id))}</div>
-            </div>`).join('') : `<div class="card">${emptyState('مفيش تقييمات', 'doc')}</div>`}
+            </div>`).join('') : emptyAction('مفيش تقييمات لسه', 'doc', 'إضافة أول تقييم', 'emptyAss')}
         </div>`;
+      const emptyAss = el.querySelector('#emptyAss');
+      if (emptyAss) emptyAss.onclick = () => openAssessmentForm(ctx, { childId: id, onSaved: () => renderTab('assessments') });
       const newAss = el.querySelector('#newAss');
       if (newAss) newAss.onclick = () => openAssessmentForm(ctx, { childId: id, onSaved: () => renderTab('assessments') });
+      el.querySelectorAll('[data-file]').forEach((b) => {
+        b.onclick = async () => {
+          const a = rows.find((x) => x.id === b.dataset.file);
+          if (!a) return;
+          try {
+            const url = await api.signedLink('clinic-files', a.file_path, 600);
+            window.open(url, '_blank', 'noopener');
+          } catch (e) { toast(e.message || 'تعذّر الفتح', 'err'); }
+        };
+      });
     }
 
     /* ---------- المتابعات ---------- */
@@ -3683,8 +3776,10 @@ const detail = {
                 ${f.status === 'shared' ? `<span class="small muted">اتبعتت لولي الأمر</span>` : ''}
               </div>
             </div>`;
-          }).join('') : `<div class="card">${emptyState('مفيش متابعات', 'note')}</div>`}
+          }).join('') : emptyAction('مفيش متابعات لسه', 'note', 'إضافة أول متابعة', 'emptyFu')}
         </div>`;
+      const emptyFu = el.querySelector('#emptyFu');
+      if (emptyFu) emptyFu.onclick = () => openFollowupForm(ctx, { childId: id, onSaved: () => renderTab('followups') });
       const newFu = el.querySelector('#newFu');
       if (newFu) newFu.onclick = () => openFollowupForm(ctx, { childId: id, onSaved: () => renderTab('followups') });
       el.querySelectorAll('[data-approve]').forEach((b) => {
@@ -3719,9 +3814,12 @@ const detail = {
                 ${esc(a.file_name)}
                 <div class="small muted">${esc(fmtDate(dateKey(new Date(a.created_at)), 'short'))}${a.size_bytes ? ' · ' + Math.round(a.size_bytes / 1024) + ' ك.ب' : ''}</div>
               </div>
+              ${me.role === 'manager' ? `<button class="btn sm ${a.shared_with_parent ? 'primary' : 'soft'}" data-share="${a.id}">${a.shared_with_parent ? 'متاح لولي الأمر' : 'مش متاح'}</button>` : ''}
               <button class="btn sm" data-open="${a.id}">${icon('link', 15)}</button>
-            </div>`).join('') : emptyState('مفيش مرفقات', 'doc')}
+            </div>`).join('') : `${emptyState('مفيش مرفقات لسه', 'doc')}${isParent ? '' : `<div class="center" style="padding:0 14px 16px"><button class="btn primary" id="emptyUpload">ارفع أول ملف</button></div>`}`}
         </div>`;
+      const emptyUpload = el.querySelector('#emptyUpload');
+      if (emptyUpload) emptyUpload.onclick = () => { const fi = el.querySelector('#fileInput'); if (fi) fi.click(); };
       const fileInput = el.querySelector('#fileInput');
       if (fileInput) fileInput.onchange = async (ev) => {
         const file = ev.target.files?.[0];
@@ -3741,6 +3839,17 @@ const detail = {
           toast(e.message || 'تعذّر الرفع', 'err');
         }
       };
+      el.querySelectorAll('[data-share]').forEach((b) => {
+        b.onclick = async () => {
+          const a = rows.find((x) => x.id === b.dataset.share);
+          if (!a) return;
+          try {
+            await api.update('attachments', a.id, { shared_with_parent: !a.shared_with_parent });
+            toast(a.shared_with_parent ? 'بقى مش متاح لولي الأمر' : 'بقى متاح لولي الأمر', 'ok');
+            renderTab('files');
+          } catch (e) { toast(e.message || 'تعذّر', 'err'); }
+        };
+      });
       el.querySelectorAll('[data-open]').forEach((b) => {
         b.onclick = async () => {
           const a = rows.find((x) => x.id === b.dataset.open);
@@ -4025,24 +4134,53 @@ function openAssessmentForm(ctx, { childId, onSaved } = {}) {
         <input class="input" type="date" id="a-date" value="${todayKey()}">
       </div>
       <div class="field">
-        <label>الملخص والنتائج</label>
-        <textarea class="textarea" id="a-summary" rows="6"></textarea>
+        <label>ملف التقييم (صورة أو PDF)</label>
+        <input class="input" type="file" id="a-file" accept="image/*,application/pdf">
+        <div class="help">ارفع صورة أو PDF بدل ما تكتب. لحد ١٥ ميجا. رفع الملفات محتاج نت.</div>
+      </div>
+      <div class="field">
+        <label>ملاحظات (اختياري)</label>
+        <textarea class="textarea" id="a-summary" rows="4"></textarea>
       </div>
       <button class="btn primary block" id="a-save">حفظ التقييم</button>
     </div>`;
   const s = sheet({ title: 'تقييم جديد', body });
   const g = (q) => s.body.querySelector(q);
   g('#a-save').onclick = async () => {
+    const btn = g('#a-save');
     const summary = g('#a-summary').value.trim();
-    if (!summary) return toast('اكتب الملخص', 'err');
+    const file = g('#a-file').files?.[0] || null;
+    if (!summary && !file) return toast('ارفع ملف أو اكتب ملاحظات', 'err');
+    if (file && file.size > 15 * 1024 * 1024) return toast('الملف أكبر من ١٥ ميجا', 'err');
+    btn.disabled = true;
+    btn.textContent = 'جارٍ الحفظ…';
     try {
-      await api.insert('assessments', {
-        child_id: childId, kind: g('#a-kind').value.trim() || null,
-        on_date: g('#a-date').value || todayKey(), summary,
+      const row = {
+        child_id: childId,
+        kind: g('#a-kind').value.trim() || (file ? 'تقييم' : null),
+        on_date: g('#a-date').value || todayKey(),
+        summary: summary || null,
         specialist_id: ctx.me.id
-      });
-      s.close(); toast('اتحفظ', 'ok'); onSaved?.();
-    } catch (e) { toast(e.message || 'تعذّر الحفظ', 'err'); }
+      };
+      if (file) {
+        toast('جارٍ رفع الملف…');
+        const safe = file.name.replace(/[^\w.\-]+/g, '_');
+        const path = `${childId}/assessments/${Date.now()}-${safe}`;
+        await api.uploadFile('clinic-files', path, file);
+        row.file_path = path;
+        row.file_name = file.name;
+        row.mime_type = file.type || null;
+        row.size_bytes = file.size;
+      }
+      await api.insert('assessments', row);
+      s.close();
+      toast('اتحفظ', 'ok');
+      onSaved?.();
+    } catch (e) {
+      btn.disabled = false;
+      btn.textContent = 'حفظ التقييم';
+      toast(e.offline ? 'رفع الملف محتاج نت — اكتب ملاحظات دلوقتي وارفع الملف بعدين' : (e.message || 'تعذّر الحفظ'), 'err');
+    }
   };
 }
 
@@ -4208,6 +4346,145 @@ function apptRow(s, kidMap, sMap, svcMap, tpl) {
 __exports.greeting = greeting;
 __exports.dayRange = dayRange;
 __exports.apptRow = apptRow;
+
+};
+
+__defs["js/screens/report.js"] = function (__exports, __req) {
+/* تقرير ولي الأمر — صفحة مستقلة جاهزة للطباعة أو الحفظ PDF */
+
+const api = __req("js/api.js");
+const { icon, esc, emptyState } = __req("js/ui.js");
+const { fmtDate, fmtDateTime, fmtTime, ageText, dateKey } = __req("js/util.js");
+const { staffMap, staffName, servicesMap, SESSION_STATUS, clinicName, clinicNameAr } = __req("js/data.js");
+
+const GOAL_STATUS = { active: 'شغال', achieved: 'تحقق', paused: 'موقوف' };
+
+__exports.default = {
+  async render(ctx) {
+    const id = ctx.params[0];
+    ctx.root.innerHTML = `
+      <div class="topbar no-print">
+        <button class="icon-btn plain" id="back" aria-label="رجوع">${icon('back', 20)}</button>
+        <div class="titles"><h1>تقرير ولي الأمر</h1><div class="sub">جاهز للطباعة أو الحفظ PDF</div></div>
+        <button class="icon-btn" id="printTop" aria-label="طباعة">${icon('doc', 20)}</button>
+      </div>
+      <div class="main">
+        <div class="card no-print">
+          <button class="btn primary block" id="printBtn">${icon('doc', 16)} طباعة أو حفظ PDF</button>
+          <p class="small muted" style="margin-top:8px">لو مفيش طابعة: من نافذة الطباعة اختار «Save as PDF»، وبعدها ابعت الملف لولي الأمر على واتساب.</p>
+        </div>
+        <div id="rp"><div class="card">${emptyState('جارٍ تحضير التقرير…', 'clock')}</div></div>
+      </div>`;
+
+    ctx.root.querySelector('#back').onclick = () => ctx.go(`#/child/${id}`);
+    const doPrint = () => window.print();
+    ctx.root.querySelector('#printBtn').onclick = doPrint;
+    ctx.root.querySelector('#printTop').onclick = doPrint;
+
+    const rp = ctx.root.querySelector('#rp');
+    try {
+      const [kids, st, svc, cs, ass, goals, sess] = await Promise.all([
+        api.get('children', `select=*&id=eq.${id}`),
+        api.get('staff_public', 'select=id,full_name,full_name_en,role').catch(() => []),
+        api.get('services', 'select=*').catch(() => []),
+        api.get('child_services', `select=*&child_id=eq.${id}`).catch(() => []),
+        api.get('assessments', `select=*&child_id=eq.${id}&order=on_date.desc`).catch(() => []),
+        api.get('goals', `select=*&child_id=eq.${id}&order=created_at.desc`).catch(() => []),
+        api.get('sessions', `select=*&child_id=eq.${id}&order=starts_at.desc&limit=30`).catch(() => [])
+      ]);
+      const child = kids && kids[0];
+      if (!child) { rp.innerHTML = `<div class="card">${emptyState('الملف مش موجود أو مالكش صلاحية', 'warn')}</div>`; return; }
+
+      const sMap = staffMap(st || []);
+      const svcMap = servicesMap(svc || []);
+      const assigned = (cs || []).map((r) => svcMap.get(r.service_id)?.name).filter(Boolean);
+      const printedAt = fmtDateTime(new Date().toISOString());
+
+      const row = (k, v) => `<div class="rp-row"><span>${esc(k)}</span><span>${esc(v || '—')}</span></div>`;
+      const goalRows = (goals || []).map((g) => `
+        <tr>
+          <td>${esc(g.title)}</td>
+          <td>${g.term === 'long' ? 'طويل المدى' : 'قصير المدى'}</td>
+          <td>${esc(GOAL_STATUS[g.status] || g.status || '')}</td>
+          <td>${Number(g.progress) || 0}%</td>
+          <td>${g.target_date ? esc(fmtDate(g.target_date, 'numeric')) : '—'}</td>
+        </tr>`).join('');
+
+      const sessionRows = (sess || []).map((s) => `
+        <tr>
+          <td>${esc(fmtDate(dateKey(new Date(s.starts_at)), 'numeric'))}</td>
+          <td>${esc(fmtTime(s.starts_at))}</td>
+          <td>${esc(svcMap.get(s.service_id)?.name || 'جلسة')}</td>
+          <td>${esc(staffName(sMap, s.specialist_id))}</td>
+          <td>${esc((SESSION_STATUS[s.status] || {}).label || s.status || '')}</td>
+        </tr>`).join('');
+
+      const assRows = (ass || []).map((a) => `
+        <tr>
+          <td>${esc(fmtDate(a.on_date, 'numeric'))}</td>
+          <td>${esc(a.kind || 'تقييم')}</td>
+          <td>${esc(a.summary || (a.file_name ? 'ملف مرفق: ' + a.file_name : '—'))}</td>
+        </tr>`).join('');
+
+      rp.innerHTML = `
+        <div class="report">
+          <header class="rp-head">
+            <div class="rp-logo">أ ب ج</div>
+            <div class="rp-clinic">
+              <h1>${esc(clinicNameAr())}</h1>
+              <div class="rp-sub">${esc(clinicName())}</div>
+              <div class="rp-sub">${esc((window.CLINIC_CONFIG || {}).CLINIC_ADDRESS || '')}</div>
+              ${(window.CLINIC_CONFIG || {}).CLINIC_PHONE ? `<div class="rp-sub" dir="ltr">${esc(window.CLINIC_CONFIG.CLINIC_PHONE)}</div>` : ''}
+            </div>
+            <div class="rp-meta">
+              <div><strong>تقرير حالة</strong></div>
+              <div>تاريخ الطباعة: ${esc(printedAt)}</div>
+            </div>
+          </header>
+
+          <section>
+            <h2>بيانات الطفل</h2>
+            <div class="rp-grid">
+              ${row('الاسم', child.full_name)}
+              ${row('رقم الملف', child.code)}
+              ${row('تاريخ الميلاد', child.birth_date ? fmtDate(child.birth_date, 'numeric') : '')}
+              ${row('السن', ageText(child.birth_date))}
+              ${row('ولي الأمر', child.guardian_name)}
+              ${row('صلة القرابة', child.guardian_relation)}
+              ${row('الموبايل', child.guardian_phone)}
+              ${row('الإيميل', child.guardian_email)}
+              ${row('العنوان', child.address)}
+              ${row('تاريخ التسجيل', child.enrolled_on ? fmtDate(child.enrolled_on, 'numeric') : '')}
+            </div>
+          </section>
+
+          <section>
+            <h2>الخدمات</h2>
+            <div>${assigned.length ? assigned.map((n) => `<span class="rp-tag">${esc(n)}</span>`).join(' ') : '<span class="rp-sub">مفيش خدمات مسجلة</span>'}</div>
+          </section>
+
+          <section>
+            <h2>التقييمات</h2>
+            ${assRows ? `<table class="rp-table"><thead><tr><th>التاريخ</th><th>النوع</th><th>الملخص</th></tr></thead><tbody>${assRows}</tbody></table>` : '<div class="rp-sub">مفيش تقييمات مسجلة</div>'}
+          </section>
+
+          <section>
+            <h2>الأهداف</h2>
+            ${goalRows ? `<table class="rp-table"><thead><tr><th>الهدف</th><th>المدى</th><th>الحالة</th><th>التقدم</th><th>تاريخ مستهدف</th></tr></thead><tbody>${goalRows}</tbody></table>` : '<div class="rp-sub">مفيش أهداف مسجلة</div>'}
+          </section>
+
+          <section>
+            <h2>الجلسات</h2>
+            ${sessionRows ? `<table class="rp-table"><thead><tr><th>التاريخ</th><th>الساعة</th><th>الخدمة</th><th>الأخصائي</th><th>الحالة</th></tr></thead><tbody>${sessionRows}</tbody></table>` : '<div class="rp-sub">مفيش جلسات مسجلة</div>'}
+          </section>
+
+          <footer class="rp-foot">تقرير آلي من نظام ${esc(clinicNameAr())} — ${esc(printedAt)}</footer>
+        </div>`;
+    } catch (e) {
+      rp.innerHTML = `<div class="card">${emptyState(e.message || 'تعذّر تحضير التقرير', 'cloudOff')}</div>`;
+    }
+  }
+};
 
 };
 
