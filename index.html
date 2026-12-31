@@ -3359,7 +3359,7 @@ __defs["js/screens/children.js"] = function (__exports, __req) {
 const api = __req("js/api.js");
 const { icon, esc, toast, emptyState, sheet, confirmSheet, chip, bdiVars } = __req("js/ui.js");
 const { todayKey, fmtDate, fmtTime, fmtDateTime, ageText, initials, dateKey, minutesLabel, waLink } = __req("js/util.js");
-const { staffMap, staffName, servicesMap, services, activeStaff, staffPublic, templates, messageVars, buildMessage, waBtn, SESSION_STATUS, ATTENDANCE_STATUS, FOLLOWUP_STATUS, ROLE_LABEL, can } = __req("js/data.js");
+const { staffMap, staffName, servicesMap, services, activeStaff, staffPublic, templates, messageVars, buildMessage, waBtn, SESSION_STATUS, ATTENDANCE_STATUS, FOLLOWUP_STATUS, ROLE_LABEL, can, clinicNameAr } = __req("js/data.js");
 const { openSessionSheet, openBookingSheet } = __req("js/screens/bookings.js");
 
 /* ==================== القائمة ==================== */
@@ -3476,7 +3476,7 @@ const detail = {
         data = { staff: st, services: svc, templates: tpl, hours: hrs || [] };
         ctx.root.querySelector('#title').textContent = child.full_name;
         ctx.root.querySelector('#sub').textContent = [child.code, ageText(child.birth_date)].filter(Boolean).join(' · ');
-        ctx.root.querySelector('#msg').onclick = () => openMessageSheet(ctx, child, data);
+        ctx.root.querySelector('#msg').onclick = () => openSendToParent(ctx, child, data);
         paint();
       } catch (e) {
         ctx.root.querySelector('#main').innerHTML = `<div class="card">${emptyState(e.message || 'تعذّر التحميل', 'cloudOff')}</div>`;
@@ -3504,6 +3504,7 @@ const detail = {
             ${can(me, 'manageChildren') ? `<button class="btn sm" id="edit">${icon('edit', 15)} تعديل</button>` : ''}
             ${isParent ? '' : `<button class="btn sm soft" id="book">${icon('plus', 15)} حجز موعد</button>`}
             ${isParent ? '' : `<button class="btn sm soft" id="printReport">${icon('doc', 15)} تقرير لولي الأمر</button>`}
+            ${isParent ? '' : `<button class="btn sm soft" id="sendParent">${icon('whatsapp', 15)} ابعت لولي الأمر</button>`}
           </div>
         </div>
         <div class="tabs" style="margin:12px 0">${tabs.map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'active' : ''}">${l}</button>`).join('')}</div>
@@ -3514,6 +3515,8 @@ const detail = {
       });
       const edit = ctx.root.querySelector('#edit');
       if (edit) edit.onclick = () => openChildForm(ctx, { child, data, onSaved: load });
+      const sendBtn = ctx.root.querySelector('#sendParent');
+      if (sendBtn) sendBtn.onclick = () => openSendToParent(ctx, child, data);
       const printBtn = ctx.root.querySelector('#printReport');
       if (printBtn) printBtn.onclick = () => ctx.go(`#/report/${id}`);
       const bookBtn = ctx.root.querySelector('#book');
@@ -3867,6 +3870,97 @@ const detail = {
 
 /* ==================== نماذج ==================== */
 
+/* ---------- رسالة واحدة لولي الأمر: التقييم + آخر جلسة + تعليمات البيت ---------- */
+async function openSendToParent(ctx, child, data) {
+  const s = sheet({ title: 'ابعت لولي الأمر', body: `<div class="card">${emptyState('جارٍ التجهيز…', 'clock')}</div>` });
+  const body = s.body;
+
+  let assessment = null, session = null, note = '', followup = null;
+  try {
+    const [ass, sess, fus] = await Promise.all([
+      api.get('assessments', `select=*&child_id=eq.${child.id}&order=on_date.desc&limit=1`).catch(() => []),
+      api.get('sessions', `select=*&child_id=eq.${child.id}&order=starts_at.desc&limit=10`).catch(() => []),
+      api.get('followups', `select=*&child_id=eq.${child.id}&status=in.(approved,shared)&order=created_at.desc&limit=1`).catch(() => [])
+    ]);
+    assessment = ass && ass[0] ? ass[0] : null;
+    // آخر جلسة اتقدمت فعلاً، مش موعد لسه جاي
+    const list = sess || [];
+    session = list.find((x) => x.status === 'completed') || list[0] || null;
+    followup = fus && fus[0] ? fus[0] : null;
+    if (session) {
+      const n = await api.get('session_notes', `select=*&session_id=eq.${session.id}`).catch(() => []);
+      note = n && n[0] ? n[0].body : '';
+    }
+  } catch { /* نكمل بالمتاح */ }
+
+  const parts = [];
+  parts.push(`أهلًا ${child.guardian_name || 'ولي الأمر'}،`);
+  parts.push(`دي متابعة ${child.full_name}:`);
+  if (assessment) {
+    parts.push('');
+    parts.push(`التقييم (${fmtDate(assessment.on_date, 'short')}): ${assessment.summary || assessment.kind || 'متاح في المركز'}`);
+  }
+  if (session) {
+    const stLabel = (SESSION_STATUS[session.status] || {}).label || '';
+    parts.push('');
+    parts.push(`آخر جلسة (${fmtDate(dateKey(new Date(session.starts_at)), 'short')}): ${note || stLabel || 'تمت'}`);
+  }
+  if (followup) {
+    parts.push('');
+    parts.push('تعليمات البيت:');
+    parts.push(followup.body);
+  }
+  if (!assessment && !session && !followup) {
+    parts.push('');
+    parts.push('لسه مفيش جلسات ولا تقييم ولا تعليمات متسجلة للطفل ده.');
+  }
+  parts.push('');
+  parts.push(clinicNameAr());
+
+  body.innerHTML = `
+    <div class="stack">
+      <div class="small muted">الرسالة دي بتروح لولي الأمر كنص عادي تقدر تعدّله قبل ما تبعته.</div>
+      <div class="field">
+        <label>الرسالة</label>
+        <textarea class="textarea" id="pm-text" rows="10">${esc(parts.join('\n'))}</textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn wa" id="pm-wa">${icon('whatsapp', 16)} واتساب</button>
+        <button class="btn wa-soft" id="pm-mail" ${child.guardian_email ? '' : 'disabled'}>إيميل</button>
+        <button class="btn soft" id="pm-pdf">تقرير PDF</button>
+      </div>
+      ${child.guardian_phone ? '' : '<p class="small muted">مفيش رقم موبايل لولي الأمر — ضيفه من بيانات الطفل.</p>'}
+      ${child.guardian_email ? '' : '<p class="small muted">مفيش إيميل مسجل — ضيفه لو عايز تبعت بالإيميل كمان.</p>'}
+    </div>`;
+
+  const ta = body.querySelector('#pm-text');
+  const markShared = async () => {
+    if (followup && followup.status === 'approved') {
+      try {
+        await api.update('followups', followup.id, { status: 'shared', shared_at: new Date().toISOString() });
+      } catch { /* مش حرج */ }
+    }
+  };
+
+  body.querySelector('#pm-wa').onclick = async () => {
+    const text = ta.value.trim();
+    if (!child.guardian_phone) return toast('مفيش رقم لولي الأمر', 'err');
+    window.open(waLink(child.guardian_phone, text), '_blank', 'noopener');
+    await markShared();
+    toast('اتفتح واتساب — ابعت الرسالة من عندك', 'ok');
+  };
+
+  body.querySelector('#pm-mail').onclick = async () => {
+    if (!child.guardian_email) return toast('مفيش إيميل لولي الأمر', 'err');
+    const text = ta.value.trim();
+    const subject = encodeURIComponent(`متابعة ${child.full_name}`);
+    window.location.href = `mailto:${child.guardian_email}?subject=${subject}&body=${encodeURIComponent(text)}`;
+    await markShared();
+  };
+
+  body.querySelector('#pm-pdf').onclick = () => { s.close(); ctx.go(`#/report/${child.id}`); };
+}
+
 async function openChildForm(ctx, { child = null, data, onSaved } = {}) {
   const isEdit = !!child;
   const allSvc = data?.services?.length ? data.services : await services();
@@ -4208,6 +4302,7 @@ function openFollowupForm(ctx, { childId, onSaved } = {}) {
 
 __exports.list = list;
 __exports.detail = detail;
+__exports.openSendToParent = openSendToParent;
 __exports.openChildForm = openChildForm;
 __exports.openMessageSheet = openMessageSheet;
 __exports.openGoalForm = openGoalForm;
